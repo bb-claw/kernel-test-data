@@ -1,0 +1,1261 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+[    T0] Booting Linux on hartid 0
+[    T0] Linux version 7.2.7-rc1+ (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #18 SMP PREEMPT_DYNAMIC 2026-09-17T22:06:54Z
+[    T0] random: crng init done
+[    T0] Machine model: riscv-virtio,qemu
+[    T0] SBI specification v2.0 detected
+[    T0] SBI implementation ID=0x1 Version=0x10005
+[    T0] SBI TIME extension detected
+[    T0] SBI IPI extension detected
+[    T0] SBI RFENCE extension detected
+[    T0] SBI SRST extension detected
+[    T0] SBI DBCN extension detected
+[    T0] earlycon: ns16550a0 at MMIO 0x0000000010000000 (options '')
+[    T0] printk: legacy bootconsole [ns16550a0] enabled
+[0mBOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[32m[    0.000000] [0mBooting Linux on hartid 0
+[32m[    0.000000] [0mLinux version 7.2.7-rc1+ (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #18 SMP PREEMPT_DYNAMIC 2026-09-17T22:06:54Z
+[32m[    0.000000] [33mrandom[0m: crng init done
+[32m[    0.000000] [33mMachine model[0m: riscv-virtio,qemu
+[32m[    0.000000] [0mSBI specification v2.0 detected
+[32m[    0.000000] [0mSBI implementation ID=0x1 Version=0x10005
+[32m[    0.000000] [0mSBI TIME extension detected
+[32m[    0.000000] [0mSBI IPI extension detected
+[32m[    0.000000] [0mSBI RFENCE extension detected
+[32m[    0.000000] [0mSBI SRST extension detected
+[32m[    0.000000] [0mSBI DBCN extension detected
+[32m[    0.000000] [33mearlycon[0m: ns16550a0 at MMIO 0x0000000010000000 (options '')
+[32m[    0.000000] [33mprintk[0m: legacy bootconsole [ns16550a0] enabled
+[32m[    0.000000] [33mefi[0m: UEFI not found.
+[32m[    0.000000] [33mOF[0m: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[32m[    0.000000] [33mOF[0m: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+[32m[    0.000000] [0mSBI HSM extension detected
+[32m[    0.000000] [33mriscv[0m: base ISA extensions acdfhim
+[32m[    0.000000] [33mriscv[0m: ELF capabilities acdfim
+[32m[    0.000000] [33mTicket spinlock[0m: enabled
+[32m[    0.000000] [0mZone ranges:
+[32m[    0.000000] [0mDMA32    [mem 0x0000000080000000-0x00000000bfffffff]
+[32m[    0.000000] [0mNormal   empty
+[32m[    0.000000] [0mMovable zone start for each node
+[32m[    0.000000] [0mEarly memory node ranges
+[32m[    0.000000] [33mnode   0[0m: [mem 0x0000000080000000-0x000000008005ffff]
+[32m[    0.000000] [33mnode   0[0m: [mem 0x0000000080060000-0x00000000bfffffff]
+[32m[    0.000000] [0mInitmem setup node 0 [mem 0x0000000080000000-0x00000000bfffffff]
+[32m[    0.000000] [33mpercpu[0m: Embedded 13 pages/cpu s20552 r0 d32696 u53248
+[32m[    0.000000] [33mpcpu-alloc[0m: s20552 r0 d32696 u53248 alloc=13*4096
+[32m[    0.000000] [33mpcpu-alloc[0m: [0] 0 
+[32m[    0.000000] [33mKernel command line[0m: console=ttyS0 earlycon panic=5 quiet
+[32m[    0.000000] [33mprintk[0m: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[32m[    0.000000] [33mDentry cache hash table entries[0m: 131072 (order: 8, 1048576 bytes, linear)
+[32m[    0.000000] [33mInode-cache hash table entries[0m: 65536 (order: 7, 524288 bytes, linear)
+[32m[    0.000000] [33mBuilt 1 zonelists, mobility grouping on.  Total pages[0m: 262144
+[32m[    0.000000] [33mmem auto-init[0m: stack:all(zero), heap alloc:off, heap free:off
+[32m[    0.000000] [33mSLUB[0m: HWalign=64, Order=0-1, MinObjects=0, CPUs=1, Nodes=1
+[32m[    0.000000] [33mDynamic Preempt[0m: lazy
+[32m[    0.000000] [33mrcu[0m: Preemptible hierarchical RCU implementation.
+[32m[    0.000000] [33mrcu[0m: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[32m[    0.000000] [33mrcu[0m: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[32m[    0.000000] [33mrcu[0m: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[32m[    0.000000] [33mNR_IRQS[0m: 64, nr_irqs: 64, preallocated irqs: 0
+[32m[    0.000000] [33mriscv-intc[0m: 64 local interrupts mapped
+[32m[    0.000000] [33mriscv[0m: providing IPIs using SBI IPI extension
+[32m[    0.000000] [33mrcu[0m: srcu_init: Setting srcu_struct sizes based on contention.
+[32m[    0.000000] [33mclocksource[0m: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[32m[    0.000000] [33mclocksource[0m: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[32m[    0.000126] [33msched_clock[0m: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
+[32m[    0.000366] [33mriscv-timer[0m: Timer interrupt in S-mode is available via sstc extension
+[32m[    0.005392] [33mConsole[0m: colour dummy device 80x25
+[32m[    0.011729] [0mCalibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
+[32m[    0.012742] [33mpid_max[0m: default: 32768 minimum: 301
+[32m[    0.017813] [33mMount-cache hash table entries[0m: 2048 (order: 2, 16384 bytes, linear)
+[32m[    0.017933] [33mMountpoint-cache hash table entries[0m: 2048 (order: 2, 16384 bytes, linear)
+[32m[    0.027613] [33mVFS[0m: Finished mounting rootfs on nullfs
+[32m[    0.056998] [0mASID allocator using 16 bits (65536 entries)
+[32m[    0.058871] [33mrcu[0m: Hierarchical SRCU implementation.
+[32m[    0.058933] [33mrcu[0m: 	Max phase no-delay instances is 1000.
+[32m[    0.063532] [0mEFI services will not be available.
+[32m[    0.065021] [33msmp[0m: Bringing up secondary CPUs ...
+[32m[    0.065285] [33msmp[0m: Brought up 1 node, 1 CPU
+[32m[    0.072643] [33mMemory[0m: 1021812K/1048576K available (1561K kernel code, 586K rwdata, 311K rodata, 255K init, 276K bss, 25188K reserved, 0K cma-reserved)
+[32m[    0.082685] [33mdevtmpfs[0m: initialized
+[32m[    0.083992] [33mdevice[0m: 'faux': device_add
+[32m[    0.085970] [33mbus[0m: 'faux': registered
+[32m[    0.086216] [33mbus[0m: 'faux': add driver faux_driver
+[32m[    0.089726] [33mdevice[0m: 'platform': device_add
+[32m[    0.089863] [33mbus[0m: 'platform': registered
+[32m[    0.089981] [33mbus[0m: 'cpu': registered
+[32m[    0.090073] [33mdevice[0m: 'cpu': device_add
+[32m[    0.090503] [33mdevice[0m: 'cpu0': device_add
+[32m[    0.090826] [33mbus[0m: 'cpu': add device cpu0
+[32m[    0.092322] [33mbus[0m: 'container': registered
+[32m[    0.092356] [33mdevice[0m: 'container': device_add
+[32m[    0.092867] [33mbus[0m: 'workqueue': registered
+[32m[    0.092911] [33mdevice[0m: 'workqueue': device_add
+[32m[    0.094377] [33mdevice class 'bdi'[0m: registering
+[32m[    0.095814] [33mbus[0m: 'mhi_ep': registered
+[32m[    0.095888] [33mdevice class 'tty'[0m: registering
+[32m[    0.095970] [33mdevice class 'vtconsole'[0m: registering
+[32m[    0.096188] [33mdevice[0m: 'vtcon0': device_add
+[32m[    0.096851] [33mdevice class 'iommu'[0m: registering
+[32m[    0.096950] [33mdevice class 'devlink'[0m: registering
+[32m[    0.098674] [33mcpuidle[0m: using governor ladder
+[32m[    0.100418] [33mbus[0m: 'serial-base': registered
+[32m[    0.100536] [33mbus[0m: 'serial-base': add driver ctrl
+[32m[    0.100679] [33mbus[0m: 'serial-base': add driver port
+[32m[    0.102726] [33mdevice[0m: 'poweroff': device_add
+[32m[    0.102944] [33mbus[0m: 'platform': add device poweroff
+[32m[    0.105262] [33mdevice[0m: 'reboot': device_add
+[32m[    0.105324] [33mbus[0m: 'platform': add device reboot
+[32m[    0.105477] [33mdevice[0m: 'platform-bus@4000000': device_add
+[32m[    0.105555] [33mbus[0m: 'platform': add device platform-bus@4000000
+[32m[    0.106049] [33mdevice[0m: 'pmu': device_add
+[32m[    0.106117] [33mbus[0m: 'platform': add device pmu
+[32m[    0.107319] [33mdevice[0m: '10100000.fw-cfg': device_add
+[32m[    0.107426] [33mbus[0m: 'platform': add device 10100000.fw-cfg
+[32m[    0.107732] [33mdevice[0m: '20000000.flash': device_add
+[32m[    0.107786] [33mbus[0m: 'platform': add device 20000000.flash
+[32m[    0.107927] [33mdevice[0m: 'soc': device_add
+[32m[    0.107974] [33mbus[0m: 'platform': add device soc
+[32m[    0.109081] [0m/soc/rtc@101000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.109368] [0m/soc/serial@10000000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.109514] [0m/soc/virtio_mmio@10008000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.109627] [0m/soc/virtio_mmio@10007000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.109765] [0m/soc/virtio_mmio@10006000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110030] [0m/soc/virtio_mmio@10005000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110149] [0m/soc/virtio_mmio@10004000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110276] [0m/soc/virtio_mmio@10003000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110420] [0m/soc/virtio_mmio@10002000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110536] [0m/soc/virtio_mmio@10001000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.110768] [0m/soc/plic@c000000 Linked as a fwnode consumer to /cpus/cpu@0/interrupt-controller
+[32m[    0.111049] [0m/soc/clint@2000000 Linked as a fwnode consumer to /cpus/cpu@0/interrupt-controller
+[32m[    0.111437] [0m/soc/pci@30000000 Linked as a fwnode consumer to /soc/plic@c000000
+[32m[    0.113196] [33mplatform soc[0m: Not linking /cpus/cpu@0/interrupt-controller - might never become dev
+[32m[    0.113380] [33mplatform soc[0m: Not linking /cpus/cpu@0/interrupt-controller - might never become dev
+[32m[    0.114283] [33mdevice[0m: '101000.rtc': device_add
+[32m[    0.114404] [33mbus[0m: 'platform': add device 101000.rtc
+[32m[    0.114792] [33mdevice[0m: '10000000.serial': device_add
+[32m[    0.114850] [33mbus[0m: 'platform': add device 10000000.serial
+[32m[    0.115085] [33mdevice[0m: '100000.test': device_add
+[32m[    0.115135] [33mbus[0m: 'platform': add device 100000.test
+[32m[    0.115307] [33mdevice[0m: '10008000.virtio_mmio': device_add
+[32m[    0.115354] [33mbus[0m: 'platform': add device 10008000.virtio_mmio
+[32m[    0.115609] [33mdevice[0m: '10007000.virtio_mmio': device_add
+[32m[    0.115683] [33mbus[0m: 'platform': add device 10007000.virtio_mmio
+[32m[    0.115868] [33mdevice[0m: '10006000.virtio_mmio': device_add
+[32m[    0.115924] [33mbus[0m: 'platform': add device 10006000.virtio_mmio
+[32m[    0.116124] [33mdevice[0m: '10005000.virtio_mmio': device_add
+[32m[    0.116200] [33mbus[0m: 'platform': add device 10005000.virtio_mmio
+[32m[    0.116453] [33mdevice[0m: '10004000.virtio_mmio': device_add
+[32m[    0.116560] [33mbus[0m: 'platform': add device 10004000.virtio_mmio
+[32m[    0.116821] [33mdevice[0m: '10003000.virtio_mmio': device_add
+[32m[    0.116895] [33mbus[0m: 'platform': add device 10003000.virtio_mmio
+[32m[    0.117161] [33mdevice[0m: '10002000.virtio_mmio': device_add
+[32m[    0.117230] [33mbus[0m: 'platform': add device 10002000.virtio_mmio
+[32m[    0.117463] [33mdevice[0m: '10001000.virtio_mmio': device_add
+[32m[    0.117541] [33mbus[0m: 'platform': add device 10001000.virtio_mmio
+[32m[    0.117796] [33mdevice[0m: 'c000000.plic': device_add
+[32m[    0.117863] [33mbus[0m: 'platform': add device c000000.plic
+[32m[    0.118840] [33mdevice[0m: 'platform:c000000.plic--platform:10001000.virtio_mmio': device_add
+[32m[    0.119474] [33mdevices_kset[0m: Moving 10001000.virtio_mmio to end of list
+[32m[    0.119738] [33mplatform 10001000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.119853] [0m/soc/virtio_mmio@10001000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.120148] [33mdevice[0m: 'platform:c000000.plic--platform:10002000.virtio_mmio': device_add
+[32m[    0.120325] [33mdevices_kset[0m: Moving 10002000.virtio_mmio to end of list
+[32m[    0.120347] [33mplatform 10002000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.120365] [0m/soc/virtio_mmio@10002000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.120423] [33mdevice[0m: 'platform:c000000.plic--platform:10003000.virtio_mmio': device_add
+[32m[    0.120559] [33mdevices_kset[0m: Moving 10003000.virtio_mmio to end of list
+[32m[    0.120579] [33mplatform 10003000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.120603] [0m/soc/virtio_mmio@10003000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.120680] [33mdevice[0m: 'platform:c000000.plic--platform:10004000.virtio_mmio': device_add
+[32m[    0.120843] [33mdevices_kset[0m: Moving 10004000.virtio_mmio to end of list
+[32m[    0.120869] [33mplatform 10004000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.120891] [0m/soc/virtio_mmio@10004000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.120955] [33mdevice[0m: 'platform:c000000.plic--platform:10005000.virtio_mmio': device_add
+[32m[    0.121213] [33mdevices_kset[0m: Moving 10005000.virtio_mmio to end of list
+[32m[    0.121245] [33mplatform 10005000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.121271] [0m/soc/virtio_mmio@10005000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.121344] [33mdevice[0m: 'platform:c000000.plic--platform:10006000.virtio_mmio': device_add
+[32m[    0.121540] [33mdevices_kset[0m: Moving 10006000.virtio_mmio to end of list
+[32m[    0.121570] [33mplatform 10006000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.121591] [0m/soc/virtio_mmio@10006000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.121648] [33mdevice[0m: 'platform:c000000.plic--platform:10007000.virtio_mmio': device_add
+[32m[    0.121785] [33mdevices_kset[0m: Moving 10007000.virtio_mmio to end of list
+[32m[    0.121806] [33mplatform 10007000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.121833] [0m/soc/virtio_mmio@10007000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.121906] [33mdevice[0m: 'platform:c000000.plic--platform:10008000.virtio_mmio': device_add
+[32m[    0.122032] [33mdevices_kset[0m: Moving 10008000.virtio_mmio to end of list
+[32m[    0.122051] [33mplatform 10008000.virtio_mmio[0m: Linked as a consumer to c000000.plic
+[32m[    0.122067] [0m/soc/virtio_mmio@10008000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.122127] [33mdevice[0m: 'platform:c000000.plic--platform:10000000.serial': device_add
+[32m[    0.122266] [33mdevices_kset[0m: Moving 10000000.serial to end of list
+[32m[    0.122295] [33mplatform 10000000.serial[0m: Linked as a consumer to c000000.plic
+[32m[    0.122318] [0m/soc/serial@10000000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.122396] [33mdevice[0m: 'platform:c000000.plic--platform:101000.rtc': device_add
+[32m[    0.122714] [33mdevices_kset[0m: Moving 101000.rtc to end of list
+[32m[    0.122737] [33mplatform 101000.rtc[0m: Linked as a consumer to c000000.plic
+[32m[    0.122753] [0m/soc/rtc@101000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.122799] [33mplatform c000000.plic[0m: Not linking /cpus/cpu@0/interrupt-controller - might never become dev
+[32m[    0.122858] [0m/soc/plic@c000000 Dropping the fwnode link to /cpus/cpu@0/interrupt-controller
+[32m[    0.123100] [33mdevice[0m: '2000000.clint': device_add
+[32m[    0.123160] [33mbus[0m: 'platform': add device 2000000.clint
+[32m[    0.123263] [33mplatform 2000000.clint[0m: Not linking /cpus/cpu@0/interrupt-controller - might never become dev
+[32m[    0.123298] [0m/soc/clint@2000000 Dropping the fwnode link to /cpus/cpu@0/interrupt-controller
+[32m[    0.123432] [33mdevice[0m: '30000000.pci': device_add
+[32m[    0.123494] [33mbus[0m: 'platform': add device 30000000.pci
+[32m[    0.123630] [33mdevice[0m: 'platform:c000000.plic--platform:30000000.pci': device_add
+[32m[    0.123780] [33mdevices_kset[0m: Moving 30000000.pci to end of list
+[32m[    0.123801] [33mplatform 30000000.pci[0m: Linked as a consumer to c000000.plic
+[32m[    0.123818] [0m/soc/pci@30000000 Dropping the fwnode link to /soc/plic@c000000
+[32m[    0.125262] [33mdevice[0m: 'writeback': device_add
+[32m[    0.125337] [33mbus[0m: 'workqueue': add device writeback
+[32m[    0.126140] [33mdevice class 'pwm'[0m: registering
+[32m[    0.126246] [33mdevice class 'misc'[0m: registering
+[32m[    0.127261] [33miommu[0m: Default domain type: Translated
+[32m[    0.127331] [33miommu[0m: DMA domain TLB invalidation policy: strict mode
+[32m[    0.127743] [33mbus[0m: 'serio': registered
+[32m[    0.127841] [33mbus[0m: 'gameport': registered
+[32m[    0.127888] [33mdevice class 'input'[0m: registering
+[32m[    0.128190] [33mdevice class 'power_supply'[0m: registering
+[32m[    0.128336] [33mdevice class 'mux'[0m: registering
+[32m[    0.128491] [33mbus[0m: 'siox': registered
+[32m[    0.131154] [33mclocksource[0m: Switched to clocksource riscv_clocksource
+[32m[    0.131971] [33mdevice class 'mem'[0m: registering
+[32m[    0.132141] [33mdevice[0m: 'null': device_add
+[32m[    0.135789] [33mdevice[0m: 'zero': device_add
+[32m[    0.136050] [33mdevice[0m: 'full': device_add
+[32m[    0.136252] [33mdevice[0m: 'random': device_add
+[32m[    0.136463] [33mdevice[0m: 'urandom': device_add
+[32m[    0.136708] [33mdevice[0m: 'kmsg': device_add
+[32m[    0.137024] [33mdevice[0m: 'tty': device_add
+[32m[    0.137435] [33mdevice[0m: 'console': device_add
+[32m[    0.137770] [33mdevice[0m: 'tty0': device_add
+[32m[    0.137980] [33mdevice class 'vc'[0m: registering
+[32m[    0.138057] [33mdevice[0m: 'vcs': device_add
+[32m[    0.138228] [33mdevice[0m: 'vcsu': device_add
+[32m[    0.138373] [33mdevice[0m: 'vcsa': device_add
+[32m[    0.138559] [33mdevice[0m: 'vcs1': device_add
+[32m[    0.138932] [33mdevice[0m: 'vcsu1': device_add
+[32m[    0.139179] [33mdevice[0m: 'vcsa1': device_add
+[32m[    0.139956] [33mdevice[0m: 'tty1': device_add
+[32m[    0.140427] [33mdevice[0m: 'tty2': device_add
+[32m[    0.140671] [33mdevice[0m: 'tty3': device_add
+[32m[    0.140899] [33mdevice[0m: 'tty4': device_add
+[32m[    0.141102] [33mdevice[0m: 'tty5': device_add
+[32m[    0.141339] [33mdevice[0m: 'tty6': device_add
+[32m[    0.141542] [33mdevice[0m: 'tty7': device_add
+[32m[    0.141700] [33mdevice[0m: 'tty8': device_add
+[32m[    0.141848] [33mdevice[0m: 'tty9': device_add
+[32m[    0.141992] [33mdevice[0m: 'tty10': device_add
+[32m[    0.142140] [33mdevice[0m: 'tty11': device_add
+[32m[    0.142284] [33mdevice[0m: 'tty12': device_add
+[32m[    0.142424] [33mdevice[0m: 'tty13': device_add
+[32m[    0.142577] [33mdevice[0m: 'tty14': device_add
+[32m[    0.143035] [33mdevice[0m: 'tty15': device_add
+[32m[    0.143223] [33mdevice[0m: 'tty16': device_add
+[32m[    0.143368] [33mdevice[0m: 'tty17': device_add
+[32m[    0.143545] [33mdevice[0m: 'tty18': device_add
+[32m[    0.143696] [33mdevice[0m: 'tty19': device_add
+[32m[    0.143841] [33mdevice[0m: 'tty20': device_add
+[32m[    0.143994] [33mdevice[0m: 'tty21': device_add
+[32m[    0.144135] [33mdevice[0m: 'tty22': device_add
+[32m[    0.144273] [33mdevice[0m: 'tty23': device_add
+[32m[    0.144418] [33mdevice[0m: 'tty24': device_add
+[32m[    0.144586] [33mdevice[0m: 'tty25': device_add
+[32m[    0.144807] [33mdevice[0m: 'tty26': device_add
+[32m[    0.144963] [33mdevice[0m: 'tty27': device_add
+[32m[    0.145139] [33mdevice[0m: 'tty28': device_add
+[32m[    0.145282] [33mdevice[0m: 'tty29': device_add
+[32m[    0.145420] [33mdevice[0m: 'tty30': device_add
+[32m[    0.145598] [33mdevice[0m: 'tty31': device_add
+[32m[    0.145739] [33mdevice[0m: 'tty32': device_add
+[32m[    0.145879] [33mdevice[0m: 'tty33': device_add
+[32m[    0.146083] [33mdevice[0m: 'tty34': device_add
+[32m[    0.146290] [33mdevice[0m: 'tty35': device_add
+[32m[    0.146920] [33mdevice[0m: 'tty36': device_add
+[32m[    0.147140] [33mdevice[0m: 'tty37': device_add
+[32m[    0.147323] [33mdevice[0m: 'tty38': device_add
+[32m[    0.147506] [33mdevice[0m: 'tty39': device_add
+[32m[    0.147693] [33mdevice[0m: 'tty40': device_add
+[32m[    0.147844] [33mdevice[0m: 'tty41': device_add
+[32m[    0.148020] [33mdevice[0m: 'tty42': device_add
+[32m[    0.148204] [33mdevice[0m: 'tty43': device_add
+[32m[    0.148372] [33mdevice[0m: 'tty44': device_add
+[32m[    0.148570] [33mdevice[0m: 'tty45': device_add
+[32m[    0.148720] [33mdevice[0m: 'tty46': device_add
+[32m[    0.148859] [33mdevice[0m: 'tty47': device_add
+[32m[    0.149002] [33mdevice[0m: 'tty48': device_add
+[32m[    0.149148] [33mdevice[0m: 'tty49': device_add
+[32m[    0.149348] [33mdevice[0m: 'tty50': device_add
+[32m[    0.149579] [33mdevice[0m: 'tty51': device_add
+[32m[    0.149787] [33mdevice[0m: 'tty52': device_add
+[32m[    0.149999] [33mdevice[0m: 'tty53': device_add
+[32m[    0.150211] [33mdevice[0m: 'tty54': device_add
+[32m[    0.150420] [33mdevice[0m: 'tty55': device_add
+[32m[    0.150639] [33mdevice[0m: 'tty56': device_add
+[32m[    0.150983] [33mdevice[0m: 'tty57': device_add
+[32m[    0.151193] [33mdevice[0m: 'tty58': device_add
+[32m[    0.151379] [33mdevice[0m: 'tty59': device_add
+[32m[    0.151553] [33mdevice[0m: 'tty60': device_add
+[32m[    0.151715] [33mdevice[0m: 'tty61': device_add
+[32m[    0.151871] [33mdevice[0m: 'tty62': device_add
+[32m[    0.152071] [33mdevice[0m: 'tty63': device_add
+[32m[    0.170786] [33mcpu0[0m: scalar unaligned word access speed is 6.95x byte access speed (fast)
+[32m[    0.173536] [33mbus[0m: 'clocksource': registered
+[32m[    0.173640] [33mdevice[0m: 'clocksource': device_add
+[32m[    0.173778] [33mdevice[0m: 'clocksource0': device_add
+[32m[    0.173864] [33mbus[0m: 'clocksource': add device clocksource0
+[32m[    0.174095] [33mbus[0m: 'platform': add driver alarmtimer
+[32m[    0.183120] [33mbus[0m: 'clockevents': registered
+[32m[    0.183232] [33mdevice[0m: 'clockevents': device_add
+[32m[    0.183418] [33mdevice[0m: 'clockevent0': device_add
+[32m[    0.183491] [33mbus[0m: 'clockevents': add device clockevent0
+[32m[    0.183699] [33mdevice[0m: 'broadcast': device_add
+[32m[    0.183752] [33mbus[0m: 'clockevents': add device broadcast
+[32m[    0.184819] [33mworkingset[0m: timestamp_bits=62 (anon: 57) max_order=18 bucket_order=0 (anon: 0)
+[32m[    0.185552] [33mbus[0m: 'platform': add driver riscv-aplic
+[32m[    0.185933] [33mbus[0m: 'platform': add driver riscv-imsic
+[32m[    0.186117] [33mbus[0m: 'platform': add driver riscv-plic
+[32m[    0.186593] [33mplatform c000000.plic[0m: bus: 'platform': __driver_probe_device: matched device with driver riscv-plic
+[32m[    0.187087] [33mplatform c000000.plic[0m: bus: 'platform': really_probe: probing driver riscv-plic with device
+[32m[    0.187998] [33mriscv-plic c000000.plic[0m: no pinctrl handle
+[32m[    0.192100] [0mUnpacking initramfs...
+[32m[    0.202115] [33mriscv-plic[0m: plic@c000000: mapped 96 interrupts with 1 handlers for 2 contexts.
+[32m[    0.202456] [33mriscv-plic c000000.plic[0m: driver: 'riscv-plic': driver_bound: bound to device
+[32m[    0.204689] [33mriscv-plic c000000.plic[0m: bus: 'platform': really_probe: bound device to driver riscv-plic
+[32m[    0.204962] [33mbus[0m: 'platform': add driver simple-pm-bus
+[32m[    0.205098] [33mplatform platform-bus@4000000[0m: bus: 'platform': __driver_probe_device: matched device with driver simple-pm-bus
+[32m[    0.205132] [33mplatform platform-bus@4000000[0m: bus: 'platform': really_probe: probing driver simple-pm-bus with device
+[32m[    0.205190] [33msimple-pm-bus platform-bus@4000000[0m: no pinctrl handle
+[32m[    0.205522] [33msimple-pm-bus platform-bus@4000000[0m: probe with driver simple-pm-bus rejects match -19
+[32m[    0.206163] [33mplatform soc[0m: bus: 'platform': __driver_probe_device: matched device with driver simple-pm-bus
+[32m[    0.206199] [33mplatform soc[0m: bus: 'platform': really_probe: probing driver simple-pm-bus with device
+[32m[    0.206243] [33msimple-pm-bus soc[0m: no pinctrl handle
+[32m[    0.206381] [33msimple-pm-bus soc[0m: driver: 'simple-pm-bus': driver_bound: bound to device
+[32m[    0.206668] [33msimple-pm-bus soc[0m: bus: 'platform': really_probe: bound device to driver simple-pm-bus
+[32m[    0.215956] [33mdevice class 'phy'[0m: registering
+[32m[    0.216106] [33mbus[0m: 'platform': add driver cdns-torrent-phy
+[32m[    0.216372] [33mbus[0m: 'platform': add driver generic-pinctrl-mux
+[32m[    0.216607] [33mbus[0m: 'platform': add driver of_fixed_factor_clk
+[32m[    0.216781] [33mbus[0m: 'platform': add driver of_fixed_clk
+[32m[    0.216947] [33mbus[0m: 'platform': add driver gated-fixed-clk
+[32m[    0.217121] [33mbus[0m: 'platform': add driver gpio-clk
+[32m[    0.217310] [33mbus[0m: 'platform': add driver xilinx-vcu
+[32m[    0.217857] [33mdevice[0m: 'ptyp0': device_add
+[32m[    0.218272] [33mdevice[0m: 'ptyp1': device_add
+[32m[    0.218523] [33mdevice[0m: 'ptyp2': device_add
+[32m[    0.219212] [33mdevice[0m: 'ptyp3': device_add
+[32m[    0.219433] [33mdevice[0m: 'ptyp4': device_add
+[32m[    0.219671] [33mdevice[0m: 'ptyp5': device_add
+[32m[    0.219896] [33mdevice[0m: 'ptyp6': device_add
+[32m[    0.220095] [33mdevice[0m: 'ptyp7': device_add
+[32m[    0.220301] [33mdevice[0m: 'ptyp8': device_add
+[32m[    0.220518] [33mdevice[0m: 'ptyp9': device_add
+[32m[    0.227182] [33mdevice[0m: 'ptypa': device_add
+[32m[    0.227526] [33mdevice[0m: 'ptypb': device_add
+[32m[    0.227734] [33mdevice[0m: 'ptypc': device_add
+[32m[    0.227934] [33mdevice[0m: 'ptypd': device_add
+[32m[    0.228127] [33mdevice[0m: 'ptype': device_add
+[32m[    0.228334] [33mdevice[0m: 'ptypf': device_add
+[32m[    0.228526] [33mdevice[0m: 'ptyq0': device_add
+[32m[    0.228727] [33mdevice[0m: 'ptyq1': device_add
+[32m[    0.228934] [33mdevice[0m: 'ptyq2': device_add
+[32m[    0.229132] [33mdevice[0m: 'ptyq3': device_add
+[32m[    0.229335] [33mdevice[0m: 'ptyq4': device_add
+[32m[    0.229574] [33mdevice[0m: 'ptyq5': device_add
+[32m[    0.229781] [33mdevice[0m: 'ptyq6': device_add
+[32m[    0.229981] [33mdevice[0m: 'ptyq7': device_add
+[32m[    0.230203] [33mdevice[0m: 'ptyq8': device_add
+[32m[    0.230381] [33mdevice[0m: 'ptyq9': device_add
+[32m[    0.230610] [33mdevice[0m: 'ptyqa': device_add
+[32m[    0.231536] [33mdevice[0m: 'ptyqb': device_add
+[32m[    0.231749] [33mdevice[0m: 'ptyqc': device_add
+[32m[    0.231950] [33mdevice[0m: 'ptyqd': device_add
+[32m[    0.232133] [33mdevice[0m: 'ptyqe': device_add
+[32m[    0.232336] [33mdevice[0m: 'ptyqf': device_add
+[32m[    0.232549] [33mdevice[0m: 'ptyr0': device_add
+[32m[    0.232748] [33mdevice[0m: 'ptyr1': device_add
+[32m[    0.239593] [33mdevice[0m: 'ptyr2': device_add
+[32m[    0.239934] [33mdevice[0m: 'ptyr3': device_add
+[32m[    0.240089] [33mdevice[0m: 'ptyr4': device_add
+[32m[    0.240308] [33mdevice[0m: 'ptyr5': device_add
+[32m[    0.240453] [33mdevice[0m: 'ptyr6': device_add
+[32m[    0.240601] [33mdevice[0m: 'ptyr7': device_add
+[32m[    0.240747] [33mdevice[0m: 'ptyr8': device_add
+[32m[    0.240909] [33mdevice[0m: 'ptyr9': device_add
+[32m[    0.241054] [33mdevice[0m: 'ptyra': device_add
+[32m[    0.241210] [33mdevice[0m: 'ptyrb': device_add
+[32m[    0.241373] [33mdevice[0m: 'ptyrc': device_add
+[32m[    0.241525] [33mdevice[0m: 'ptyrd': device_add
+[32m[    0.241698] [33mdevice[0m: 'ptyre': device_add
+[32m[    0.241902] [33mdevice[0m: 'ptyrf': device_add
+[32m[    0.242086] [33mdevice[0m: 'ptys0': device_add
+[32m[    0.242229] [33mdevice[0m: 'ptys1': device_add
+[32m[    0.242387] [33mdevice[0m: 'ptys2': device_add
+[32m[    0.242545] [33mdevice[0m: 'ptys3': device_add
+[32m[    0.242903] [33mdevice[0m: 'ptys4': device_add
+[32m[    0.243104] [33mdevice[0m: 'ptys5': device_add
+[32m[    0.243242] [33mdevice[0m: 'ptys6': device_add
+[32m[    0.243381] [33mdevice[0m: 'ptys7': device_add
+[32m[    0.243533] [33mdevice[0m: 'ptys8': device_add
+[32m[    0.243669] [33mdevice[0m: 'ptys9': device_add
+[32m[    0.243821] [33mdevice[0m: 'ptysa': device_add
+[32m[    0.243958] [33mdevice[0m: 'ptysb': device_add
+[32m[    0.244095] [33mdevice[0m: 'ptysc': device_add
+[32m[    0.244237] [33mdevice[0m: 'ptysd': device_add
+[32m[    0.244373] [33mdevice[0m: 'ptyse': device_add
+[32m[    0.244557] [33mdevice[0m: 'ptysf': device_add
+[32m[    0.244692] [33mdevice[0m: 'ptyt0': device_add
+[32m[    0.244836] [33mdevice[0m: 'ptyt1': device_add
+[32m[    0.244980] [33mdevice[0m: 'ptyt2': device_add
+[32m[    0.245117] [33mdevice[0m: 'ptyt3': device_add
+[32m[    0.245286] [33mdevice[0m: 'ptyt4': device_add
+[32m[    0.245490] [33mdevice[0m: 'ptyt5': device_add
+[32m[    0.245637] [33mdevice[0m: 'ptyt6': device_add
+[32m[    0.245796] [33mdevice[0m: 'ptyt7': device_add
+[32m[    0.246000] [33mdevice[0m: 'ptyt8': device_add
+[32m[    0.246145] [33mdevice[0m: 'ptyt9': device_add
+[32m[    0.246291] [33mdevice[0m: 'ptyta': device_add
+[32m[    0.246437] [33mdevice[0m: 'ptytb': device_add
+[32m[    0.246596] [33mdevice[0m: 'ptytc': device_add
+[32m[    0.247507] [33mdevice[0m: 'ptytd': device_add
+[32m[    0.247671] [33mdevice[0m: 'ptyte': device_add
+[32m[    0.251163] [33mdevice[0m: 'ptytf': device_add
+[32m[    0.251497] [33mdevice[0m: 'ptyu0': device_add
+[32m[    0.251695] [33mdevice[0m: 'ptyu1': device_add
+[32m[    0.251899] [33mdevice[0m: 'ptyu2': device_add
+[32m[    0.252087] [33mdevice[0m: 'ptyu3': device_add
+[32m[    0.252292] [33mdevice[0m: 'ptyu4': device_add
+[32m[    0.252493] [33mdevice[0m: 'ptyu5': device_add
+[32m[    0.252694] [33mdevice[0m: 'ptyu6': device_add
+[32m[    0.252880] [33mdevice[0m: 'ptyu7': device_add
+[32m[    0.253073] [33mdevice[0m: 'ptyu8': device_add
+[32m[    0.253259] [33mdevice[0m: 'ptyu9': device_add
+[32m[    0.253453] [33mdevice[0m: 'ptyua': device_add
+[32m[    0.253665] [33mdevice[0m: 'ptyub': device_add
+[32m[    0.253876] [33mdevice[0m: 'ptyuc': device_add
+[32m[    0.254063] [33mdevice[0m: 'ptyud': device_add
+[32m[    0.254246] [33mdevice[0m: 'ptyue': device_add
+[32m[    0.254428] [33mdevice[0m: 'ptyuf': device_add
+[32m[    0.254633] [33mdevice[0m: 'ptyv0': device_add
+[32m[    0.263042] [33mdevice[0m: 'ptyv1': device_add
+[32m[    0.263583] [33mdevice[0m: 'ptyv2': device_add
+[32m[    0.263787] [33mdevice[0m: 'ptyv3': device_add
+[32m[    0.263982] [33mdevice[0m: 'ptyv4': device_add
+[32m[    0.264188] [33mdevice[0m: 'ptyv5': device_add
+[32m[    0.264378] [33mdevice[0m: 'ptyv6': device_add
+[32m[    0.264580] [33mdevice[0m: 'ptyv7': device_add
+[32m[    0.264781] [33mdevice[0m: 'ptyv8': device_add
+[32m[    0.264990] [33mdevice[0m: 'ptyv9': device_add
+[32m[    0.265200] [33mdevice[0m: 'ptyva': device_add
+[32m[    0.265428] [33mdevice[0m: 'ptyvb': device_add
+[32m[    0.265656] [33mdevice[0m: 'ptyvc': device_add
+[32m[    0.265852] [33mdevice[0m: 'ptyvd': device_add
+[32m[    0.266053] [33mdevice[0m: 'ptyve': device_add
+[32m[    0.266265] [33mdevice[0m: 'ptyvf': device_add
+[32m[    0.266476] [33mdevice[0m: 'ptyw0': device_add
+[32m[    0.266894] [33mdevice[0m: 'ptyw1': device_add
+[32m[    0.267150] [33mdevice[0m: 'ptyw2': device_add
+[32m[    0.267378] [33mdevice[0m: 'ptyw3': device_add
+[32m[    0.267624] [33mdevice[0m: 'ptyw4': device_add
+[32m[    0.267824] [33mdevice[0m: 'ptyw5': device_add
+[32m[    0.268023] [33mdevice[0m: 'ptyw6': device_add
+[32m[    0.268232] [33mdevice[0m: 'ptyw7': device_add
+[32m[    0.268433] [33mdevice[0m: 'ptyw8': device_add
+[32m[    0.268676] [33mdevice[0m: 'ptyw9': device_add
+[32m[    0.268889] [33mdevice[0m: 'ptywa': device_add
+[32m[    0.269087] [33mdevice[0m: 'ptywb': device_add
+[32m[    0.269292] [33mdevice[0m: 'ptywc': device_add
+[32m[    0.269511] [33mdevice[0m: 'ptywd': device_add
+[32m[    0.269715] [33mdevice[0m: 'ptywe': device_add
+[32m[    0.269925] [33mdevice[0m: 'ptywf': device_add
+[32m[    0.270136] [33mdevice[0m: 'ptyx0': device_add
+[32m[    0.270341] [33mdevice[0m: 'ptyx1': device_add
+[32m[    0.270561] [33mdevice[0m: 'ptyx2': device_add
+[32m[    0.270915] [33mdevice[0m: 'ptyx3': device_add
+[32m[    0.271159] [33mdevice[0m: 'ptyx4': device_add
+[32m[    0.271383] [33mdevice[0m: 'ptyx5': device_add
+[32m[    0.271596] [33mdevice[0m: 'ptyx6': device_add
+[32m[    0.271798] [33mdevice[0m: 'ptyx7': device_add
+[32m[    0.272026] [33mdevice[0m: 'ptyx8': device_add
+[32m[    0.278905] [33mdevice[0m: 'ptyx9': device_add
+[32m[    0.279364] [33mdevice[0m: 'ptyxa': device_add
+[32m[    0.279556] [33mdevice[0m: 'ptyxb': device_add
+[32m[    0.279763] [33mdevice[0m: 'ptyxc': device_add
+[32m[    0.279952] [33mdevice[0m: 'ptyxd': device_add
+[32m[    0.280120] [33mdevice[0m: 'ptyxe': device_add
+[32m[    0.280300] [33mdevice[0m: 'ptyxf': device_add
+[32m[    0.280491] [33mdevice[0m: 'ptyy0': device_add
+[32m[    0.280701] [33mdevice[0m: 'ptyy1': device_add
+[32m[    0.280913] [33mdevice[0m: 'ptyy2': device_add
+[32m[    0.281110] [33mdevice[0m: 'ptyy3': device_add
+[32m[    0.281316] [33mdevice[0m: 'ptyy4': device_add
+[32m[    0.281529] [33mdevice[0m: 'ptyy5': device_add
+[32m[    0.281727] [33mdevice[0m: 'ptyy6': device_add
+[32m[    0.281937] [33mdevice[0m: 'ptyy7': device_add
+[32m[    0.282152] [33mdevice[0m: 'ptyy8': device_add
+[32m[    0.282359] [33mdevice[0m: 'ptyy9': device_add
+[32m[    0.282578] [33mdevice[0m: 'ptyya': device_add
+[32m[    0.282885] [33mdevice[0m: 'ptyyb': device_add
+[32m[    0.283125] [33mdevice[0m: 'ptyyc': device_add
+[32m[    0.283331] [33mdevice[0m: 'ptyyd': device_add
+[32m[    0.283551] [33mdevice[0m: 'ptyye': device_add
+[32m[    0.283767] [33mdevice[0m: 'ptyyf': device_add
+[32m[    0.283979] [33mdevice[0m: 'ptyz0': device_add
+[32m[    0.284199] [33mdevice[0m: 'ptyz1': device_add
+[32m[    0.284422] [33mdevice[0m: 'ptyz2': device_add
+[32m[    0.284599] [33mdevice[0m: 'ptyz3': device_add
+[32m[    0.284768] [33mdevice[0m: 'ptyz4': device_add
+[32m[    0.284985] [33mdevice[0m: 'ptyz5': device_add
+[32m[    0.285202] [33mdevice[0m: 'ptyz6': device_add
+[32m[    0.285397] [33mdevice[0m: 'ptyz7': device_add
+[32m[    0.285607] [33mdevice[0m: 'ptyz8': device_add
+[32m[    0.285798] [33mdevice[0m: 'ptyz9': device_add
+[32m[    0.285998] [33mdevice[0m: 'ptyza': device_add
+[32m[    0.286207] [33mdevice[0m: 'ptyzb': device_add
+[32m[    0.295570] [33mdevice[0m: 'ptyzc': device_add
+[32m[    0.295889] [33mdevice[0m: 'ptyzd': device_add
+[32m[    0.296072] [33mdevice[0m: 'ptyze': device_add
+[32m[    0.296262] [33mdevice[0m: 'ptyzf': device_add
+[32m[    0.296459] [33mdevice[0m: 'ptya0': device_add
+[32m[    0.296669] [33mdevice[0m: 'ptya1': device_add
+[32m[    0.296865] [33mdevice[0m: 'ptya2': device_add
+[32m[    0.297058] [33mdevice[0m: 'ptya3': device_add
+[32m[    0.297250] [33mdevice[0m: 'ptya4': device_add
+[32m[    0.297452] [33mdevice[0m: 'ptya5': device_add
+[32m[    0.297667] [33mdevice[0m: 'ptya6': device_add
+[32m[    0.297881] [33mdevice[0m: 'ptya7': device_add
+[32m[    0.298094] [33mdevice[0m: 'ptya8': device_add
+[32m[    0.298303] [33mdevice[0m: 'ptya9': device_add
+[32m[    0.298536] [33mdevice[0m: 'ptyaa': device_add
+[32m[    0.299185] [33mdevice[0m: 'ptyab': device_add
+[32m[    0.299400] [33mdevice[0m: 'ptyac': device_add
+[32m[    0.299602] [33mdevice[0m: 'ptyad': device_add
+[32m[    0.299775] [33mdevice[0m: 'ptyae': device_add
+[32m[    0.299951] [33mdevice[0m: 'ptyaf': device_add
+[32m[    0.300126] [33mdevice[0m: 'ptyb0': device_add
+[32m[    0.300296] [33mdevice[0m: 'ptyb1': device_add
+[32m[    0.300478] [33mdevice[0m: 'ptyb2': device_add
+[32m[    0.300654] [33mdevice[0m: 'ptyb3': device_add
+[32m[    0.300826] [33mdevice[0m: 'ptyb4': device_add
+[32m[    0.301009] [33mdevice[0m: 'ptyb5': device_add
+[32m[    0.301155] [33mdevice[0m: 'ptyb6': device_add
+[32m[    0.301353] [33mdevice[0m: 'ptyb7': device_add
+[32m[    0.301527] [33mdevice[0m: 'ptyb8': device_add
+[32m[    0.301715] [33mdevice[0m: 'ptyb9': device_add
+[32m[    0.301921] [33mdevice[0m: 'ptyba': device_add
+[32m[    0.302119] [33mdevice[0m: 'ptybb': device_add
+[32m[    0.302310] [33mdevice[0m: 'ptybc': device_add
+[32m[    0.302516] [33mdevice[0m: 'ptybd': device_add
+[32m[    0.302892] [33mdevice[0m: 'ptybe': device_add
+[32m[    0.303119] [33mdevice[0m: 'ptybf': device_add
+[32m[    0.303318] [33mdevice[0m: 'ptyc0': device_add
+[32m[    0.303474] [33mdevice[0m: 'ptyc1': device_add
+[32m[    0.303642] [33mdevice[0m: 'ptyc2': device_add
+[32m[    0.303841] [33mdevice[0m: 'ptyc3': device_add
+[32m[    0.304039] [33mdevice[0m: 'ptyc4': device_add
+[32m[    0.304224] [33mdevice[0m: 'ptyc5': device_add
+[32m[    0.304418] [33mdevice[0m: 'ptyc6': device_add
+[32m[    0.304635] [33mdevice[0m: 'ptyc7': device_add
+[32m[    0.304844] [33mdevice[0m: 'ptyc8': device_add
+[32m[    0.305065] [33mdevice[0m: 'ptyc9': device_add
+[32m[    0.305289] [33mdevice[0m: 'ptyca': device_add
+[32m[    0.305492] [33mdevice[0m: 'ptycb': device_add
+[32m[    0.305667] [33mdevice[0m: 'ptycc': device_add
+[32m[    0.305852] [33mdevice[0m: 'ptycd': device_add
+[32m[    0.306028] [33mdevice[0m: 'ptyce': device_add
+[32m[    0.311099] [33mdevice[0m: 'ptycf': device_add
+[32m[    0.311345] [33mdevice[0m: 'ptyd0': device_add
+[32m[    0.311523] [33mdevice[0m: 'ptyd1': device_add
+[32m[    0.311694] [33mdevice[0m: 'ptyd2': device_add
+[32m[    0.311865] [33mdevice[0m: 'ptyd3': device_add
+[32m[    0.312020] [33mdevice[0m: 'ptyd4': device_add
+[32m[    0.312199] [33mdevice[0m: 'ptyd5': device_add
+[32m[    0.312364] [33mdevice[0m: 'ptyd6': device_add
+[32m[    0.312541] [33mdevice[0m: 'ptyd7': device_add
+[32m[    0.312700] [33mdevice[0m: 'ptyd8': device_add
+[32m[    0.312857] [33mdevice[0m: 'ptyd9': device_add
+[32m[    0.313027] [33mdevice[0m: 'ptyda': device_add
+[32m[    0.313182] [33mdevice[0m: 'ptydb': device_add
+[32m[    0.313353] [33mdevice[0m: 'ptydc': device_add
+[32m[    0.313527] [33mdevice[0m: 'ptydd': device_add
+[32m[    0.313700] [33mdevice[0m: 'ptyde': device_add
+[32m[    0.313868] [33mdevice[0m: 'ptydf': device_add
+[32m[    0.319360] [33mdevice[0m: 'ptye0': device_add
+[32m[    0.319745] [33mdevice[0m: 'ptye1': device_add
+[32m[    0.319946] [33mdevice[0m: 'ptye2': device_add
+[32m[    0.320141] [33mdevice[0m: 'ptye3': device_add
+[32m[    0.320338] [33mdevice[0m: 'ptye4': device_add
+[32m[    0.320540] [33mdevice[0m: 'ptye5': device_add
+[32m[    0.320739] [33mdevice[0m: 'ptye6': device_add
+[32m[    0.320932] [33mdevice[0m: 'ptye7': device_add
+[32m[    0.321123] [33mdevice[0m: 'ptye8': device_add
+[32m[    0.321286] [33mdevice[0m: 'ptye9': device_add
+[32m[    0.321452] [33mdevice[0m: 'ptyea': device_add
+[32m[    0.321607] [33mdevice[0m: 'ptyeb': device_add
+[32m[    0.321770] [33mdevice[0m: 'ptyec': device_add
+[32m[    0.321913] [33mdevice[0m: 'ptyed': device_add
+[32m[    0.322051] [33mdevice[0m: 'ptyee': device_add
+[32m[    0.322194] [33mdevice[0m: 'ptyef': device_add
+[32m[    0.322452] [33mdevice[0m: 'ttyp0': device_add
+[32m[    0.322636] [33mdevice[0m: 'ttyp1': device_add
+[32m[    0.322962] [33mdevice[0m: 'ttyp2': device_add
+[32m[    0.323193] [33mdevice[0m: 'ttyp3': device_add
+[32m[    0.323415] [33mdevice[0m: 'ttyp4': device_add
+[32m[    0.323631] [33mdevice[0m: 'ttyp5': device_add
+[32m[    0.323829] [33mdevice[0m: 'ttyp6': device_add
+[32m[    0.324040] [33mdevice[0m: 'ttyp7': device_add
+[32m[    0.324250] [33mdevice[0m: 'ttyp8': device_add
+[32m[    0.324454] [33mdevice[0m: 'ttyp9': device_add
+[32m[    0.324652] [33mdevice[0m: 'ttypa': device_add
+[32m[    0.324823] [33mdevice[0m: 'ttypb': device_add
+[32m[    0.324992] [33mdevice[0m: 'ttypc': device_add
+[32m[    0.331013] [33mdevice[0m: 'ttypd': device_add
+[32m[    0.331401] [33mdevice[0m: 'ttype': device_add
+[32m[    0.331667] [33mdevice[0m: 'ttypf': device_add
+[32m[    0.331874] [33mdevice[0m: 'ttyq0': device_add
+[32m[    0.332096] [33mdevice[0m: 'ttyq1': device_add
+[32m[    0.332316] [33mdevice[0m: 'ttyq2': device_add
+[32m[    0.332638] [33mdevice[0m: 'ttyq3': device_add
+[32m[    0.332868] [33mdevice[0m: 'ttyq4': device_add
+[32m[    0.333081] [33mdevice[0m: 'ttyq5': device_add
+[32m[    0.333295] [33mdevice[0m: 'ttyq6': device_add
+[32m[    0.333515] [33mdevice[0m: 'ttyq7': device_add
+[32m[    0.333746] [33mdevice[0m: 'ttyq8': device_add
+[32m[    0.333968] [33mdevice[0m: 'ttyq9': device_add
+[32m[    0.334187] [33mdevice[0m: 'ttyqa': device_add
+[32m[    0.334407] [33mdevice[0m: 'ttyqb': device_add
+[32m[    0.334646] [33mdevice[0m: 'ttyqc': device_add
+[32m[    0.335024] [33mdevice[0m: 'ttyqd': device_add
+[32m[    0.335254] [33mdevice[0m: 'ttyqe': device_add
+[32m[    0.335430] [33mdevice[0m: 'ttyqf': device_add
+[32m[    0.335648] [33mdevice[0m: 'ttyr0': device_add
+[32m[    0.335863] [33mdevice[0m: 'ttyr1': device_add
+[32m[    0.336081] [33mdevice[0m: 'ttyr2': device_add
+[32m[    0.336307] [33mdevice[0m: 'ttyr3': device_add
+[32m[    0.336526] [33mdevice[0m: 'ttyr4': device_add
+[32m[    0.336741] [33mdevice[0m: 'ttyr5': device_add
+[32m[    0.336955] [33mdevice[0m: 'ttyr6': device_add
+[32m[    0.337180] [33mdevice[0m: 'ttyr7': device_add
+[32m[    0.337409] [33mdevice[0m: 'ttyr8': device_add
+[32m[    0.337628] [33mdevice[0m: 'ttyr9': device_add
+[32m[    0.342974] [33mdevice[0m: 'ttyra': device_add
+[32m[    0.343272] [33mdevice[0m: 'ttyrb': device_add
+[32m[    0.343427] [33mdevice[0m: 'ttyrc': device_add
+[32m[    0.343586] [33mdevice[0m: 'ttyrd': device_add
+[32m[    0.343730] [33mdevice[0m: 'ttyre': device_add
+[32m[    0.343874] [33mdevice[0m: 'ttyrf': device_add
+[32m[    0.344021] [33mdevice[0m: 'ttys0': device_add
+[32m[    0.344161] [33mdevice[0m: 'ttys1': device_add
+[32m[    0.344311] [33mdevice[0m: 'ttys2': device_add
+[32m[    0.344452] [33mdevice[0m: 'ttys3': device_add
+[32m[    0.344600] [33mdevice[0m: 'ttys4': device_add
+[32m[    0.344752] [33mdevice[0m: 'ttys5': device_add
+[32m[    0.344946] [33mdevice[0m: 'ttys6': device_add
+[32m[    0.345096] [33mdevice[0m: 'ttys7': device_add
+[32m[    0.345232] [33mdevice[0m: 'ttys8': device_add
+[32m[    0.345388] [33mdevice[0m: 'ttys9': device_add
+[32m[    0.345548] [33mdevice[0m: 'ttysa': device_add
+[32m[    0.345689] [33mdevice[0m: 'ttysb': device_add
+[32m[    0.345835] [33mdevice[0m: 'ttysc': device_add
+[32m[    0.345969] [33mdevice[0m: 'ttysd': device_add
+[32m[    0.346103] [33mdevice[0m: 'ttyse': device_add
+[32m[    0.346235] [33mdevice[0m: 'ttysf': device_add
+[32m[    0.346368] [33mdevice[0m: 'ttyt0': device_add
+[32m[    0.346519] [33mdevice[0m: 'ttyt1': device_add
+[32m[    0.346793] [33mdevice[0m: 'ttyt2': device_add
+[32m[    0.347040] [33mdevice[0m: 'ttyt3': device_add
+[32m[    0.347225] [33mdevice[0m: 'ttyt4': device_add
+[32m[    0.347369] [33mdevice[0m: 'ttyt5': device_add
+[32m[    0.347530] [33mdevice[0m: 'ttyt6': device_add
+[32m[    0.347674] [33mdevice[0m: 'ttyt7': device_add
+[32m[    0.347815] [33mdevice[0m: 'ttyt8': device_add
+[32m[    0.347951] [33mdevice[0m: 'ttyt9': device_add
+[32m[    0.348096] [33mdevice[0m: 'ttyta': device_add
+[32m[    0.348237] [33mdevice[0m: 'ttytb': device_add
+[32m[    0.348378] [33mdevice[0m: 'ttytc': device_add
+[32m[    0.348529] [33mdevice[0m: 'ttytd': device_add
+[32m[    0.348671] [33mdevice[0m: 'ttyte': device_add
+[32m[    0.348813] [33mdevice[0m: 'ttytf': device_add
+[32m[    0.348955] [33mdevice[0m: 'ttyu0': device_add
+[32m[    0.349096] [33mdevice[0m: 'ttyu1': device_add
+[32m[    0.354933] [33mdevice[0m: 'ttyu2': device_add
+[32m[    0.355362] [33mdevice[0m: 'ttyu3': device_add
+[32m[    0.355547] [33mdevice[0m: 'ttyu4': device_add
+[32m[    0.355727] [33mdevice[0m: 'ttyu5': device_add
+[32m[    0.355878] [33mdevice[0m: 'ttyu6': device_add
+[32m[    0.356054] [33mdevice[0m: 'ttyu7': device_add
+[32m[    0.356212] [33mdevice[0m: 'ttyu8': device_add
+[32m[    0.356356] [33mdevice[0m: 'ttyu9': device_add
+[32m[    0.356521] [33mdevice[0m: 'ttyua': device_add
+[32m[    0.356667] [33mdevice[0m: 'ttyub': device_add
+[32m[    0.356866] [33mdevice[0m: 'ttyuc': device_add
+[32m[    0.357014] [33mdevice[0m: 'ttyud': device_add
+[32m[    0.357155] [33mdevice[0m: 'ttyue': device_add
+[32m[    0.357299] [33mdevice[0m: 'ttyuf': device_add
+[32m[    0.357441] [33mdevice[0m: 'ttyv0': device_add
+[32m[    0.357608] [33mdevice[0m: 'ttyv1': device_add
+[32m[    0.357762] [33mdevice[0m: 'ttyv2': device_add
+[32m[    0.357899] [33mdevice[0m: 'ttyv3': device_add
+[32m[    0.358050] [33mdevice[0m: 'ttyv4': device_add
+[32m[    0.358193] [33mdevice[0m: 'ttyv5': device_add
+[32m[    0.358329] [33mdevice[0m: 'ttyv6': device_add
+[32m[    0.358468] [33mdevice[0m: 'ttyv7': device_add
+[32m[    0.358620] [33mdevice[0m: 'ttyv8': device_add
+[32m[    0.358895] [33mdevice[0m: 'ttyv9': device_add
+[32m[    0.359070] [33mdevice[0m: 'ttyva': device_add
+[32m[    0.359208] [33mdevice[0m: 'ttyvb': device_add
+[32m[    0.359379] [33mdevice[0m: 'ttyvc': device_add
+[32m[    0.359531] [33mdevice[0m: 'ttyvd': device_add
+[32m[    0.359674] [33mdevice[0m: 'ttyve': device_add
+[32m[    0.359836] [33mdevice[0m: 'ttyvf': device_add
+[32m[    0.359980] [33mdevice[0m: 'ttyw0': device_add
+[32m[    0.360133] [33mdevice[0m: 'ttyw1': device_add
+[32m[    0.360277] [33mdevice[0m: 'ttyw2': device_add
+[32m[    0.360419] [33mdevice[0m: 'ttyw3': device_add
+[32m[    0.360569] [33mdevice[0m: 'ttyw4': device_add
+[32m[    0.360710] [33mdevice[0m: 'ttyw5': device_add
+[32m[    0.360861] [33mdevice[0m: 'ttyw6': device_add
+[32m[    0.361068] [33mdevice[0m: 'ttyw7': device_add
+[32m[    0.361264] [33mdevice[0m: 'ttyw8': device_add
+[32m[    0.367156] [33mdevice[0m: 'ttyw9': device_add
+[32m[    0.367525] [33mdevice[0m: 'ttywa': device_add
+[32m[    0.367678] [33mdevice[0m: 'ttywb': device_add
+[32m[    0.367827] [33mdevice[0m: 'ttywc': device_add
+[32m[    0.367979] [33mdevice[0m: 'ttywd': device_add
+[32m[    0.368124] [33mdevice[0m: 'ttywe': device_add
+[32m[    0.368280] [33mdevice[0m: 'ttywf': device_add
+[32m[    0.368448] [33mdevice[0m: 'ttyx0': device_add
+[32m[    0.368614] [33mdevice[0m: 'ttyx1': device_add
+[32m[    0.368763] [33mdevice[0m: 'ttyx2': device_add
+[32m[    0.368904] [33mdevice[0m: 'ttyx3': device_add
+[32m[    0.369045] [33mdevice[0m: 'ttyx4': device_add
+[32m[    0.369186] [33mdevice[0m: 'ttyx5': device_add
+[32m[    0.369325] [33mdevice[0m: 'ttyx6': device_add
+[32m[    0.369467] [33mdevice[0m: 'ttyx7': device_add
+[32m[    0.369619] [33mdevice[0m: 'ttyx8': device_add
+[32m[    0.369763] [33mdevice[0m: 'ttyx9': device_add
+[32m[    0.369926] [33mdevice[0m: 'ttyxa': device_add
+[32m[    0.370082] [33mdevice[0m: 'ttyxb': device_add
+[32m[    0.370227] [33mdevice[0m: 'ttyxc': device_add
+[32m[    0.370366] [33mdevice[0m: 'ttyxd': device_add
+[32m[    0.370527] [33mdevice[0m: 'ttyxe': device_add
+[32m[    0.370813] [33mdevice[0m: 'ttyxf': device_add
+[32m[    0.371037] [33mdevice[0m: 'ttyy0': device_add
+[32m[    0.371189] [33mdevice[0m: 'ttyy1': device_add
+[32m[    0.371332] [33mdevice[0m: 'ttyy2': device_add
+[32m[    0.371471] [33mdevice[0m: 'ttyy3': device_add
+[32m[    0.371620] [33mdevice[0m: 'ttyy4': device_add
+[32m[    0.371759] [33mdevice[0m: 'ttyy5': device_add
+[32m[    0.371903] [33mdevice[0m: 'ttyy6': device_add
+[32m[    0.372044] [33mdevice[0m: 'ttyy7': device_add
+[32m[    0.372184] [33mdevice[0m: 'ttyy8': device_add
+[32m[    0.372327] [33mdevice[0m: 'ttyy9': device_add
+[32m[    0.372471] [33mdevice[0m: 'ttyya': device_add
+[32m[    0.372627] [33mdevice[0m: 'ttyyb': device_add
+[32m[    0.372775] [33mdevice[0m: 'ttyyc': device_add
+[32m[    0.372926] [33mdevice[0m: 'ttyyd': device_add
+[32m[    0.373065] [33mdevice[0m: 'ttyye': device_add
+[32m[    0.373205] [33mdevice[0m: 'ttyyf': device_add
+[32m[    0.373346] [33mdevice[0m: 'ttyz0': device_add
+[32m[    0.378945] [33mdevice[0m: 'ttyz1': device_add
+[32m[    0.379447] [33mdevice[0m: 'ttyz2': device_add
+[32m[    0.379671] [33mdevice[0m: 'ttyz3': device_add
+[32m[    0.379891] [33mdevice[0m: 'ttyz4': device_add
+[32m[    0.380117] [33mdevice[0m: 'ttyz5': device_add
+[32m[    0.380330] [33mdevice[0m: 'ttyz6': device_add
+[32m[    0.380561] [33mdevice[0m: 'ttyz7': device_add
+[32m[    0.380776] [33mdevice[0m: 'ttyz8': device_add
+[32m[    0.380980] [33mdevice[0m: 'ttyz9': device_add
+[32m[    0.381195] [33mdevice[0m: 'ttyza': device_add
+[32m[    0.381407] [33mdevice[0m: 'ttyzb': device_add
+[32m[    0.381643] [33mdevice[0m: 'ttyzc': device_add
+[32m[    0.381854] [33mdevice[0m: 'ttyzd': device_add
+[32m[    0.382065] [33mdevice[0m: 'ttyze': device_add
+[32m[    0.382285] [33mdevice[0m: 'ttyzf': device_add
+[32m[    0.382509] [33mdevice[0m: 'ttya0': device_add
+[32m[    0.382831] [33mdevice[0m: 'ttya1': device_add
+[32m[    0.383091] [33mdevice[0m: 'ttya2': device_add
+[32m[    0.383308] [33mdevice[0m: 'ttya3': device_add
+[32m[    0.383552] [33mdevice[0m: 'ttya4': device_add
+[32m[    0.383722] [33mdevice[0m: 'ttya5': device_add
+[32m[    0.383924] [33mdevice[0m: 'ttya6': device_add
+[32m[    0.384073] [33mdevice[0m: 'ttya7': device_add
+[32m[    0.384221] [33mdevice[0m: 'ttya8': device_add
+[32m[    0.384377] [33mdevice[0m: 'ttya9': device_add
+[32m[    0.384589] [33mdevice[0m: 'ttyaa': device_add
+[32m[    0.384763] [33mdevice[0m: 'ttyab': device_add
+[32m[    0.384964] [33mdevice[0m: 'ttyac': device_add
+[32m[    0.385108] [33mdevice[0m: 'ttyad': device_add
+[32m[    0.391026] [33mdevice[0m: 'ttyae': device_add
+[32m[    0.391337] [33mdevice[0m: 'ttyaf': device_add
+[32m[    0.391506] [33mdevice[0m: 'ttyb0': device_add
+[32m[    0.391667] [33mdevice[0m: 'ttyb1': device_add
+[32m[    0.391813] [33mdevice[0m: 'ttyb2': device_add
+[32m[    0.392004] [33mdevice[0m: 'ttyb3': device_add
+[32m[    0.392154] [33mdevice[0m: 'ttyb4': device_add
+[32m[    0.392314] [33mdevice[0m: 'ttyb5': device_add
+[32m[    0.392459] [33mdevice[0m: 'ttyb6': device_add
+[32m[    0.392613] [33mdevice[0m: 'ttyb7': device_add
+[32m[    0.392755] [33mdevice[0m: 'ttyb8': device_add
+[32m[    0.392919] [33mdevice[0m: 'ttyb9': device_add
+[32m[    0.393070] [33mdevice[0m: 'ttyba': device_add
+[32m[    0.393209] [33mdevice[0m: 'ttybb': device_add
+[32m[    0.393349] [33mdevice[0m: 'ttybc': device_add
+[32m[    0.393502] [33mdevice[0m: 'ttybd': device_add
+[32m[    0.393644] [33mdevice[0m: 'ttybe': device_add
+[32m[    0.393837] [33mdevice[0m: 'ttybf': device_add
+[32m[    0.394012] [33mdevice[0m: 'ttyc0': device_add
+[32m[    0.394209] [33mdevice[0m: 'ttyc1': device_add
+[32m[    0.394367] [33mdevice[0m: 'ttyc2': device_add
+[32m[    0.394568] [33mdevice[0m: 'ttyc3': device_add
+[32m[    0.394953] [33mdevice[0m: 'ttyc4': device_add
+[32m[    0.395168] [33mdevice[0m: 'ttyc5': device_add
+[32m[    0.395350] [33mdevice[0m: 'ttyc6': device_add
+[32m[    0.395518] [33mdevice[0m: 'ttyc7': device_add
+[32m[    0.395674] [33mdevice[0m: 'ttyc8': device_add
+[32m[    0.395815] [33mdevice[0m: 'ttyc9': device_add
+[32m[    0.395960] [33mdevice[0m: 'ttyca': device_add
+[32m[    0.396098] [33mdevice[0m: 'ttycb': device_add
+[32m[    0.396246] [33mdevice[0m: 'ttycc': device_add
+[32m[    0.396385] [33mdevice[0m: 'ttycd': device_add
+[32m[    0.396539] [33mdevice[0m: 'ttyce': device_add
+[32m[    0.396675] [33mdevice[0m: 'ttycf': device_add
+[32m[    0.396812] [33mdevice[0m: 'ttyd0': device_add
+[32m[    0.396957] [33mdevice[0m: 'ttyd1': device_add
+[32m[    0.397100] [33mdevice[0m: 'ttyd2': device_add
+[32m[    0.397241] [33mdevice[0m: 'ttyd3': device_add
+[32m[    0.397386] [33mdevice[0m: 'ttyd4': device_add
+[32m[    0.397540] [33mdevice[0m: 'ttyd5': device_add
+[32m[    0.397686] [33mdevice[0m: 'ttyd6': device_add
+[32m[    0.398160] [33mdevice[0m: 'ttyd7': device_add
+[32m[    0.407077] [33mdevice[0m: 'ttyd8': device_add
+[32m[    0.407375] [33mdevice[0m: 'ttyd9': device_add
+[32m[    0.407562] [33mdevice[0m: 'ttyda': device_add
+[32m[    0.407711] [33mdevice[0m: 'ttydb': device_add
+[32m[    0.407856] [33mdevice[0m: 'ttydc': device_add
+[32m[    0.407997] [33mdevice[0m: 'ttydd': device_add
+[32m[    0.408138] [33mdevice[0m: 'ttyde': device_add
+[32m[    0.408280] [33mdevice[0m: 'ttydf': device_add
+[32m[    0.408424] [33mdevice[0m: 'ttye0': device_add
+[32m[    0.408583] [33mdevice[0m: 'ttye1': device_add
+[32m[    0.408733] [33mdevice[0m: 'ttye2': device_add
+[32m[    0.408875] [33mdevice[0m: 'ttye3': device_add
+[32m[    0.409028] [33mdevice[0m: 'ttye4': device_add
+[32m[    0.409189] [33mdevice[0m: 'ttye5': device_add
+[32m[    0.409333] [33mdevice[0m: 'ttye6': device_add
+[32m[    0.409531] [33mdevice[0m: 'ttye7': device_add
+[32m[    0.409721] [33mdevice[0m: 'ttye8': device_add
+[32m[    0.409915] [33mdevice[0m: 'ttye9': device_add
+[32m[    0.410117] [33mdevice[0m: 'ttyea': device_add
+[32m[    0.410303] [33mdevice[0m: 'ttyeb': device_add
+[32m[    0.410492] [33mdevice[0m: 'ttyec': device_add
+[32m[    0.410925] [33mdevice[0m: 'ttyed': device_add
+[32m[    0.411167] [33mdevice[0m: 'ttyee': device_add
+[32m[    0.411375] [33mdevice[0m: 'ttyef': device_add
+[32m[    0.411928] [33mdevice[0m: 'ptmx': device_add
+[32m[    0.412169] [33mSerial[0m: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[32m[    0.412499] [33mdevice[0m: 'ttyS-serial_8250': device_add
+[32m[    0.412547] [33mbus[0m: 'workqueue': add device ttyS-serial_8250
+[32m[    0.412920] [0mRegistering platform device 'serial8250'. Parent at platform
+[32m[    0.412954] [33mdevice[0m: 'serial8250': device_add
+[32m[    0.412994] [33mbus[0m: 'platform': add device serial8250
+[32m[    0.413768] [33mdevice[0m: 'serial8250:0': device_add
+[32m[    0.413844] [33mbus[0m: 'serial-base': add device serial8250:0
+[32m[    0.414012] [33mserial-base serial8250:0[0m: bus: 'serial-base': __driver_probe_device: matched device with driver ctrl
+[32m[    0.414040] [33mserial-base serial8250:0[0m: bus: 'serial-base': really_probe: probing driver ctrl with device
+[32m[    0.414099] [33mctrl serial8250:0[0m: driver: 'ctrl': driver_bound: bound to device
+[32m[    0.414217] [33mctrl serial8250:0[0m: bus: 'serial-base': really_probe: bound device to driver ctrl
+[32m[    0.414565] [33mdevice[0m: 'serial8250:0.0': device_add
+[32m[    0.414607] [33mbus[0m: 'serial-base': add device serial8250:0.0
+[32m[    0.414782] [33mserial-base serial8250:0.0[0m: bus: 'serial-base': __driver_probe_device: matched device with driver port
+[32m[    0.414807] [33mserial-base serial8250:0.0[0m: bus: 'serial-base': really_probe: probing driver port with device
+[32m[    0.414852] [33mport serial8250:0.0[0m: driver: 'port': driver_bound: bound to device
+[32m[    0.414891] [33mport serial8250:0.0[0m: bus: 'serial-base': really_probe: bound device to driver port
+[32m[    0.415471] [33mdevice[0m: 'ttyS0': device_add
+[32m[    0.423178] [33mdevice[0m: 'serial8250:0.1': device_add
+[32m[    0.423350] [33mbus[0m: 'serial-base': add device serial8250:0.1
+[32m[    0.423444] [33mserial-base serial8250:0.1[0m: bus: 'serial-base': __driver_probe_device: matched device with driver port
+[32m[    0.423473] [33mserial-base serial8250:0.1[0m: bus: 'serial-base': really_probe: probing driver port with device
+[32m[    0.423528] [33mport serial8250:0.1[0m: driver: 'port': driver_bound: bound to device
+[32m[    0.423580] [33mport serial8250:0.1[0m: bus: 'serial-base': really_probe: bound device to driver port
+[32m[    0.423650] [33mdevice[0m: 'ttyS1': device_add
+[32m[    0.424020] [33mdevice[0m: 'serial8250:0.2': device_add
+[32m[    0.424060] [33mbus[0m: 'serial-base': add device serial8250:0.2
+[32m[    0.424111] [33mserial-base serial8250:0.2[0m: bus: 'serial-base': __driver_probe_device: matched device with driver port
+[32m[    0.424133] [33mserial-base serial8250:0.2[0m: bus: 'serial-base': really_probe: probing driver port with device
+[32m[    0.424172] [33mport serial8250:0.2[0m: driver: 'port': driver_bound: bound to device
+[32m[    0.424208] [33mport serial8250:0.2[0m: bus: 'serial-base': really_probe: bound device to driver port
+[32m[    0.424251] [33mdevice[0m: 'ttyS2': device_add
+[32m[    0.424511] [33mdevice[0m: 'serial8250:0.3': device_add
+[32m[    0.424552] [33mbus[0m: 'serial-base': add device serial8250:0.3
+[32m[    0.424602] [33mserial-base serial8250:0.3[0m: bus: 'serial-base': __driver_probe_device: matched device with driver port
+[32m[    0.424625] [33mserial-base serial8250:0.3[0m: bus: 'serial-base': really_probe: probing driver port with device
+[32m[    0.424661] [33mport serial8250:0.3[0m: driver: 'port': driver_bound: bound to device
+[32m[    0.424696] [33mport serial8250:0.3[0m: bus: 'serial-base': really_probe: bound device to driver port
+[32m[    0.424734] [33mdevice[0m: 'ttyS3': device_add
+[32m[    0.425023] [33mbus[0m: 'platform': add driver serial8250
+[32m[    0.425096] [33mplatform serial8250[0m: bus: 'platform': __driver_probe_device: matched device with driver serial8250
+[32m[    0.425118] [33mplatform serial8250[0m: bus: 'platform': really_probe: probing driver serial8250 with device
+[32m[    0.425366] [33mserial8250 serial8250[0m: no default pinctrl state
+[32m[    0.425747] [33mserial8250 serial8250[0m: driver: 'serial8250': driver_bound: bound to device
+[32m[    0.425791] [33mserial8250 serial8250[0m: bus: 'platform': really_probe: bound device to driver serial8250
+[32m[    0.425907] [33mbus[0m: 'platform': add driver of_serial
+[32m[    0.426119] [33mplatform 10000000.serial[0m: bus: 'platform': __driver_probe_device: matched device with driver of_serial
+[32m[    0.426189] [33mplatform 10000000.serial[0m: bus: 'platform': really_probe: probing driver of_serial with device
+[32m[    0.426223] [33mof_serial 10000000.serial[0m: no pinctrl handle
+[32m[    0.429688] [33mdevice[0m: 'ttyS0': device_unregister
+[32m[    0.441370] [33mprintk[0m: legacy console [ttyS0] disabled
+[32m[    0.441805] [33mbus[0m: 'serial-base': remove device serial8250:0.0
+[32m[    0.443549] [33mdevice[0m: '10000000.serial:0': device_add
+[32m[    0.443654] [33mbus[0m: 'serial-base': add device 10000000.serial:0
+[32m[    0.443783] [33mserial-base 10000000.serial:0[0m: bus: 'serial-base': __driver_probe_device: matched device with driver ctrl
+[32m[    0.443812] [33mserial-base 10000000.serial:0[0m: bus: 'serial-base': really_probe: probing driver ctrl with device
+[32m[    0.443855] [33mctrl 10000000.serial:0[0m: driver: 'ctrl': driver_bound: bound to device
+[32m[    0.443927] [33mctrl 10000000.serial:0[0m: bus: 'serial-base': really_probe: bound device to driver ctrl
+[32m[    0.443978] [33mdevice[0m: '10000000.serial:0.0': device_add
+[32m[    0.444024] [33mbus[0m: 'serial-base': add device 10000000.serial:0.0
+[32m[    0.444091] [33mserial-base 10000000.serial:0.0[0m: bus: 'serial-base': __driver_probe_device: matched device with driver port
+[32m[    0.444115] [33mserial-base 10000000.serial:0.0[0m: bus: 'serial-base': really_probe: probing driver port with device
+[32m[    0.444152] [33mport 10000000.serial:0.0[0m: driver: 'port': driver_bound: bound to device
+[32m[    0.444215] [33mport 10000000.serial:0.0[0m: bus: 'serial-base': really_probe: bound device to driver port
+[32m[    0.445375] [33m10000000.serial[0m: ttyS0 at MMIO 0x10000000 (irq = 12, base_baud = 230400) is a 16550A
+[32m[    0.455406] [33mprintk[0m: legacy console [ttyS0] enabled
+[32m[    0.455576] [33mprintk[0m: legacy bootconsole [ns16550a0] disabled
+[32m[    0.467232] [33mdevice[0m: 'ttyS0': device_add
+[32m[    0.467859] [33mof_serial 10000000.serial[0m: driver: 'of_serial': driver_bound: bound to device
+[32m[    0.468223] [33mof_serial 10000000.serial[0m: bus: 'platform': really_probe: bound device to driver of_serial
+[32m[    0.468826] [33mdevice[0m: 'ttyARC-arc-uart': device_add
+[32m[    0.468902] [33mbus[0m: 'workqueue': add device ttyARC-arc-uart
+[32m[    0.469107] [33mbus[0m: 'platform': add driver arc-uart
+[32m[    0.469405] [33mdevice[0m: 'ttyLF-fsl-linflexuart': device_add
+[32m[    0.469464] [33mbus[0m: 'workqueue': add device ttyLF-fsl-linflexuart
+[32m[    0.469632] [33mbus[0m: 'platform': add driver fsl-linflexuart
+[32m[    0.469926] [33mdevice[0m: 'ttySIF-sifive-serial': device_add
+[32m[    0.469980] [33mbus[0m: 'workqueue': add device ttySIF-sifive-serial
+[32m[    0.470133] [33mbus[0m: 'platform': add driver sifive-serial
+[32m[    0.470427] [33mdevice[0m: 'ttynull-ttynull': device_add
+[32m[    0.470466] [33mbus[0m: 'workqueue': add device ttynull-ttynull
+[32m[    0.470618] [33mdevice[0m: 'ttynull': device_add
+[32m[    0.471420] [33mbus[0m: 'platform': add driver riscv,iommu
+[32m[    0.479070] [33mbus[0m: 'platform': add driver grlib-apbps2
+[32m[    0.479464] [33mbus[0m: 'serio': add driver atkbd
+[32m[    0.479759] [33mbus[0m: 'serio': add driver psmouse
+[32m[    0.480007] [33mbus[0m: 'hid': registered
+[32m[    0.480091] [33mbus[0m: 'hid': add driver hid-generic
+[32m[    0.480307] [33mbus[0m: 'greybus': registered
+[32m[    0.480588] [33mbus[0m: 'ipack': registered
+[32m[    0.513149] [33mdevice[0m: 'cpu_dma_latency': device_add
+[32m[    0.515926] [33mclk[0m: Disabling unused clocks
+[32m[    0.543560] [33mFreeing initrd memory[0m: 3760K
+[32m[    0.586550] [33mFreeing unused kernel image (initmem) memory[0m: 252K
+[32m[    0.586788] [0mKernel memory protection not selected by kernel config.
+[32m[    0.586894] [0mRun /init as init process
+[32m[    0.586925] [0mwith arguments:
+[32m[    0.586960] [0m/init
+[32m[    0.587034] [0mwith environment:
+[32m[    0.587062] [0mHOME=/
+[32m[    0.587085] [0mTERM=linux
+[0minfo: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+skip: /proc/version not readable (CONFIG_PROC_FS may be off)
+ok: /sys/kernel exists
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+skip: procfs not mounted — skipping check-proc
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+ok: /sys/kernel exists
+ok: /sys/class exists
+ok: /sys/bus exists
+ok: /sys/devices exists
+skip: /sys/kernel/osrelease not readable
+skip: /sys/kernel/hostname not readable
+ok: /sys/class/tty exists
+skip: /sys/power not present
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+skip: dmesg not available
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+ok: /dev/zero: read 1 byte
+ok: /dev/console exists
+ok: /dev/urandom readable
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+skip: procfs not mounted — skipping check-kernel
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+skip: /proc/interrupts not available (CONFIG_PROC_FS may be off)
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+skip: dmesg not available
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+skip: no network support (CONFIG_NET likely off)
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+ok: /dev/urandom read 512 bytes
+ok: /dev/urandom read 4096 bytes (one page)
+ok: /dev/random present
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child wait
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+skip: /proc/sys not present (CONFIG_PROC_SYSCTL may be off)
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+skip: /proc/self/maps not readable — skipping mmap checks
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+skip: SIGTERM: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGKILL: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGUSR1: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: /proc/self/status: SigBlk not available
+skip: /proc/self/status: SigIgn not available
+skip: /proc/self/status: SigCgt not available
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+ok: 1 MiB through pipe intact (1048576 bytes)
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+skip: /proc/uptime not available
+skip: clock epoch: RTC not initialized (epoch=1)
+skip: /proc/uptime advance check: not available
+ok: sleep 0: zero-duration nanosleep exits successfully
+skip: /proc/timer_list not available (CONFIG_POSIX_TIMERS may be disabled)
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+skip: /proc/loadavg not available
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+skip: /proc/self/status: voluntary_ctxt_switches not available
+skip: /proc/self/status: nonvoluntary_ctxt_switches not available
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+skip: /proc/sys/kernel/sem absent (CONFIG_SYSVIPC may be off)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+skip: /proc/net absent (CONFIG_NET or CONFIG_PROC_FS may be off)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+skip: bind mount: /proc/mounts not available
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+skip: proc-sys-vm: procfs absent or vm sysctl unavailable
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+skip: proc-self-extended: /proc/self/fd absent (procfs disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/mnt)
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+skip: CONFIG_CGROUP_NS=n (no /proc/self/ns/cgroup)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: /proc/cpuinfo not readable
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=riscv64)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+skip: perf_event_paranoid absent (CONFIG_PERF_EVENTS=n)
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 8 bytes
+ok: align: 64-bit pointer size
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+ok: write: byte written at 5 GiB offset
+ok: position: 5 GiB + 1 after write
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+skip: prctl(PR_GET_SECCOMP) failed — seccomp not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+skip: io_uring_setup not available
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+skip: timerfd_create failed
+skip: eventfd failed
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+skip: proc/sysfs not available — proc-based field checks skipped
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.2.7-rc1+ #18 SMP PREEMPT_DYNAMIC 2026-09-17T22:06:54Z riscv64
+       PAGESIZE: 4096
+    CLOCKSOURCE: riscv_clocksource
+           USER: root uid=0
+           ASLR: n/a DMESG_RESTRICT: n/a  KPTR_RESTRICT: n/a          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+skip: CONFIG_SYSVIPC not available (/proc/sysvipc absent)
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+[  T324] reboot: Restarting system
