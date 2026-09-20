@@ -1,0 +1,112 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+Linux version 7.3.0-rc3 (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #35 PREEMPT 2026-09-20T09:34:37Z
+random: crng init done
+Machine model: riscv-virtio,qemu
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10005
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI SRST extension detected
+SBI DBCN extension detected
+earlycon: ns16550a0 MMIO:0x0000000010000000 (options '')
+printk: legacy bootconsole [ns16550a0] enabled
+stress (stress_inorder_work) failed with -35
+Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+Current swapper/0 pgtable: 4K pagesize, 57-bit VAs, pgdp=0x000000008055a000
+[0000000000000000] pgd=0000000000000000
+Oops [#1]
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.3.0-rc3 #35 PREEMPTLAZY 
+Hardware name: riscv-virtio,qemu (DT)
+epc : strncmp_zbb+0x1a/0x86
+ ra : kgdb_arch_handle_qxfer_pkt+0x1e/0x72
+epc : ffffffff80151ad4 ra : ffffffff8000b6ec sp : ff60000000ccfd20
+ gp : ffffffff80350630 tp : ff60000000cca000 t0 : 00000000000a7473
+ t1 : 0000000000a61258 t2 : 0000000000000000 s0 : 0000000000000000
+ s1 : 0000000000000000 a0 : 0000000000000000 a1 : ffffffff801f4108
+ a2 : 000000000000001f a3 : ffffffff80122eb2 a4 : ffffffff80231e88
+ a5 : 0000000000000001 a6 : ffffffff8003ca80 a7 : 000000000002800a
+ s2 : 0000000000000000 s3 : 0000000000000000 s4 : 0000000000000064
+ s5 : 0000000000000000 s6 : 00000000000003e8 s7 : ffffffff8025b048
+ s8 : 0000000000000008 s9 : ffffffff801568c0 s10: 0000000000000000
+ s11: 0000000000000000 t3 : ffffffff80703f38 t4 : 000000000000001f
+ t5 : ffffffffffffffff t6 : 0000000000000018 ssp : 0000000000000000
+status: 0000000200000120 badaddr: 0000000000000000 cause: 000000000000000d
+[<ffffffff80151ad4>] strncmp_zbb+0x1a/0x86
+[<ffffffff80053246>] kgdb_breakpoint+0x1c/0x2e
+[<ffffffff80123354>] run_plant_and_detach_test+0x46/0x90
+[<ffffffff801239a0>] configure_kgdbts+0x1c8/0x3f2
+[<ffffffff801568c0>] ignore_unknown_bootoption+0x0/0x4
+[<ffffffff8016a63c>] init_kgdbts+0x0/0x12
+[<ffffffff801574d6>] do_one_initcall+0x62/0xf0
+[<ffffffff801577a6>] kernel_init_freeable+0x1f2/0x20e
+[<ffffffff80152c44>] kernel_init+0x0/0x104
+[<ffffffff80152c5e>] kernel_init+0x1a/0x104
+[<ffffffff80152c44>] kernel_init+0x0/0x104
+[<ffffffff80007222>] ret_from_fork_kernel+0xc/0x6c
+[<ffffffff80152c44>] kernel_init+0x0/0x104
+[<ffffffff8015676a>] ret_from_exception_end+0x16/0x18
+Code: f393 0073 0eb3 00c5 9863 0403 ff93 ff8e 5463 05f5 (3283) 0005 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Rebooting in 5 seconds..
