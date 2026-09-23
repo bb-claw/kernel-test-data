@@ -1,0 +1,50 @@
+Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Linux version 7.2.8-rc1+ (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, GNU ld (GNU Binutils for Debian) 2.40) #9 SMP PREEMPT_DYNAMIC 2026-09-23T17:25:30Z
+random: crng init done
+Machine model: linux,dummy-virt
+earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+printk: legacy bootconsole [pl11] enabled
+Unable to handle kernel paging request at virtual address ffffffffc080002e
+Mem abort info:
+  ESR = 0x0000000096000046
+  EC = 0x25: DABT (current EL), IL = 32 bits
+  SET = 0, FnV = 0
+  EA = 0, S1PTW = 0
+  FSC = 0x06: level 2 translation fault
+Data abort info:
+  ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+  GCS = 0, Overlay = 0, DirtyBit = 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000040605000
+[ffffffffc080002e] pgd=0000000000000000, p4d=0000000040782403, pud=0000000040783403, pmd=0000000000000000
+Internal error: Oops: 0000000096000046 [#1]  SMP
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.2.8-rc1+ #9 PREEMPT(lazy) 
+Hardware name: linux,dummy-virt (DT)
+pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : 0xffff80008042fef0
+lr : 0xffff80008042fed4
+sp : ffff8000805cbd00
+x29: ffff8000805cbd00 x28: ffff8000803c9167 x27: ffff8000804100a8
+x26: ffff800080459068 x25: 0000000000000006 x24: 000000000000002e
+x23: ffff8000805cbd76 x22: ffff800080492cf8 x21: ffff8000805cbd78
+x20: 000000000000002e x19: ffffffffc080002e x18: 000000009a078843
+x17: 00000000b40cda0a x16: 00000000da565570 x15: 000000007ad3a841
+x14: 000000001437108e x13: 000000002b28e579 x12: 0000000051c06a9b
+x11: 000000009a26b4da x10: 00000000aa72705a x9 : 00000000a3d2ca56
+x8 : ffff0000014ba140 x7 : 0000000000000000 x6 : 0000000032c6d60b
+x5 : ffff800080492d30 x4 : 000000000000002f x3 : 000000000000002e
+x2 : 0000000000000000 x1 : ffff0000008dc000 x0 : 00000000ffffff87
+Call trace:
+ 0xffff80008042fef0 (P)
+ 0xffff8000804300a0
+ 0xffff800080410d3c
+ 0xffff800080411034
+ 0xffff800080375f4c
+ 0xffff8000800139dc
+Code: 929ffff3 12800f00 f2b81013 8b130313 (39000260) 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Kernel Offset: disabled
+CPU features: 0x00000000,000d0000,00000000,0400400b
+Memory Limit: none
+Rebooting in 5 seconds..
