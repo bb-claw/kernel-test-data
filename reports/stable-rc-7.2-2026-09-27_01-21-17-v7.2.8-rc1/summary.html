@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linux v7.2.8-rc1 — kernel-test report</title>
+<style>
+  body  { font-family: monospace; margin: 2em; color: #222; }
+  h1    { font-size: 1.2em; }
+  p     { margin: .3em 0; }
+  table { border-collapse: collapse; margin-top: 1em; }
+  th, td{ border: 1px solid #bbb; padding: .35em .75em; text-align: left; }
+  th    { background: #f0f0f0; }
+  .pass { background: #d4edda; color: #155724; font-weight: bold; }
+  .fail { background: #f8d7da; color: #721c24; font-weight: bold; }
+  .skip { background: #fff3cd; color: #856404; }
+  .unk  { color: #888; }
+  td a  { color: #0066cc; text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1>Linux v7.2.8-rc1 — boot test report</h1>
+<p>Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git</p>
+<p>Commit: 54e8ef17140e212d0d6a5dbabb65a66c63efe47e</p>
+<p>Host: x86_64 | AMD EPYC-Rome Processor | 7763 MiB</p>
+<p>Linker: lld</p>
+<p>Started: 2026-09-27T01:21:17Z</p>
+<p>Label: stable-rc</p>
+<p>Duration: 85m20s</p>
+<p><span class="fail" style="padding:.25em .6em;border-radius:3px">Overall: <strong>FAIL</strong></span></p>
+<p>Files: <a href="summary.txt">summary.txt</a> | <a href="summary.mail.txt">summary.mail.txt</a></p>
+<table>
+<tr><th>Config</th><th>Arch</th><th>Build</th><th>Boot</th><th>Tests</th><th>Started</th><th>Dur</th><th>Notes</th></tr>
+<tr><td>defconfig</td><td>x86_64</td><td class="pass"><a href="build-defconfig-x86_64.log">PASS</a></td><td class="pass"><a href="dmesg-defconfig-x86_64.txt">PASS</a></td><td>52/52</td><td>02:27:40</td><td>4m24s</td><td><a href="qemu-defconfig-x86_64.log">[qemu]</a></td></tr>
+<tr><td>defconfig</td><td>i386</td><td class="pass"><a href="build-defconfig-i386.log">PASS</a></td><td class="fail"><a href="dmesg-defconfig-i386.txt">FAIL</a></td><td>17/17</td><td>02:27:40</td><td>12m00s</td><td>Init started but TEST_DONE not reached — kernel may have crashed mid-test <a href="qemu-defconfig-i386.log">[qemu]</a></td></tr>
+<tr><td>defconfig</td><td>arm64</td><td class="pass"><a href="build-defconfig-arm64.log">PASS</a></td><td class="pass"><a href="dmesg-defconfig-arm64.txt">PASS</a></td><td>52/52</td><td>02:27:40</td><td>34s</td><td><a href="qemu-defconfig-arm64.log">[qemu]</a></td></tr>
+<tr><td>defconfig</td><td>riscv</td><td class="pass"><a href="build-defconfig-riscv.log">PASS</a></td><td class="pass"><a href="dmesg-defconfig-riscv.txt">PASS</a></td><td>52/52</td><td>02:27:40</td><td>31s</td><td><a href="qemu-defconfig-riscv.log">[qemu]</a></td></tr>
+<tr><td>tinyconfig</td><td>x86_64</td><td class="pass"><a href="build-tinyconfig-x86_64.log">PASS</a></td><td class="pass"><a href="dmesg-tinyconfig-x86_64.txt">PASS</a></td><td>52/52</td><td>02:27:40</td><td>4m01s</td><td><a href="qemu-tinyconfig-x86_64.log">[qemu]</a></td></tr>
+<tr><td>tinyconfig</td><td>i386</td><td class="pass"><a href="build-tinyconfig-i386.log">PASS</a></td><td class="pass"><a href="dmesg-tinyconfig-i386.txt">PASS</a></td><td>52/52</td><td>02:27:40</td><td>9m54s</td><td><a href="qemu-tinyconfig-i386.log">[qemu]</a></td></tr>
+<tr><td>tinyconfig</td><td>arm64</td><td class="pass"><a href="build-tinyconfig-arm64.log">PASS</a></td><td class="pass"><a href="dmesg-tinyconfig-arm64.txt">PASS</a></td><td>52/52</td><td>02:28:11</td><td>10s</td><td><a href="qemu-tinyconfig-arm64.log">[qemu]</a></td></tr>
+<tr><td>tinyconfig</td><td>riscv</td><td class="pass"><a href="build-tinyconfig-riscv.log">PASS</a></td><td class="pass"><a href="dmesg-tinyconfig-riscv.txt">PASS</a></td><td>52/52</td><td>02:28:14</td><td>9s</td><td><a href="qemu-tinyconfig-riscv.log">[qemu]</a></td></tr>
+<tr><td>kunitconfig</td><td>x86_64</td><td class="pass"><a href="build-kunitconfig-x86_64.log">PASS</a></td><td class="pass"><a href="dmesg-kunitconfig-x86_64.txt">PASS</a></td><td>kunit:259/259 sh:52/52</td><td>02:28:22</td><td>4m35s</td><td><a href="qemu-kunitconfig-x86_64.log">[qemu]</a></td></tr>
+<tr><td>kunitconfig</td><td>i386</td><td class="pass"><a href="build-kunitconfig-i386.log">PASS</a></td><td class="fail"><a href="dmesg-kunitconfig-i386.txt">FAIL</a></td><td>kunit:259/259 sh:17/17</td><td>02:28:23</td><td>12m00s</td><td>Init started but TEST_DONE not reached — kernel may have crashed mid-test <a href="qemu-kunitconfig-i386.log">[qemu]</a></td></tr>
+<tr><td>kunitconfig</td><td>arm64</td><td class="pass"><a href="build-kunitconfig-arm64.log">PASS</a></td><td class="pass"><a href="dmesg-kunitconfig-arm64.txt">PASS</a></td><td>kunit:259/259 sh:52/52</td><td>02:31:41</td><td>43s</td><td><a href="qemu-kunitconfig-arm64.log">[qemu]</a></td></tr>
+<tr><td>kunitconfig</td><td>riscv</td><td class="pass"><a href="build-kunitconfig-riscv.log">PASS</a></td><td class="pass"><a href="dmesg-kunitconfig-riscv.txt">PASS</a></td><td>kunit:28/28 sh:52/52</td><td>02:32:04</td><td>30s</td><td><a href="qemu-kunitconfig-riscv.log">[qemu]</a></td></tr>
+<tr><td>randdefconfig</td><td>x86_64</td><td class="pass"><a href="build-randdefconfig-x86_64.log">PASS</a></td><td class="pass"><a href="dmesg-randdefconfig-x86_64.txt">PASS</a></td><td>52/52</td><td>02:32:25</td><td>6m37s</td><td><a href="qemu-randdefconfig-x86_64.log">[qemu]</a></td></tr>
+<tr><td>randdefconfig</td><td>i386</td><td class="pass"><a href="build-randdefconfig-i386.log">PASS</a></td><td class="pass"><a href="dmesg-randdefconfig-i386.txt">PASS</a></td><td>52/52</td><td>02:32:34</td><td>11m51s</td><td><a href="qemu-randdefconfig-i386.log">[qemu]</a></td></tr>
+<tr><td>randdefconfig</td><td>arm64</td><td class="pass"><a href="build-randdefconfig-arm64.log">PASS</a></td><td class="pass"><a href="dmesg-randdefconfig-arm64.txt">PASS</a></td><td>52/52</td><td>02:32:57</td><td>32s</td><td><a href="qemu-randdefconfig-arm64.log">[qemu]</a></td></tr>
+<tr><td>randdefconfig</td><td>riscv</td><td class="pass"><a href="build-randdefconfig-riscv.log">PASS</a></td><td class="pass"><a href="dmesg-randdefconfig-riscv.txt">PASS</a></td><td>52/52</td><td>02:33:30</td><td>26s</td><td><a href="qemu-randdefconfig-riscv.log">[qemu]</a></td></tr>
+<tr><td>rand500config</td><td>x86_64</td><td class="pass"><a href="build-rand500config-x86_64.log">PASS</a></td><td class="pass"><a href="dmesg-rand500config-x86_64.txt">PASS</a></td><td>52/52</td><td>02:33:56</td><td>7m11s</td><td><a href="qemu-rand500config-x86_64.log">[qemu]</a></td></tr>
+<tr><td>rand500config</td><td>i386</td><td class="pass"><a href="build-rand500config-i386.log">PASS</a></td><td class="fail"><a href="dmesg-rand500config-i386.txt">FAIL</a></td><td>0/0</td><td>02:37:34</td><td>9m03s</td><td>Did not reach init (exit 0) <a href="qemu-rand500config-i386.log">[qemu]</a></td></tr>
+<tr><td>rand500config</td><td>arm64</td><td class="pass"><a href="build-rand500config-arm64.log">PASS</a></td><td class="pass"><a href="dmesg-rand500config-arm64.txt">PASS</a></td><td>51/52</td><td>02:39:02</td><td>32s</td><td><a href="qemu-rand500config-arm64.log">[qemu]</a> <span class="fail">failed: 490_bpf</span></td></tr>
+<tr><td>rand500config</td><td>riscv</td><td class="pass"><a href="build-rand500config-riscv.log">PASS</a></td><td class="pass"><a href="dmesg-rand500config-riscv.txt">PASS</a></td><td>52/52</td><td>02:39:35</td><td>24s</td><td><a href="qemu-rand500config-riscv.log">[qemu]</a></td></tr>
+</table>
+<h2 style="font-size:1em;margin-top:1.5em">Config fingerprints (sha256)</h2>
+<table>
+<tr><th>Config</th><th>Arch</th><th>SHA256</th><th>Verified</th><th>File</th><th>Extras</th></tr>
+<tr><td>defconfig</td><td>x86_64</td><td style="font-size:.85em">dc441987e24e5b0a56ba18506772fc0ebd1f065f2cfa531e40d07c39d70dd243</td><td class="pass">OK</td><td><a href="kconfig-defconfig-x86_64.config">kconfig-defconfig-x86_64.config</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>i386</td><td style="font-size:.85em">270853160ba1a03395dab0bfe6bbbf7e2db5edeefe128a723005e7af70596a83</td><td class="pass">OK</td><td><a href="kconfig-defconfig-i386.config">kconfig-defconfig-i386.config</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>arm64</td><td style="font-size:.85em">444dca81c81130129d0fed286529495f329ee4ddd297d0d805c3bf6909a84626</td><td class="pass">OK</td><td><a href="kconfig-defconfig-arm64.config">kconfig-defconfig-arm64.config</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>riscv</td><td style="font-size:.85em">915371bad8fb87aab2c15a99b34ddb52e24c81615c7b03ca8b5f6a059f6689ff</td><td class="pass">OK</td><td><a href="kconfig-defconfig-riscv.config">kconfig-defconfig-riscv.config</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>x86_64</td><td style="font-size:.85em">3a153ea958299f99b6e287426df66868d1c9d152725c44f96525d33d78dc1548</td><td class="pass">OK</td><td><a href="kconfig-tinyconfig-x86_64.config">kconfig-tinyconfig-x86_64.config</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>i386</td><td style="font-size:.85em">aeba61bba2957c14ced3cc4a502c85783536ab0c06c22935f7fe40fef90ae8c4</td><td class="pass">OK</td><td><a href="kconfig-tinyconfig-i386.config">kconfig-tinyconfig-i386.config</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>arm64</td><td style="font-size:.85em">83b38b98c31051c8be15940f331417ade6f589b29daca9f28bb8f9a9609545d4</td><td class="pass">OK</td><td><a href="kconfig-tinyconfig-arm64.config">kconfig-tinyconfig-arm64.config</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>riscv</td><td style="font-size:.85em">ebc5bf4eeb2ab3806bff55763cb428b64817f4874da32ef15df9cfd508cdab2f</td><td class="pass">OK</td><td><a href="kconfig-tinyconfig-riscv.config">kconfig-tinyconfig-riscv.config</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>x86_64</td><td style="font-size:.85em">7f261aa029064753b4da291b7ffc36bf1cbc15e80629a71067618d100c353820</td><td class="pass">OK</td><td><a href="kconfig-kunitconfig-x86_64.config">kconfig-kunitconfig-x86_64.config</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>i386</td><td style="font-size:.85em">458474b31a752988fd861dbaf142ee9f458a92dcfc116c2a9e7520785de07c11</td><td class="pass">OK</td><td><a href="kconfig-kunitconfig-i386.config">kconfig-kunitconfig-i386.config</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>arm64</td><td style="font-size:.85em">5ccddbdb6fac8adbb6e3429b3eab7bbe4776cdbc6e921a0392fbd7092532fea8</td><td class="pass">OK</td><td><a href="kconfig-kunitconfig-arm64.config">kconfig-kunitconfig-arm64.config</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>riscv</td><td style="font-size:.85em">4a46859ad949207b647fe33012f232175ac30d3774eaca612fe7e1f2f3e1a89d</td><td class="pass">OK</td><td><a href="kconfig-kunitconfig-riscv.config">kconfig-kunitconfig-riscv.config</a></td><td>—</td></tr>
+<tr><td>randdefconfig</td><td>x86_64</td><td style="font-size:.85em">fcd90783c8aa552d4877a7ee299a04d7419093b1926efec4564bb6e30e32aba6</td><td class="pass">OK</td><td><a href="kconfig-randdefconfig-x86_64.config">kconfig-randdefconfig-x86_64.config</a></td><td><a href="randdef-disabled-randdefconfig-x86_64.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>i386</td><td style="font-size:.85em">5ff8bbef1299898ae200d9d07e3eac743997ba64c1b23fdb49807e72171a72ca</td><td class="pass">OK</td><td><a href="kconfig-randdefconfig-i386.config">kconfig-randdefconfig-i386.config</a></td><td><a href="randdef-disabled-randdefconfig-i386.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>arm64</td><td style="font-size:.85em">0f07232b172f398472d4eefbfdd5ea3bc1d3f34e569daedbe1c43b0ece41b406</td><td class="pass">OK</td><td><a href="kconfig-randdefconfig-arm64.config">kconfig-randdefconfig-arm64.config</a></td><td><a href="randdef-disabled-randdefconfig-arm64.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>riscv</td><td style="font-size:.85em">9dd9d32657759008567d71e41a44c78ac21011ab3e9fac51aa6dd34efd1e8896</td><td class="pass">OK</td><td><a href="kconfig-randdefconfig-riscv.config">kconfig-randdefconfig-riscv.config</a></td><td><a href="randdef-disabled-randdefconfig-riscv.config">randdef-disabled</a></td></tr>
+<tr><td>rand500config</td><td>x86_64</td><td style="font-size:.85em">20f6a31ecaed2567a6a596c18db413d12d270b92b11fb98ef83cf79e375921a8</td><td class="pass">OK</td><td><a href="kconfig-rand500config-x86_64.config">kconfig-rand500config-x86_64.config</a></td><td><a href="rand-sampled-rand500config-x86_64.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>i386</td><td style="font-size:.85em">222907b570e343cafb63ed87dd9d954a810c414f7e9b16fb369b84721d182a45</td><td class="pass">OK</td><td><a href="kconfig-rand500config-i386.config">kconfig-rand500config-i386.config</a></td><td><a href="rand-sampled-rand500config-i386.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>arm64</td><td style="font-size:.85em">09f6be4cae8d2288e2386fb34097e899e2bc8f5d358590556caa4a2a4f09de02</td><td class="pass">OK</td><td><a href="kconfig-rand500config-arm64.config">kconfig-rand500config-arm64.config</a></td><td><a href="rand-sampled-rand500config-arm64.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>riscv</td><td style="font-size:.85em">de05cd49aa6aabe2fbd509953d82e526b1d07d95f18c24fa41d68cc7eb242b60</td><td class="pass">OK</td><td><a href="kconfig-rand500config-riscv.config">kconfig-rand500config-riscv.config</a></td><td><a href="rand-sampled-rand500config-riscv.config">rand-sampled</a></td></tr>
+</table>
+<h2 style="font-size:1em;margin-top:1.5em">All report files</h2>
+<table>
+<tr><th>Config</th><th>Arch</th><th>dmesg</th><th>build log</th><th>QEMU log</th><th>kconfig</th><th>Extras</th></tr>
+<tr><td>defconfig</td><td>x86_64</td><td><a href="dmesg-defconfig-x86_64.txt">dmesg</a></td><td><a href="build-defconfig-x86_64.log">build.log</a></td><td><a href="qemu-defconfig-x86_64.log">qemu.log</a></td><td><a href="kconfig-defconfig-x86_64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>i386</td><td><a href="dmesg-defconfig-i386.txt">dmesg</a></td><td><a href="build-defconfig-i386.log">build.log</a></td><td><a href="qemu-defconfig-i386.log">qemu.log</a></td><td><a href="kconfig-defconfig-i386.config">kconfig</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>arm64</td><td><a href="dmesg-defconfig-arm64.txt">dmesg</a></td><td><a href="build-defconfig-arm64.log">build.log</a></td><td><a href="qemu-defconfig-arm64.log">qemu.log</a></td><td><a href="kconfig-defconfig-arm64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>defconfig</td><td>riscv</td><td><a href="dmesg-defconfig-riscv.txt">dmesg</a></td><td><a href="build-defconfig-riscv.log">build.log</a></td><td><a href="qemu-defconfig-riscv.log">qemu.log</a></td><td><a href="kconfig-defconfig-riscv.config">kconfig</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>x86_64</td><td><a href="dmesg-tinyconfig-x86_64.txt">dmesg</a></td><td><a href="build-tinyconfig-x86_64.log">build.log</a></td><td><a href="qemu-tinyconfig-x86_64.log">qemu.log</a></td><td><a href="kconfig-tinyconfig-x86_64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>i386</td><td><a href="dmesg-tinyconfig-i386.txt">dmesg</a></td><td><a href="build-tinyconfig-i386.log">build.log</a></td><td><a href="qemu-tinyconfig-i386.log">qemu.log</a></td><td><a href="kconfig-tinyconfig-i386.config">kconfig</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>arm64</td><td><a href="dmesg-tinyconfig-arm64.txt">dmesg</a></td><td><a href="build-tinyconfig-arm64.log">build.log</a></td><td><a href="qemu-tinyconfig-arm64.log">qemu.log</a></td><td><a href="kconfig-tinyconfig-arm64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>tinyconfig</td><td>riscv</td><td><a href="dmesg-tinyconfig-riscv.txt">dmesg</a></td><td><a href="build-tinyconfig-riscv.log">build.log</a></td><td><a href="qemu-tinyconfig-riscv.log">qemu.log</a></td><td><a href="kconfig-tinyconfig-riscv.config">kconfig</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>x86_64</td><td><a href="dmesg-kunitconfig-x86_64.txt">dmesg</a></td><td><a href="build-kunitconfig-x86_64.log">build.log</a></td><td><a href="qemu-kunitconfig-x86_64.log">qemu.log</a></td><td><a href="kconfig-kunitconfig-x86_64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>i386</td><td><a href="dmesg-kunitconfig-i386.txt">dmesg</a></td><td><a href="build-kunitconfig-i386.log">build.log</a></td><td><a href="qemu-kunitconfig-i386.log">qemu.log</a></td><td><a href="kconfig-kunitconfig-i386.config">kconfig</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>arm64</td><td><a href="dmesg-kunitconfig-arm64.txt">dmesg</a></td><td><a href="build-kunitconfig-arm64.log">build.log</a></td><td><a href="qemu-kunitconfig-arm64.log">qemu.log</a></td><td><a href="kconfig-kunitconfig-arm64.config">kconfig</a></td><td>—</td></tr>
+<tr><td>kunitconfig</td><td>riscv</td><td><a href="dmesg-kunitconfig-riscv.txt">dmesg</a></td><td><a href="build-kunitconfig-riscv.log">build.log</a></td><td><a href="qemu-kunitconfig-riscv.log">qemu.log</a></td><td><a href="kconfig-kunitconfig-riscv.config">kconfig</a></td><td>—</td></tr>
+<tr><td>randdefconfig</td><td>x86_64</td><td><a href="dmesg-randdefconfig-x86_64.txt">dmesg</a></td><td><a href="build-randdefconfig-x86_64.log">build.log</a></td><td><a href="qemu-randdefconfig-x86_64.log">qemu.log</a></td><td><a href="kconfig-randdefconfig-x86_64.config">kconfig</a></td><td><a href="randdef-disabled-randdefconfig-x86_64.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>i386</td><td><a href="dmesg-randdefconfig-i386.txt">dmesg</a></td><td><a href="build-randdefconfig-i386.log">build.log</a></td><td><a href="qemu-randdefconfig-i386.log">qemu.log</a></td><td><a href="kconfig-randdefconfig-i386.config">kconfig</a></td><td><a href="randdef-disabled-randdefconfig-i386.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>arm64</td><td><a href="dmesg-randdefconfig-arm64.txt">dmesg</a></td><td><a href="build-randdefconfig-arm64.log">build.log</a></td><td><a href="qemu-randdefconfig-arm64.log">qemu.log</a></td><td><a href="kconfig-randdefconfig-arm64.config">kconfig</a></td><td><a href="randdef-disabled-randdefconfig-arm64.config">randdef-disabled</a></td></tr>
+<tr><td>randdefconfig</td><td>riscv</td><td><a href="dmesg-randdefconfig-riscv.txt">dmesg</a></td><td><a href="build-randdefconfig-riscv.log">build.log</a></td><td><a href="qemu-randdefconfig-riscv.log">qemu.log</a></td><td><a href="kconfig-randdefconfig-riscv.config">kconfig</a></td><td><a href="randdef-disabled-randdefconfig-riscv.config">randdef-disabled</a></td></tr>
+<tr><td>rand500config</td><td>x86_64</td><td><a href="dmesg-rand500config-x86_64.txt">dmesg</a></td><td><a href="build-rand500config-x86_64.log">build.log</a></td><td><a href="qemu-rand500config-x86_64.log">qemu.log</a></td><td><a href="kconfig-rand500config-x86_64.config">kconfig</a></td><td><a href="rand-sampled-rand500config-x86_64.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>i386</td><td><a href="dmesg-rand500config-i386.txt">dmesg</a></td><td><a href="build-rand500config-i386.log">build.log</a></td><td><a href="qemu-rand500config-i386.log">qemu.log</a></td><td><a href="kconfig-rand500config-i386.config">kconfig</a></td><td><a href="rand-sampled-rand500config-i386.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>arm64</td><td><a href="dmesg-rand500config-arm64.txt">dmesg</a></td><td><a href="build-rand500config-arm64.log">build.log</a></td><td><a href="qemu-rand500config-arm64.log">qemu.log</a></td><td><a href="kconfig-rand500config-arm64.config">kconfig</a></td><td><a href="rand-sampled-rand500config-arm64.config">rand-sampled</a></td></tr>
+<tr><td>rand500config</td><td>riscv</td><td><a href="dmesg-rand500config-riscv.txt">dmesg</a></td><td><a href="build-rand500config-riscv.log">build.log</a></td><td><a href="qemu-rand500config-riscv.log">qemu.log</a></td><td><a href="kconfig-rand500config-riscv.config">kconfig</a></td><td><a href="rand-sampled-rand500config-riscv.config">rand-sampled</a></td></tr>
+</table>
+</body>
+</html>
