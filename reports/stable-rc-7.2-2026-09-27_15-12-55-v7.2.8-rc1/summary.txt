@@ -1,0 +1,76 @@
+Subject: [REPORT] Linux v7.2.8-rc1 boot test: PASS on x86_64/i386/arm64/riscv
+build and booted: PASS
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           54e8ef17140e212d0d6a5dbabb65a66c63efe47e
+Host:             x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <benjamin.boortz@secure.mailbox.org>
+
+---
+
+Linux v7.2.8-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     54e8ef17140e212d0d6a5dbabb65a66c63efe47e
+Host:       x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:     lld
+Started:    2026-09-27T15:12:55Z
+Duration:   17m13s
+Result:     PASS
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinyconfig       x86_64   PASS     PASS         52/52          15:24:00  2m51s    
+tinyconfig       i386     PASS     PASS         52/52          15:24:00  5m45s    
+tinyconfig       arm64    PASS     PASS         52/52          15:24:00  14s      
+tinyconfig       riscv    PASS     PASS         52/52          15:24:00  12s      
+defconfig        x86_64   PASS     PASS         52/52          15:24:00  3m13s    
+defconfig        i386     PASS     PASS         52/52          15:24:00  6m08s    
+defconfig        arm64    PASS     PASS         52/52          15:24:00  39s      
+defconfig        riscv    PASS     PASS         52/52          15:24:00  33s      
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinyconfig       x86_64   3a153ea958299f99b6e287426df66868d1c9d152725c44f96525d33d78dc1548 OK         kconfig-tinyconfig-x86_64.config
+  tinyconfig       i386     aeba61bba2957c14ced3cc4a502c85783536ab0c06c22935f7fe40fef90ae8c4 OK         kconfig-tinyconfig-i386.config
+  tinyconfig       arm64    83b38b98c31051c8be15940f331417ade6f589b29daca9f28bb8f9a9609545d4 OK         kconfig-tinyconfig-arm64.config
+  tinyconfig       riscv    ebc5bf4eeb2ab3806bff55763cb428b64817f4874da32ef15df9cfd508cdab2f OK         kconfig-tinyconfig-riscv.config
+  defconfig        x86_64   dc441987e24e5b0a56ba18506772fc0ebd1f065f2cfa531e40d07c39d70dd243 OK         kconfig-defconfig-x86_64.config
+  defconfig        i386     270853160ba1a03395dab0bfe6bbbf7e2db5edeefe128a723005e7af70596a83 OK         kconfig-defconfig-i386.config
+  defconfig        arm64    444dca81c81130129d0fed286529495f329ee4ddd297d0d805c3bf6909a84626 OK         kconfig-defconfig-arm64.config
+  defconfig        riscv    915371bad8fb87aab2c15a99b34ddb52e24c81615c7b03ca8b5f6a059f6689ff OK         kconfig-defconfig-riscv.config
+
+Perf build: PASS
+
+Report dir: /home/mainuser/git/kernel-test-data/reports/stable-rc-7.2-2026-09-27_15-12-55-v7.2.8-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 11m00s
+  Test  wall time : 6m08s
+  ccache hit rate : 99%  (7742 hits / 7783 total)
+  peak cc1 jobs   : 7  (kbuild makes: 24)
+  peak CPU%       : 439%  (load: 2.41)
+
+  Per-combo build times:
+    defconfig-arm64                      73s
+    defconfig-i386                       616s
+    defconfig-riscv                      49s
+    defconfig-x86_64                     644s
+    tinyconfig-arm64                     16s
+    tinyconfig-i386                      134s
+    tinyconfig-riscv                     16s
+    tinyconfig-x86_64                    142s
+
+  Per-combo test times:
+    defconfig-arm64                      39s
+    defconfig-i386                       368s
+    defconfig-riscv                      33s
+    defconfig-x86_64                     193s
+    tinyconfig-arm64                     14s
+    tinyconfig-i386                      345s
+    tinyconfig-riscv                     12s
+    tinyconfig-x86_64                    171s
