@@ -1,0 +1,53 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    0.000000] Linux version 7.2.8-rc1+ (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, Debian LLD 18.1.8) #10 SMP PREEMPT 2026-09-28T17:16:39Z
+[    0.000000] random: crng init done
+[    0.000000] Machine model: linux,dummy-virt
+[    0.000000] earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+[    0.000000] printk: legacy bootconsole [pl11] enabled
+[    0.670920] torture module --- rcu:  disable_onoff_at_boot=0 ftrace_dump_at_shutdown=0 verbose_sleep_frequency=0 verbose_sleep_duration=1 random_shuffle=0 still booting
+[    0.671159] rcu-ref-scale: --- Start of test:  verbose=0 verbose_batched=0 shutdown_secs=300 holdoff=10 lookup_instances=0 loops=10000 nreaders=-1 nruns=30 readdelay=0
+[    1.018988] Unable to handle kernel paging request at virtual address ffffffffc080002e
+[    1.019045] Mem abort info:
+[    1.019056]   ESR = 0x0000000096000046
+[    1.019087]   EC = 0x25: DABT (current EL), IL = 32 bits
+[    1.019105]   SET = 0, FnV = 0
+[    1.019137]   EA = 0, S1PTW = 0
+[    1.019214]   FSC = 0x06: level 2 translation fault
+[    1.019267] Data abort info:
+[    1.019285]   ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+[    1.019305]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+[    1.019321]   GCS = 0, Overlay = 0, DirtyBit = 0
+[    1.019383] swapper pgtable: 4k pages, 48-bit VAs, pgdp=000000004085b000
+[    1.019421] [ffffffffc080002e] pgd=0000000000000000, p4d=0000000040a16403, pud=0000000040a17403, pmd=0000000000000000
+[    1.019771] Internal error: Oops: 0000000096000046 [#1]  SMP
+[    1.022162] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Tainted: G        W           7.2.8-rc1+ #10 PREEMPTLAZY 
+[    1.022460] Tainted: [W]=WARN
+[    1.022550] Hardware name: linux,dummy-virt (DT)
+[    1.022671] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    1.022841] pc : dme1737_isa_detect+0x28/0xe0
+[    1.022980] lr : dme1737_init+0x3c/0x170
+[    1.023088] sp : ffff80008085bd20
+[    1.023191] x29: ffff80008085bd20 x28: ffff80008063bcf1 x27: ffff8000806600a8
+[    1.023394] x26: ffff8000806a9078 x25: 0000000000000006 x24: ffff800080654ca0
+[    1.023690] x23: ffff800080648f20 x22: 0000000000000000 x21: ffff000000cde000
+[    1.023975] x20: ffff800080786228 x19: ffffffffc080002e x18: 00000000000002ea
+[    1.024196] x17: 000000002b002ab2 x16: 000000005780eb7a x15: 000000000000000a
+[    1.024392] x14: ffff80008085bb48 x13: 00000000ffffffff x12: 00000000ffffffff
+[    1.024653] x11: 0000000000000000 x10: ffff000000f7fa1c x9 : ffff000000f7f264
+[    1.024936] x8 : 000000003d4d554e x7 : 00000000000002ea x6 : ffff800080805278
+[    1.025155] x5 : ffff80008085bd7e x4 : 000000000000002e x3 : ffff000000cde000
+[    1.025371] x2 : 0000000000000000 x1 : 0000000000000055 x0 : 000000000000002e
+[    1.025622] Call trace:
+[    1.025723]  dme1737_isa_detect+0x28/0xe0 (P)
+[    1.025863]  dme1737_init+0x3c/0x170
+[    1.025968]  do_one_initcall+0x6c/0x130
+[    1.026076]  kernel_init_freeable+0x284/0x288
+[    1.026208]  kernel_init+0x20/0x120
+[    1.026316]  ret_from_fork+0x10/0x20
+[    1.026702] Code: 929ffff3 52800aa1 f2b81013 8b20c273 (39000261) 
+[    1.027019] ---[ end trace 0000000000000000 ]---
+[    1.053491] Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+[    1.054222] Kernel Offset: disabled
+[    1.054395] CPU features: 0x00000000,000d0000,00000000,0400400b
+[    1.054855] Memory Limit: none
+[    1.055331] Rebooting in 5 seconds..
