@@ -1,0 +1,54 @@
+Subject: [REPORT] Linux v7.3-rc5 boot test: FAIL on x86_64/i386/arm64/riscv
+build and booted: FAIL
+Label:            mainline
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:           72d3fcf802c45d00b300f25b848a93c3a2bd7c7e
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.3-rc5 boot test report
+Label:      mainline
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:     72d3fcf802c45d00b300f25b848a93c3a2bd7c7e
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-10-02T15:38:44Z
+Duration:   112m42s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+allmodconfig     x86_64   FAIL     build-only   —            15:38:45  27s      
+allmodconfig     i386     TIMEOUT  build-only   —            15:38:45  60m05s   
+allmodconfig     arm64    FAIL     build-only   —            15:38:45  112m41s  
+allmodconfig     riscv    FAIL     build-only   —            15:38:45  5m23s    
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  allmodconfig     x86_64   ed3c26490a2aa6662d80f3845b04baef4ced0c73cd764e871d36469d7086a31c OK         kconfig-allmodconfig-x86_64.config
+  allmodconfig     i386     a2f1c3c4034f9ecfbda8456f8fab71610754b50564af6640e7e0875aa1162772 OK         kconfig-allmodconfig-i386.config
+  allmodconfig     arm64    da4ae42c0b0f3680efad2b1e8b3d75e9825758d1dba6366fd2944dc580dd34ab OK         kconfig-allmodconfig-arm64.config
+  allmodconfig     riscv    8cad3cb3f2a8007d7c068f12ed161f2f3af0fbb6a025743e274f0e4f082a0979 OK         kconfig-allmodconfig-riscv.config
+
+Perf build: PASS
+
+Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.3-2026-10-02_17-38-44-v7.3-rc5/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 112m41s
+  Test  wall time : 0m00s
+  ccache hit rate : 7%  (2759 hits / 37627 total)
+  peak cc1 jobs   : 12  (kbuild makes: 22)
+  peak CPU%       : 1464%  (load: 5.68)
+
+  Per-combo build times:
+    allmodconfig-arm64                   6761s
+    allmodconfig-i386                    3605s
+    allmodconfig-riscv                   323s
+    allmodconfig-x86_64                  27s
