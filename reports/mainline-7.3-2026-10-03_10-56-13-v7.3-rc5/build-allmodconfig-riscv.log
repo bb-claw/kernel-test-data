@@ -1,0 +1,101 @@
+  SYNC    include/config/auto.conf
+  VDSOLD  arch/riscv/kernel/vdso_cfi/vdso-cfi.so.dbg
+ld.lld: error: unknown argument '-fcf-protection=full'
+  VDSOSYM include/generated/vdso-cfi-offsets.h
+riscv64-linux-gnu-nm: 'arch/riscv/kernel/vdso_cfi/vdso-cfi.so.dbg': No such file
+  GEN     usr/initramfs_data.cpio
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  CC      arch/riscv/kernel/alternative.o
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  CC      arch/riscv/kernel/cpu.o
+  AR      init/built-in.a
+  CC      arch/riscv/kernel/cpufeature.o
+../../../linux/arch/riscv/kernel/alternative.c: In function 'apply_boot_alternatives':
+../../../linux/arch/riscv/kernel/alternative.c:203:41: error: '__vdso_alternatives_start_cfi_offset' undeclared (first use in this function); did you mean 'compat__vdso_alternatives_start_offset'?
+  203 |                                         __vdso_alternatives_start_cfi_offset,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                         compat__vdso_alternatives_start_offset
+../../../linux/arch/riscv/kernel/alternative.c:203:41: note: each undeclared identifier is reported only once for each function it appears in
+../../../linux/arch/riscv/kernel/alternative.c:204:41: error: '__vdso_alternatives_end_cfi_offset' undeclared (first use in this function); did you mean 'compat__vdso_alternatives_end_offset'?
+  204 |                                         __vdso_alternatives_end_cfi_offset);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                         compat__vdso_alternatives_end_offset
+make[6]: *** [/home/benni/git/linux/scripts/Makefile.build:290: arch/riscv/kernel/alternative.o] Error 1
+make[6]: *** Waiting for unfinished jobs....
+  CC      arch/riscv/net/bpf_jit_core.o
+make[5]: *** [/home/benni/git/linux/scripts/Makefile.build:551: arch/riscv/kernel] Error 2
+make[5]: *** Waiting for unfinished jobs....
+  CC      ipc/compat.o
+  GEN     kernel/kheaders_data.tar.xz
+  CC      arch/riscv/net/bpf_jit_comp64.o
+  CC      ipc/util.o
+  CC      ipc/msgutil.o
+  CC      ipc/msg.o
+  CC      ipc/sem.o
+  AS      arch/riscv/net/bpf_timed_may_goto.o
+  AR      arch/riscv/net/built-in.a
+make[4]: *** [/home/benni/git/linux/scripts/Makefile.build:551: arch/riscv] Error 2
+make[4]: *** Waiting for unfinished jobs....
+  CC      ipc/shm.o
+  CC      ipc/syscall.o
+  CC      ipc/ipc_sysctl.o
+  CC      ipc/mqueue.o
+  CC      ipc/namespace.o
+../../../linux/ipc/shm.c: In function 'shm_more_checks':
+../../../linux/ipc/shm.c:823:13: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+  823 |         shp = container_of(ipcp, struct shmid_kernel, shm_perm);
+../../../linux/ipc/shm.c: In function 'shm_rcu_free':
+../../../linux/ipc/shm.c:235:30: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+  235 |         struct shmid_kernel *shp = container_of(ptr, struct shmid_kernel,
+      |                              ^~~
+../../../linux/ipc/shm.c: In function 'do_shm_rmid':
+../../../linux/ipc/shm.c:128:13: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+  128 |         shp = container_of(ipcp, struct shmid_kernel, shm_perm);
+../../../linux/ipc/shm.c: In function 'shm_try_destroy_orphaned':
+../../../linux/ipc/shm.c:415:30: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+  415 |         struct shmid_kernel *shp = container_of(ipcp, struct shmid_kernel, shm_perm);
+      |                              ^~~
+../../../linux/ipc/shm.c: In function 'sysvipc_shm_proc_show':
+../../../linux/ipc/shm.c:1851:13: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+ 1851 |         shp = container_of(ipcp, struct shmid_kernel, shm_perm);
+../../../linux/ipc/shm.c: In function 'shm_get_stat':
+../../../linux/ipc/shm.c:982:21: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+  982 |                 shp = container_of(ipc, struct shmid_kernel, shm_perm);
+In file included from ../../../linux/include/linux/list.h:5,
+                 from ../../../linux/include/linux/smp.h:12,
+                 from ../../../linux/include/linux/interrupt_rc.h:17,
+                 from ../../../linux/include/linux/spinlock.h:60,
+                 from ../../../linux/include/linux/mmzone.h:8,
+                 from ../../../linux/include/linux/gfp.h:7,
+                 from ../../../linux/include/linux/slab.h:17,
+                 from ../../../linux/ipc/shm.c:28:
+../../../linux/ipc/shm.c: In function 'shm_lock':
+../../../linux/include/linux/container_of.h:23:9: note: randstruct: casting between randomized structure pointer types (ssa): 'struct shmid_kernel' and 'struct kern_ipc_perm'
+
+   19 | #define container_of(ptr, type, member) ({                              \
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   21 |                       __same_type(*(ptr), void),                        \
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   22 |                       "pointer type mismatch in container_of()");       \
+      |                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   23 |         (type *)((void *)(ptr) - offsetof(type, member)); })
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../../linux/ipc/shm.c:211:24: note: in expansion of macro 'container_of'
+  211 |                 return container_of(ipcp, struct shmid_kernel, shm_perm);
+      |                        ^~~~~~~~~~~~
+  CC      ipc/mq_sysctl.o
+  AR      ipc/built-in.a
+  CC [M]  kernel/kheaders.o
+make[3]: *** [/home/benni/git/linux/Makefile:2229: .] Error 2
+make[2]: *** [Makefile:248: __sub-make] Error 2
