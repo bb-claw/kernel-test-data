@@ -1,0 +1,102 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+torture module --- scftorture:  disable_onoff_at_boot=0 ftrace_dump_at_shutdown=0 verbose_sleep_frequency=0 verbose_sleep_duration=1 random_shuffle=0
+scftorture: --- Start of test:  verbose=0 holdoff=10 longwait=0 nthreads=-1 onoff_holdoff=0 onoff_interval=0 shutdown_secs=1 stat_interval=60 stutter=5 use_cpus_read_lock=0, weight_resched=-1, weight_single=-1, weight_single_rpc=-1, weight_single_wait=-1, weight_many=-1, weight_many_wait=-1, weight_all=-1, weight_all_wait=-1
+i2c-core: driver [mm8013] registered
+i2c-core: driver [adt7410] registered
+i2c-core: driver [dme1737] registered
+Unable to handle kernel paging request at virtual address ff1bffffff00002e
+Current swapper/0 pgtable: 4K pagesize, 57-bit VAs, pgdp=0x0000000080d21000
+[ff1bffffff00002e] pgd=0000000020346c01, p4d=0000000020346401, pud=0000000020347401, pmd=0000000000000000
+Oops [#1]
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.3.0-rc6 #43 PREEMPTLAZY 
+Hardware name: riscv-virtio,qemu (DT)
+epc : _outb+0x2a/0x56
+ ra : dme1737_isa_detect+0x18/0xb4
+epc : ffffffff802016c2 ra : ffffffff80268d6a sp : ff60000001477d30
+ gp : ffffffff80b16480 tp : ff60000001472000 t0 : 0a64657265747369
+ t1 : 0000000000000076 t2 : 7369676572205d37 s0 : 000000000000002e
+ s1 : 0000000000000000 a0 : 0000000000000055 a1 : 000000000000002e
+ a2 : 0000000000000000 a3 : ff20000000000000 a4 : 0004000000000000
+ a5 : ff1bffffff00002e a6 : ffffffff8023924a a7 : 0000000000080076
+ s2 : ff60000001477d6e s3 : ffffffff80b17008 s4 : ffffffff80b17008
+ s5 : ffffffff80889e00 s6 : ffffffff802780b8 s7 : ffffffff8028f358
+ s8 : 0000000000000008 s9 : ffffffff802508c4 s10: 0000000000000000
+ s11: 0000000000000000 t3 : ffffffff80f4be7d t4 : ffffffff80f4be7d
+ t5 : ffffffff80f4be58 t6 : ff60000001477ac0 ssp : 0000000000000000
+status: 0000000200000120 badaddr: ff1bffffff00002e cause: 000000000000000f
+[<ffffffff802016c2>] _outb+0x2a/0x56
+[<ffffffff80268e06>] dme1737_init+0x0/0x150
+[<ffffffff80268e32>] dme1737_init+0x2c/0x150
+[<ffffffff80268e06>] dme1737_init+0x0/0x150
+[<ffffffff802515ae>] do_one_initcall+0x60/0xea
+[<ffffffff8025189a>] kernel_init_freeable+0x20a/0x226
+[<ffffffff8024b532>] kernel_init+0x0/0x106
+[<ffffffff8024b54c>] kernel_init+0x1a/0x106
+[<ffffffff8024b532>] kernel_init+0x0/0x106
+[<ffffffff80006f80>] ret_from_fork_kernel+0xc/0x6c
+[<ffffffff8024b532>] kernel_init+0x0/0x106
+[<ffffffff80250782>] ret_from_exception_end+0x16/0x18
+Code: 57fd 17da 4705 96be 174a 07b7 ff00 97ae 97b6 8f99 (8023) 00a7 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Rebooting in 5 seconds..
