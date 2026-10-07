@@ -1,0 +1,50 @@
+[    T0] Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+[    T0] Linux version 7.2.10-rc1+ (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, Debian LLD 18.1.8) #26 SMP PREEMPT 2026-10-07T08:32:14Z
+[    T0] random: crng init done
+[    T0] Machine model: linux,dummy-virt
+[    T0] earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+[    T0] printk: legacy bootconsole [pl11] enabled
+[    T1] Unable to handle kernel paging request at virtual address ffffffffc080002e
+[    T1] Mem abort info:
+[    T1]   ESR = 0x0000000096000046
+[    T1]   EC = 0x25: DABT (current EL), IL = 32 bits
+[    T1]   SET = 0, FnV = 0
+[    T1]   EA = 0, S1PTW = 0
+[    T1]   FSC = 0x06: level 2 translation fault
+[    T1] Data abort info:
+[    T1]   ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+[    T1]   CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+[    T1]   GCS = 0, Overlay = 0, DirtyBit = 0
+[    T1] swapper pgtable: 4k pages, 48-bit VAs, pgdp=00000000405dc000
+[    T1] [ffffffffc080002e] pgd=0000000000000000, p4d=0000000040b08403, pud=0000000040b09403, pmd=0000000000000000
+[    T1] Internal error: Oops: 0000000096000046 [#1]  SMP
+[    T1] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.2.10-rc1+ #26 PREEMPTLAZY 
+[    T1] Hardware name: linux,dummy-virt (DT)
+[    T1] pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    T1] pc : superio_enter+0x48/0x84
+[    T1] lr : superio_enter+0x30/0x84
+[    T1] sp : ffff80008094bcf0
+[    T1] x29: ffff80008094bcf0 x28: 0000000000000100 x27: 0000000000000000
+[    T1] x26: ffff800080907000 x25: 0000000000000000 x24: ffff800080504780
+[    T1] x23: ffff8000803c55fb x22: ffff8000809075c0 x21: 0000000000000000
+[    T1] x20: 000000000000002e x19: ffffffffc080002e x18: 0000000000000000
+[    T1] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+[    T1] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+[    T1] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+[    T1] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+[    T1] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+[    T1] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 00000000ffffff87
+[    T1] Call trace:
+[    T1]  superio_enter+0x48/0x84 (P)
+[    T1]  sensors_nct6683_init+0x84/0x2a4
+[    T1]  do_one_initcall+0x6c/0x124
+[    T1]  kernel_init_freeable+0x2a0/0x2a4
+[    T1]  kernel_init+0x20/0x12c
+[    T1]  ret_from_fork+0x10/0x20
+[    T1] Code: 929fffe0 f2b81000 8b000273 12800f00 (39000260) 
+[    T1] ---[ end trace 0000000000000000 ]---
+[    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+[    T1] Kernel Offset: disabled
+[    T1] CPU features: 0x00000000,000d0000,00000000,0400420b
+[    T1] Memory Limit: none
+[    T1] Rebooting in 5 seconds..
