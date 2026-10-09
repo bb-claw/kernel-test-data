@@ -1,0 +1,52 @@
+Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Linux version 7.2.10-rc1+ (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, Debian LLD 18.1.8) #13 SMP PREEMPT 2026-10-09T15:21:37Z
+random: crng init done
+Machine model: linux,dummy-virt
+earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+printk: legacy bootconsole [pl11] enabled
+torture module --- rcu:  disable_onoff_at_boot=0 ftrace_dump_at_shutdown=0 verbose_sleep_frequency=0 verbose_sleep_duration=1 random_shuffle=0 still booting
+rcu-ref-scale: --- Start of test:  verbose=0 verbose_batched=0 shutdown_secs=300 holdoff=10 lookup_instances=0 loops=10000 nreaders=-1 nruns=30 readdelay=0
+Unable to handle kernel paging request at virtual address ffffffffc080002e
+Mem abort info:
+  ESR = 0x0000000096000046
+  EC = 0x25: DABT (current EL), IL = 32 bits
+  SET = 0, FnV = 0
+  EA = 0, S1PTW = 0
+  FSC = 0x06: level 2 translation fault
+Data abort info:
+  ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+  GCS = 0, Overlay = 0, DirtyBit = 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000040703000
+[ffffffffc080002e] pgd=0000000000000000, p4d=0000000040918403, pud=0000000040919403, pmd=0000000000000000
+Internal error: Oops: 0000000096000046 [#1]  SMP
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.2.10-rc1+ #13 PREEMPTLAZY 
+Hardware name: linux,dummy-virt (DT)
+pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : f71805f_find+0x60/0x200
+lr : f71805f_find+0x44/0x200
+sp : ffff80008075bd00
+x29: ffff80008075bd00 x28: ffff8000804e5f8b x27: ffff8000805100d8
+x26: ffff800080559078 x25: 0000000000000006 x24: 000000000000002e
+x23: ffff80008075bd76 x22: ffff800080592d20 x21: ffff80008075bd78
+x20: 000000000000002e x19: ffffffffc080002e x18: 0000000000000000
+x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+x8 : ffff00000153e000 x7 : 0000000000000000 x6 : 0000000000000000
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+x2 : 0000000000000000 x1 : 0000000000000000 x0 : 00000000ffffff87
+Call trace:
+ f71805f_find+0x60/0x200 (P)
+ f71805f_init+0x28/0x170
+ do_one_initcall+0x6c/0x124
+ kernel_init_freeable+0x2a4/0x2a8
+ kernel_init+0x20/0x12c
+ ret_from_fork+0x10/0x40
+Code: 929ffff3 12800f00 f2b81013 8b130313 (39000260) 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Kernel Offset: disabled
+CPU features: 0x00000000,000d0000,00000000,0400420b
+Memory Limit: none
+Rebooting in 5 seconds..
