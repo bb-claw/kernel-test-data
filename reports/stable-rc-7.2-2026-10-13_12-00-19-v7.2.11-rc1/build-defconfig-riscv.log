@@ -1,0 +1,54 @@
+*** Default configuration is based on 'defconfig'
+#
+# configuration written to .config
+#
+.config:7259:warning: override: reassigning to symbol WATCHDOG
+.config:7260:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:7261:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:7266:warning: override: reassigning to symbol BPF_SYSCALL
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  UPD     include/generated/uapi/linux/version.h
+  UPD     include/config/kernel.release
+  UPD     include/generated/utsrelease.h
+  CC      arch/riscv/kernel/asm-offsets.s
+  CC      kernel/sched/rq-offsets.s
+  CC      arch/riscv/kernel/vdso/getrandom.o
+  AS      arch/riscv/kernel/vdso/note.o
+  VDSOLD  arch/riscv/kernel/vdso/vdso.so.dbg
+  VDSOSYM include/generated/vdso-offsets.h
+  VDSOAS  arch/riscv/kernel/compat_vdso/note.o
+  VDSOLD  arch/riscv/kernel/compat_vdso/compat_vdso.so.dbg
+  VDSOSYM include/generated/compat_vdso-offsets.h
+  GEN     usr/initramfs_data.cpio
+  CC      init/main.o
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  AS      arch/riscv/kernel/head.o
+  CC      arch/riscv/kernel/soc.o
+  CC      arch/riscv/kernel/alternative.o
+  UPD     init/utsversion-tmp.h
+  CC      init/do_mounts.o
+  CC      arch/riscv/kernel/cpu.o
+  CC      arch/riscv/kernel/cpufeature.o
+  CC      init/do_mounts_initrd.o
+../../../linux-stable-rc/arch/riscv/kernel/cpufeature.c: In function ‘riscv_clear_hypervisor_csr’:
+../../../linux-stable-rc/arch/riscv/kernel/cpufeature.c:1189:43: error: ‘RISCV_ISA_EXT_H’ undeclared (first use in this function); did you mean ‘RISCV_ISA_EXT_h’?
+ 1189 |         if (!riscv_has_extension_unlikely(RISCV_ISA_EXT_H))
+      |                                           ^~~~~~~~~~~~~~~
+      |                                           RISCV_ISA_EXT_h
+../../../linux-stable-rc/arch/riscv/kernel/cpufeature.c:1189:43: note: each undeclared identifier is reported only once for each function it appears in
+make[8]: *** [/mnt/git-volume/linux-stable-rc/scripts/Makefile.build:289: arch/riscv/kernel/cpufeature.o] Error 1
+make[7]: *** [/mnt/git-volume/linux-stable-rc/scripts/Makefile.build:550: arch/riscv/kernel] Error 2
+make[6]: *** [/mnt/git-volume/linux-stable-rc/scripts/Makefile.build:550: arch/riscv] Error 2
+make[6]: *** Waiting for unfinished jobs....
+  CC      init/initramfs.o
+  CC      init/calibrate.o
+  CC      init/init_task.o
+  CC      init/version.o
+  AR      init/built-in.a
+make[5]: *** [/mnt/git-volume/linux-stable-rc/Makefile:2198: .] Error 2
+make[4]: *** [Makefile:248: __sub-make] Error 2
