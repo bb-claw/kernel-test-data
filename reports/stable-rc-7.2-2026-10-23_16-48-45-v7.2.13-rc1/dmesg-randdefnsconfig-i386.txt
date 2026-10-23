@@ -1,0 +1,41 @@
+[    0.000000] Linux version 7.2.13-rc1-g5df15e92b341 (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #18 SMP PREEMPT_DYNAMIC 2026-10-23T16:48:45Z
+[    0.000000] x86/CPU: Model not found in latest microcode list
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] earlycon: uart8250 at I/O port 0x3f8 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.383477] BUG: kernel NULL pointer dereference, address: 00000020
+[    0.383626] #PF: supervisor read access in kernel mode
+[    0.383626] #PF: error_code(0x0000) - not-present page
+[    0.383626] *pde = 00000000 
+[    0.383626] Oops: Oops: 0000 [#1] SMP
+[    0.383626] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.13-rc1-g5df15e92b341 #18 PREEMPT(lazy) 
+[    0.383626] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2~bpo12+1 04/01/2014
+[    0.383626] EIP: rest_init+0x2f/0xad
+[    0.383626] Code: 1d 84 9e ff b9 00 02 00 00 31 d2 b8 e6 f6 4c c8 e8 db 3f 98 ff 89 45 fc e8 13 3f 9e ff 8b 45 fc ba 80 1f 7c c8 e8 c7 cc 99 ff <81> 48 20 00 00 00 04 64 8b 15 14 80 a1 c8 89 d1 c1 ea 05 83 e1 1f
+[    0.383626] EAX: 00000000 EBX: 00000000 ECX: 00000000 EDX: 00000000
+[    0.383626] ESI: df764c80 EDI: 00000036 EBP: c879df84 ESP: c879df80
+[    0.383626] DS: 007b ES: 007b FS: 00d8 GS: 0000 SS: 0068 EFLAGS: 00210246
+[    0.383626] CR0: 80050033 CR2: 00000020 CR3: 08a2d000 CR4: 00000690
+[    0.383626] Call Trace:
+[    0.383626]  start_kernel+0x630/0x630
+[    0.383626]  i386_start_kernel+0x65/0x65
+[    0.383626]  startup_32_smp+0x151/0x154
+[    0.383626] Modules linked in:
+[    0.383626] CR2: 0000000000000020
+[    0.383626] ---[ end trace 0000000000000000 ]---
+[    0.383626] EIP: rest_init+0x2f/0xad
+[    0.383626] Code: 1d 84 9e ff b9 00 02 00 00 31 d2 b8 e6 f6 4c c8 e8 db 3f 98 ff 89 45 fc e8 13 3f 9e ff 8b 45 fc ba 80 1f 7c c8 e8 c7 cc 99 ff <81> 48 20 00 00 00 04 64 8b 15 14 80 a1 c8 89 d1 c1 ea 05 83 e1 1f
+[    0.383626] EAX: 00000000 EBX: 00000000 ECX: 00000000 EDX: 00000000
+[    0.383626] ESI: df764c80 EDI: 00000036 EBP: c879df84 ESP: c879df80
+[    0.383626] DS: 007b ES: 007b FS: 00d8 GS: 0000 SS: 0068 EFLAGS: 00210246
+[    0.383626] CR0: 80050033 CR2: 00000020 CR3: 08a2d000 CR4: 00000690
+[    0.383626] Kernel panic - not syncing: Attempted to kill the idle task!
+[    0.383626] Rebooting in 5 seconds..

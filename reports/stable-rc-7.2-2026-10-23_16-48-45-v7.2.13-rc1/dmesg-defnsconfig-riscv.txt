@@ -1,0 +1,88 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+[    0.046423] Unable to handle kernel NULL pointer dereference at virtual address 000000000000005c
+[    0.047440] Current swapper/0 pgtable: 4K pagesize, 57-bit VAs, pgdp=0x0000000081c4c000
+[    0.047720] [000000000000005c] pgd=0000000000000000
+[    0.048231] Oops [#1]
+[    0.048391] Modules linked in:
+[    0.048887] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.13-rc1-g5df15e92b341 #21 PREEMPTLAZY 
+[    0.049304] Hardware name: riscv-virtio,qemu (DT)
+[    0.049641] epc : rest_init+0x40/0xe4
+[    0.050301]  ra : rest_init+0x40/0xe4
+[    0.050477] epc : ffffffff80b6dc70 ra : ffffffff80b6dc70 sp : ffffffff81803e50
+[    0.050718]  gp : ffffffff81a39da0 tp : ffffffff8180b2c0 t0 : 0000000000000040
+[    0.050951]  t1 : ffffffff81a7f5a8 t2 : 0000000000000000 s0 : ffffffff81803e60
+[    0.051246]  s1 : ffffffff813bfc68 a0 : 0000000000000000 a1 : ffffffffffffffea
+[    0.051513]  a2 : 0000000000000000 a3 : 0000000000000000 a4 : 0000000000000000
+[    0.051788]  a5 : 0000000000000000 a6 : 0000000200000022 a7 : 0000000000000128
+[    0.052028]  s2 : ff6000003fff2dc0 s3 : ffffffff81a3f030 s4 : ffffffff81a3f038
+[    0.052266]  s5 : ffffffff81a3f018 s6 : 0000000000000000 s7 : ffffffff81344f10
+[    0.052517]  s8 : ffffffff8133c898 s9 : 00000000000003e6 s10: 00000000000003e8
+[    0.052750]  s11: 0000000000000024 t3 : 0000000000000002 t4 : 0000000000000402
+[    0.052981]  t5 : ffffffff81813e40 t6 : ffffffff81813e48 ssp : 0000000000000000
+[    0.053273] status: 0000000200000120 badaddr: 000000000000005c cause: 000000000000000d
+[    0.053731] [<ffffffff80b6dc70>] rest_init+0x40/0xe4
+[    0.054051] [<ffffffff80c00ec2>] console_on_rootfs+0x0/0x5c
+[    0.054634] Code: 2423 00f2 6597 00ca 8593 1e05 d097 ff4d 80e7 db60 (4d78) 06b7 
+[    0.055515] ---[ end trace 0000000000000000 ]---
+[    0.056065] Kernel panic - not syncing: Attempted to kill the idle task!
+[    0.056684] Rebooting in 5 seconds..
