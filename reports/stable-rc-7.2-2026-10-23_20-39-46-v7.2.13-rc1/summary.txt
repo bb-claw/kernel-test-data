@@ -1,0 +1,46 @@
+Subject: [REPORT] Linux v7.2.13-rc1 boot test: FAIL on x86_64
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           5df15e92b341362529cec1777208d76b097ac4f6
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.2.13-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     5df15e92b341362529cec1777208d76b097ac4f6
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-10-23T18:39:46Z
+Duration:   1m15s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinyconfig       x86_64   PASS     FAIL         0/0            18:40:55  6s       Kernel panic - not syncing: Attempted to kill the idle task!
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinyconfig       x86_64   ef2104042a11209660a3e3321b917ce9153a17ca2be9452568d6fc0548773a14 OK         kconfig-tinyconfig-x86_64.config
+
+Perf build: PASS
+
+Report dir: /home/benni/git/kernel-test-data/reports/stable-rc-7.2-2026-10-23_20-39-46-v7.2.13-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 1m08s
+  Test  wall time : 0m06s
+  ccache hit rate : 55%  (677 hits / 1225 total)
+
+  Per-combo build times:
+    tinyconfig-x86_64                    68s
+
+  Per-combo test times:
+    tinyconfig-x86_64                    6s
