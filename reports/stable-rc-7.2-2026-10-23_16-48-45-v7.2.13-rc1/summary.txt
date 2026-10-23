@@ -1,0 +1,121 @@
+Subject: [REPORT] Linux v7.2.13-rc1 boot test: FAIL on x86_64/i386/arm64/riscv
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           5df15e92b341362529cec1777208d76b097ac4f6
+Host:             x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <benjamin.boortz@secure.mailbox.org>
+
+---
+
+Linux v7.2.13-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     5df15e92b341362529cec1777208d76b097ac4f6
+Host:       x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:     lld
+Started:    2026-10-23T16:48:45Z
+Duration:   200m14s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+defconfig        x86_64   PASS     FAIL         0/0            20:08:28  8s       [    0.606875] Kernel panic - not syncing: Attempted to kill the idle task!
+defconfig        i386     PASS     FAIL         0/0            20:08:28  7s       [    0.383590] Kernel panic - not syncing: Attempted to kill the idle task!
+defconfig        arm64    PASS     FAIL         0/0            20:08:28  6s       [    0.069765] Kernel panic - not syncing: Attempted to kill the idle task!
+defconfig        riscv    PASS     FAIL         0/0            20:08:28  6s       [    0.066089] Kernel panic - not syncing: Attempted to kill the idle task!
+tinyconfig       x86_64   PASS     FAIL         0/0            20:08:34  6s       Kernel panic - not syncing: Attempted to kill the idle task!
+tinyconfig       i386     PASS     FAIL         0/0            20:08:34  6s       Kernel panic - not syncing: Attempted to kill the idle task!
+tinyconfig       arm64    PASS     FAIL         0/0            20:08:35  5s       Kernel panic - not syncing: Attempted to kill the idle task!
+tinyconfig       riscv    PASS     FAIL         0/0            20:08:36  5s       Kernel panic - not syncing: Attempted to kill the idle task!
+kunitconfig      x86_64   PASS     FAIL         0/0            20:08:40  7s       [    0.612860] Kernel panic - not syncing: Attempted to kill the idle task!
+kunitconfig      i386     PASS     FAIL         0/0            20:08:40  7s       [    0.343458] Kernel panic - not syncing: Attempted to kill the idle task!
+kunitconfig      arm64    PASS     FAIL         0/0            20:08:40  6s       [    0.066357] Kernel panic - not syncing: Attempted to kill the idle task!
+kunitconfig      riscv    PASS     FAIL         0/0            20:08:41  5s       [    0.071637] Kernel panic - not syncing: Attempted to kill the idle task!
+randdefconfig    x86_64   PASS     FAIL         0/0            20:08:46  6s       [    0.522726] Kernel panic - not syncing: Attempted to kill the idle task!
+randdefconfig    i386     PASS     FAIL         0/0            20:08:47  6s       [    0.209137] Kernel panic - not syncing: Attempted to kill the idle task!
+randdefconfig    arm64    PASS     FAIL         0/0            20:08:47  5s       [    0.058945] Kernel panic - not syncing: Attempted to kill the idle task!
+randdefconfig    riscv    PASS     FAIL         0/0            20:08:47  5s       [    0.055370] Kernel panic - not syncing: Attempted to kill the idle task!
+rand500config    x86_64   PASS     FAIL         0/0            20:08:52  6s       Kernel panic - not syncing: Attempted to kill the idle task!
+rand500config    i386     PASS     FAIL         0/0            20:08:52  6s       [    0.149255][    T0] Kernel panic - not syncing: Attempted to kill the idle task!
+rand500config    arm64    PASS     FAIL         0/0            20:08:52  7s       Kernel panic - not syncing: Oops: Fatal exception
+rand500config    riscv    FAIL     ?            ?/?            ?         ?        
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  defconfig        x86_64   03066b60d983beea2b5fd6cbab8f6750c0118a6526baaaf93197502b290ee703 OK         kconfig-defconfig-x86_64.config
+  defconfig        i386     d9b8e05eebb77c6913932d76a5ea2b0a1eeca8d5be9c16cdad90e8dad9f9d754 OK         kconfig-defconfig-i386.config
+  defconfig        arm64    235a766a39bffdfb6ab9c31ac63e89031c918062963ad24f09544b4ae416778a OK         kconfig-defconfig-arm64.config
+  defconfig        riscv    4be9f97074757d2259c4cf0a7e0029983510dbc047b6c0844ade81a26c5e825e OK         kconfig-defconfig-riscv.config
+  tinyconfig       x86_64   dd94086a3dd7528a4538d712593115c6077982ce9fcf660f7aae44bb4cb180df OK         kconfig-tinyconfig-x86_64.config
+  tinyconfig       i386     c1e861f46696995b43d8bfe0e2192737bd257cc138dee2db1ec153811a4dcb39 OK         kconfig-tinyconfig-i386.config
+  tinyconfig       arm64    253ae20ac5104e1e852a3aa9985eb503e57eec76d8eb1984baef6652ab301c20 OK         kconfig-tinyconfig-arm64.config
+  tinyconfig       riscv    2177a8d8d020ac0b924b5f71a9215bf48bf5bce628a38a1ba156cdae89121226 OK         kconfig-tinyconfig-riscv.config
+  kunitconfig      x86_64   47379f04058d39fd617597a872ced25917596061f123aee15bc0ad491718bdf6 OK         kconfig-kunitconfig-x86_64.config
+  kunitconfig      i386     3c3842ae642cb0c1f1b146469e591c4ebee246a4c25605c67239f18001549494 OK         kconfig-kunitconfig-i386.config
+  kunitconfig      arm64    394ec2b91f668c3b4451cd45902f75560b85a5b0dc2b284c3b9677d7bbaab2d2 OK         kconfig-kunitconfig-arm64.config
+  kunitconfig      riscv    f3d1036daa719b587578f040d7012dae09225ed6bf675825e941e1a901557189 OK         kconfig-kunitconfig-riscv.config
+  randdefconfig    x86_64   2435c9c48714fc6d02ff4361d4f56b351d8752ac8ac5ddf454810e53086efec7 OK         kconfig-randdefconfig-x86_64.config
+  randdefconfig    i386     ac03e687a3d7740c92627a3c7bfd5dd6b2c9d5da03f889f3c312247ef718da02 OK         kconfig-randdefconfig-i386.config
+  randdefconfig    arm64    394820f05ca63de69f5731af2798b9b5279f87a34dea9376de266195e1fd885f OK         kconfig-randdefconfig-arm64.config
+  randdefconfig    riscv    fa8e1c17474ef5d0afd0e5a0cc0d18dba0b86882bc47cf041e1645cbe9166bda OK         kconfig-randdefconfig-riscv.config
+  rand500config    x86_64   84411348de8367bb7beb2c5c2553b5e654cd851937ac398677e45f22b79bde6d OK         kconfig-rand500config-x86_64.config
+  rand500config    i386     e6cf365417b337d1511e26c2e6691eeceb214ede1bd50f5750f9405ce5de1219 OK         kconfig-rand500config-i386.config
+  rand500config    arm64    858e34b5f6bf2c8b38dbce5f7885cff005490a60f00616d7834aab61da26c996 OK         kconfig-rand500config-arm64.config
+  rand500config    riscv    91265d4ab89dda3a36fca50fa64ee07f1f913ae779e24743430bd6e40d0b36a3 OK         kconfig-rand500config-riscv.config
+
+Perf build: PASS
+
+Report dir: /home/mainuser/git/kernel-test-data/reports/stable-rc-7.2-2026-10-23_16-48-45-v7.2.13-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 198m58s
+  Test  wall time : 0m31s
+  ccache hit rate : 9%  (4163 hits / 43425 total)
+
+  Per-combo build times:
+    defconfig-arm64                      4376s
+    defconfig-i386                       3309s
+    defconfig-riscv                      2616s
+    defconfig-x86_64                     3438s
+    kunitconfig-arm64                    5373s
+    kunitconfig-i386                     3439s
+    kunitconfig-riscv                    2754s
+    kunitconfig-x86_64                   3598s
+    rand500config-arm64                  764s
+    rand500config-i386                   589s
+    rand500config-riscv                  476s
+    rand500config-x86_64                 553s
+    randdefconfig-arm64                  3964s
+    randdefconfig-i386                   2005s
+    randdefconfig-riscv                  1934s
+    randdefconfig-x86_64                 2232s
+    tinyconfig-arm64                     462s
+    tinyconfig-i386                      416s
+    tinyconfig-riscv                     369s
+    tinyconfig-x86_64                    494s
+
+  Per-combo test times:
+    defconfig-arm64                      6s
+    defconfig-i386                       7s
+    defconfig-riscv                      6s
+    defconfig-x86_64                     8s
+    kunitconfig-arm64                    6s
+    kunitconfig-i386                     7s
+    kunitconfig-riscv                    5s
+    kunitconfig-x86_64                   7s
+    rand500config-arm64                  7s
+    rand500config-i386                   6s
+    rand500config-x86_64                 6s
+    randdefconfig-arm64                  5s
+    randdefconfig-i386                   6s
+    randdefconfig-riscv                  5s
+    randdefconfig-x86_64                 6s
+    tinyconfig-arm64                     5s
+    tinyconfig-i386                      6s
+    tinyconfig-riscv                     5s
+    tinyconfig-x86_64                    6s

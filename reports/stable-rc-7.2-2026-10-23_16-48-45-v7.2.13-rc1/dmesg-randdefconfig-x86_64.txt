@@ -1,0 +1,60 @@
+[    0.000000] Linux version 7.2.13-rc1-g5df15e92b341 (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #34 SMP PREEMPT_DYNAMIC 2026-10-23T16:48:45Z
+[    0.000000] Command line: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001ffdefff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000001ffdf000-0x000000001fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000020000000-0x00000000afffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000fed20000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000100000000-0x000000fcffffffff]
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+[    0.000000] earlycon: uart8250 at I/O port 0x3f8 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.522726] BUG: kernel NULL pointer dereference, address: 000000000000002c
+[    0.522726] #PF: supervisor read access in kernel mode
+[    0.522726] #PF: error_code(0x0000) - not-present page
+[    0.522726] PGD 0 P4D 0 
+[    0.522726] Oops: Oops: 0000 [#1] SMP
+[    0.522726] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.13-rc1-g5df15e92b341 #34 PREEMPT(lazy) 
+[    0.522726] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2~bpo12+1 04/01/2014
+[    0.522726] RIP: 0010:rest_init+0x2e/0xbc
+[    0.522726] Code: 99 ff ba 00 02 00 00 31 f6 48 c7 c7 bf ba b1 b5 e8 c9 3b 93 ff 89 c3 e8 9d 4c 99 ff 89 df 48 c7 c6 00 65 03 b6 e8 02 fe 94 ff <81> 48 2c 00 00 00 04 65 8b 15 f5 c5 98 00 48 89 c7 89 d0 c1 ea 06
+[    0.522726] RSP: 0000:ffffffffb6003ef0 EFLAGS: 00010246
+[    0.522726] RAX: 0000000000000000 RBX: 00000000ffffffea RCX: 0000000000000000
+[    0.522726] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[    0.522726] RBP: ffff94d69ffd5f00 R08: 0000000000000000 R09: 0000000000000000
+[    0.522726] R10: ffffffffffffffea R11: ffffffffb6036508 R12: 0000000000000036
+[    0.522726] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000013a90
+[    0.522726] FS:  0000000000000000(0000) GS:ffff94d6e8f6c000(0000) knlGS:0000000000000000
+[    0.522726] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    0.522726] CR2: 000000000000002c CR3: 0000000017418000 CR4: 00000000000006f0
+[    0.522726] Call Trace:
+[    0.522726]  <TASK>
+[    0.522726]  start_kernel+0x752/0x752
+[    0.522726]  x86_64_start_reservations+0x24/0x24
+[    0.522726]  x86_64_start_kernel+0xce/0xce
+[    0.522726]  common_startup_64+0x13e/0x148
+[    0.522726]  </TASK>
+[    0.522726] Modules linked in:
+[    0.522726] CR2: 000000000000002c
+[    0.522726] ---[ end trace 0000000000000000 ]---
+[    0.522726] RIP: 0010:rest_init+0x2e/0xbc
+[    0.522726] Code: 99 ff ba 00 02 00 00 31 f6 48 c7 c7 bf ba b1 b5 e8 c9 3b 93 ff 89 c3 e8 9d 4c 99 ff 89 df 48 c7 c6 00 65 03 b6 e8 02 fe 94 ff <81> 48 2c 00 00 00 04 65 8b 15 f5 c5 98 00 48 89 c7 89 d0 c1 ea 06
+[    0.522726] RSP: 0000:ffffffffb6003ef0 EFLAGS: 00010246
+[    0.522726] RAX: 0000000000000000 RBX: 00000000ffffffea RCX: 0000000000000000
+[    0.522726] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+[    0.522726] RBP: ffff94d69ffd5f00 R08: 0000000000000000 R09: 0000000000000000
+[    0.522726] R10: ffffffffffffffea R11: ffffffffb6036508 R12: 0000000000000036
+[    0.522726] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000013a90
+[    0.522726] FS:  0000000000000000(0000) GS:ffff94d6e8f6c000(0000) knlGS:0000000000000000
+[    0.522726] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    0.522726] CR2: 000000000000002c CR3: 0000000017418000 CR4: 00000000000006f0
+[    0.522726] Kernel panic - not syncing: Attempted to kill the idle task!
+[    0.522726] Rebooting in 5 seconds..

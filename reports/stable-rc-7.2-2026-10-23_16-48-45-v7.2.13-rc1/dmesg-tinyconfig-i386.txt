@@ -1,0 +1,39 @@
+Linux version 7.2.13-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #57 PREEMPT 2026-10-23T16:48:45Z
+x86/CPU: Model not found in latest microcode list
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+earlycon: uart8250 at I/O port 0x3f8 (options '')
+printk: legacy bootconsole [uart8250] enabled
+BUG: kernel NULL pointer dereference, address: 0000001c
+#PF: supervisor read access in kernel mode
+#PF: error_code(0x0000) - not-present page
+*pde = 00000000 
+Oops: Oops: 0000 [#1]
+CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.13-rc1+ #57 PREEMPTLAZY 
+EIP: 0xc11497f2
+Code: 95 0b 0e 00 b9 00 02 00 00 31 d2 b8 69 98 14 c1 e8 10 d3 ed ff ff 05 10 70 19 c1 ba c0 55 1a c1 e8 31 c9 ee ff ba e4 3a 15 c1 <81> 48 1c 00 00 00 04 e8 a5 41 ef ff ff 0d 10 70 19 c1 75 05 e8 82
+EAX: 00000000 EBX: 00000000 ECX: c118df6c EDX: c1153ae4
+ESI: df764ea0 EDI: 00000036 EBP: 00000000 ESP: c118df90
+DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00210246
+CR0: 80050033 CR2: 0000001c CR3: 01250000 CR4: 00000690
+Call Trace:
+ ? 0xc12178fe
+ ? 0xc1220512
+ ? 0xc1220205
+CR2: 000000000000001c
+---[ end trace 0000000000000000 ]---
+EIP: 0xc11497f2
+Code: 95 0b 0e 00 b9 00 02 00 00 31 d2 b8 69 98 14 c1 e8 10 d3 ed ff ff 05 10 70 19 c1 ba c0 55 1a c1 e8 31 c9 ee ff ba e4 3a 15 c1 <81> 48 1c 00 00 00 04 e8 a5 41 ef ff ff 0d 10 70 19 c1 75 05 e8 82
+EAX: 00000000 EBX: 00000000 ECX: c118df6c EDX: c1153ae4
+ESI: df764ea0 EDI: 00000036 EBP: 00000000 ESP: c118df90
+DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00210246
+CR0: 80050033 CR2: 0000001c CR3: 01250000 CR4: 00000690
+Kernel panic - not syncing: Attempted to kill the idle task!
+Rebooting in 5 seconds..
