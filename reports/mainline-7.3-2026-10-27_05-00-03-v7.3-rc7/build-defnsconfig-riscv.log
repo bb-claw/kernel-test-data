@@ -1,0 +1,54 @@
+.config:7322:warning: override: reassigning to symbol WATCHDOG
+.config:7323:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:7324:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:7329:warning: override: reassigning to symbol BPF_SYSCALL
+.config:7339:warning: override: reassigning to symbol NAMESPACES
+.config:7340:warning: override: reassigning to symbol UTS_NS
+.config:7341:warning: override: reassigning to symbol IPC_NS
+.config:7342:warning: override: reassigning to symbol PID_NS
+.config:7343:warning: override: reassigning to symbol NET_NS
+.config:7344:warning: override: reassigning to symbol USER_NS
+.config:7345:warning: override: reassigning to symbol TIME_NS
+.config:7348:warning: override: reassigning to symbol CGROUPS
+.config:7352:warning: override: reassigning to symbol PROC_FS
+.config:7353:warning: override: reassigning to symbol NET
+.config:7354:warning: override: reassigning to symbol INET
+.config:7355:warning: override: reassigning to symbol TMPFS
+.config:7356:warning: override: reassigning to symbol SYSVIPC
+.config:7357:warning: override: reassigning to symbol FUTEX
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  UPD     init/utsversion-tmp.h
+  AS      usr/initramfs_data.o
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/riscv/boot/Image
+  Kernel: arch/riscv/boot/Image is ready
