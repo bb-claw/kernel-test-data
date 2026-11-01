@@ -1,0 +1,51 @@
+Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Linux version 7.2.15 (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, Debian LLD 18.1.8) #12 SMP PREEMPT 2026-11-01T14:05:01Z
+random: crng init done
+Machine model: linux,dummy-virt
+earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+printk: legacy bootconsole [pl11] enabled
+dummy-irq: no IRQ given.  Use irq=N
+Unable to handle kernel paging request at virtual address ffffffffc080002e
+Mem abort info:
+  ESR = 0x0000000096000046
+  EC = 0x25: DABT (current EL), IL = 32 bits
+  SET = 0, FnV = 0
+  EA = 0, S1PTW = 0
+  FSC = 0x06: level 2 translation fault
+Data abort info:
+  ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+  GCS = 0, Overlay = 0, DirtyBit = 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=000000004086c000
+[ffffffffc080002e] pgd=0000000000000000, p4d=0000000040e8e403, pud=0000000040e8f403, pmd=0000000000000000
+Internal error: Oops: 0000000096000046 [#1]  SMP
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.2.15 #12 PREEMPTLAZY 
+Hardware name: linux,dummy-virt (DT)
+pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : w83627hf_find+0x58/0x29c
+lr : w83627hf_find+0x40/0x29c
+sp : ffff800080cdbd00
+x29: ffff800080cdbd00 x28: ffff8000806d90b8 x27: ffff8000806700ac
+x26: ffff800080656e40 x25: ffff800080887000 x24: ffff8000806659f0
+x23: 0000000000000085 x22: 0000000000000000 x21: ffff800080cdbd76
+x20: ffff80008078c748 x19: ffff800080cdbd78 x18: 00000000ffffffff
+x17: ffff800080863bf8 x16: ffff800080863b88 x15: ffff800080cdbbc8
+x14: ffff000001b1da1c x13: ffff000001b1d26f x12: 68736966646c6f67
+x11: ffff8000800237d4 x10: 0000000000000073 x9 : 0000000000000000
+x8 : 8f5c28f5c28f5c29 x7 : ffff00000106e7e8 x6 : ffff80008078c780
+x5 : 0000000000000000 x4 : 0000000000000000 x3 : ffff800080cdbc4c
+x2 : 000000000000002e x1 : 00000000ffffff87 x0 : ffffffffc0800000
+Call trace:
+ w83627hf_find+0x58/0x29c (P)
+ sensors_w83627hf_init+0x24/0x170
+ do_one_initcall+0x6c/0x130
+ kernel_init_freeable+0x1b8/0x298
+ kernel_init+0x20/0x1cc
+ ret_from_fork+0x10/0x20
+Code: d50332bf 929fffe0 12800f01 f2b81000 (38206841) 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Kernel Offset: disabled
+CPU features: 0x00000000,000d0000,00000000,0400400b
+Memory Limit: none
+Rebooting in 5 seconds..
