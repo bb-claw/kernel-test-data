@@ -1,0 +1,52 @@
+Booting Linux on physical CPU 0x0000000000 [0x411fd070]
+Linux version 7.4.0-rc2 (mainuser@hetzner) (aarch64-linux-gnu-gcc (Debian 12.2.0-14) 12.2.0, Debian LLD 18.1.8) #23 SMP PREEMPT 2026-11-10T05:00:21Z
+random: crng init done
+Machine model: linux,dummy-virt
+earlycon: pl11 MMIO:0x0000000009000000 (options '')
+printk: legacy bootconsole [pl11] enabled
+torture module --- scftorture:  disable_onoff_at_boot=0 ftrace_dump_at_shutdown=0 verbose_sleep_frequency=0 verbose_sleep_duration=1 random_shuffle=0 still booting
+scftorture: --- Start of test:  verbose=0 holdoff=10 longwait=0 nthreads=-1 onoff_holdoff=0 onoff_interval=0 shutdown_secs=1 stat_interval=60 stutter=5 use_cpus_read_lock=0, weight_resched=-1, weight_single=-1, weight_single_rpc=-1, weight_single_wait=-1, weight_many=-1, weight_many_wait=-1, weight_all=-1, weight_all_wait=-1
+Unable to handle kernel paging request at virtual address ffffffffc080002e
+Mem abort info:
+  ESR = 0x0000000096000046
+  EC = 0x25: DABT (current EL), IL = 32 bits
+  SET = 0, FnV = 0
+  EA = 0, S1PTW = 0
+  FSC = 0x06: level 2 translation fault
+Data abort info:
+  ISV = 0, ISS = 0x00000046, ISS2 = 0x00000000
+  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+  GCS = 0, Overlay = 0, DirtyBit = 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=0000000040864000
+[ffffffffc080002e] pgd=0000000000000000, p4d=0000000041011403, pud=0000000041012403, pmd=0000000000000000
+Internal error: Oops: 0000000096000046 [#1]  SMP
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc2 #23 PREEMPTLAZY 
+Hardware name: linux,dummy-virt (DT)
+pstate: 40000005 (nZcv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+pc : superio_inw+0x20/0x60
+lr : sm_it87_init+0xa4/0xdf8
+sp : ffff800080e5bcb0
+x29: ffff800080e5bcb0 x28: ffff800080e5bd4c x27: 0000000000000000
+x26: 0000000000000000 x25: 0000000000000006 x24: 0000000000000000
+x23: ffff800080651580 x22: 0000000000000000 x21: ffff00000147c000
+x20: ffff800080980000 x19: 000000000000002e x18: 00000000000002cc
+x17: 000000008ba9c8aa x16: 00000000176787ca x15: 000000000000000a
+x14: ffff800080e5bad8 x13: 00000000ffffffff x12: 00000000ffffffff
+x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000010
+x8 : ffff00000147c7e0 x7 : 0000000000000000 x6 : 000000000000ffff
+x5 : ffff8000808bd480 x4 : ffffffffc080002e x3 : 0000000000000020
+x2 : 00000000deaf1eed x1 : 0000000000000020 x0 : 000000000000002e
+Call trace:
+ superio_inw+0x20/0x60 (P)
+ sm_it87_init+0xa4/0xdf8
+ do_one_initcall+0x6c/0x110
+ kernel_init_freeable+0x278/0x27c
+ kernel_init+0x28/0x120
+ ret_from_fork+0x10/0x20
+Code: d50332bf 929fffe4 f2b81004 8b20c084 (39000081) 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Oops: Fatal exception
+Kernel Offset: disabled
+CPU features: 0x0,00000000,00340000,00100000,0800800b
+Memory Limit: none
+Rebooting in 5 seconds..
