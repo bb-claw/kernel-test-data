@@ -18,7 +18,7 @@ Commit:     d6a022cc5dc8f0d5e5a71482ea5420851d3e29e0
 Host:       x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
 Linker:     lld
 Started:    2026-11-21T16:15:20Z
-Duration:   169m40s
+Duration:   438m03s
 Result:     FAIL
 
 Config           Arch     Build    Boot         Tests          Started   Dur      Notes
@@ -43,6 +43,26 @@ rand500config    x86_64   PASS     ?            ?/?            ?         ?
 rand500config    i386     PASS     ?            ?/?            ?         ?        
 rand500config    arm64    PASS     ?            ?/?            ?         ?        
 rand500config    riscv    PASS     ?            ?/?            ?         ?        
+defnsconfig      x86_64   PASS     PASS         52/52          22:58:03  10m05s   
+defnsconfig      i386     PASS     FAIL         17/17          22:58:03  18m01s   Init started but TEST_DONE not reached — kernel may have crashed mid-test
+defnsconfig      arm64    FAIL     ?            ?/?            ?         ?        
+defnsconfig      riscv    FAIL     ?            ?/?            ?         ?        
+tinynsconfig     x86_64   PASS     PASS         52/52          22:58:04  8m51s    
+tinynsconfig     i386     PASS     PASS         52/52          22:58:04  17m44s   
+tinynsconfig     arm64    PASS     PASS         52/52          23:06:56  21s      
+tinynsconfig     riscv    PASS     PASS         52/52          23:07:18  19s      
+kunitnsconfig    x86_64   PASS     PASS         kunit:261/261 sh:52/52 23:07:37  10m47s   
+kunitnsconfig    i386     PASS     FAIL         kunit:261/261 sh:17/17 23:08:09  18m00s   Init started but TEST_DONE not reached — kernel may have crashed mid-test
+kunitnsconfig    arm64    FAIL     ?            ?/?            ?         ?        
+kunitnsconfig    riscv    PASS     PASS         kunit:29/29 sh:52/52 23:15:48  49s      
+randdefnsconfig  x86_64   PASS     PASS         52/52          23:16:04  8m58s    
+randdefnsconfig  i386     PASS     PASS         52/52          23:16:38  16m45s   
+randdefnsconfig  arm64    PASS     PASS         52/52          23:18:24  50s      
+randdefnsconfig  riscv    PASS     PASS         52/52          23:19:15  38s      
+rand500nsconfig  x86_64   PASS     PASS         52/52          23:19:54  7m48s    
+rand500nsconfig  i386     FAIL     ?            ?/?            ?         ?        
+rand500nsconfig  arm64    PASS     PASS         52/52          23:25:02  22s      
+rand500nsconfig  riscv    PASS     FAIL         0/0            23:25:25  14s      Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
 
 Config fingerprints (sha256):
   Config           Arch     SHA256                                                           Verified   File
@@ -67,34 +87,72 @@ Config fingerprints (sha256):
   rand500config    i386     5e84aaee989ff461c9df4546d69e8197ebc07c26d2c0ad38845ba255e41ae2ed OK         kconfig-rand500config-i386.config
   rand500config    arm64    89aaf775a5f823a3672f0a2da79836f78ed100c72fa0e6f6fe55d1ac33e00d4e OK         kconfig-rand500config-arm64.config
   rand500config    riscv    ed0fbd43a2ffdd47e442f8c5e193116ee339c95ec98fc95c64b0b80dcc43f517 OK         kconfig-rand500config-riscv.config
+  defnsconfig      x86_64   8867f07138a6e9fa9200aa41daaeb32317d1707bfadbc230c67759564bbe205b OK         kconfig-defnsconfig-x86_64.config
+  defnsconfig      i386     7725b6a323bbcc850698555484541a85414776affff7653163b8c01417dd2351 OK         kconfig-defnsconfig-i386.config
+  defnsconfig      arm64    162d0439d9322d6a3c139b6f32ec1cf63a40f23f7d3bcf2d2ade7b39920101f6 OK         kconfig-defnsconfig-arm64.config
+  defnsconfig      riscv    433221c4d0b7a67c6290d2de4061dae838bc06ba44e7d7e269850959c6f33d96 OK         kconfig-defnsconfig-riscv.config
+  tinynsconfig     x86_64   a7e996a3c6c7b76961f4647d2fb0f41c00bb73a4975b2a454abe8967885c51b1 OK         kconfig-tinynsconfig-x86_64.config
+  tinynsconfig     i386     fd276c6a4e0050d61054c98d0ad8a93a0a04cfe3a401070c4a26ad659a0f9f86 OK         kconfig-tinynsconfig-i386.config
+  tinynsconfig     arm64    7e5104aa2200f700d1947a587f4b78e8d98381cff8f93c99255b0fb8a5ba0d03 OK         kconfig-tinynsconfig-arm64.config
+  tinynsconfig     riscv    600c940f56229d14d9cb6cd4c3be5d873ddad836522e2972409c9e8b35f0a616 OK         kconfig-tinynsconfig-riscv.config
+  kunitnsconfig    x86_64   6e3559b37aa77f0560afda4b5e44619faad8b3f9c3b3ce04072f9202c21825f1 OK         kconfig-kunitnsconfig-x86_64.config
+  kunitnsconfig    i386     777af268628daf7c96eb8e981f77a0bbad6cc9e57f37fdadfe8795ff54932e7a OK         kconfig-kunitnsconfig-i386.config
+  kunitnsconfig    arm64    77c800a118a3ec673043da159646ed97434f433f7123861f2a04d0e224db5e35 OK         kconfig-kunitnsconfig-arm64.config
+  kunitnsconfig    riscv    985a39e79370fda677e92ad71537920a25180d0aaf25e2a811369829be0dc2cf OK         kconfig-kunitnsconfig-riscv.config
+  randdefnsconfig  x86_64   1e765138467cec0c2a2ef5660c164a5e229e7fb56f3665db93f02b2be50a9098 OK         kconfig-randdefnsconfig-x86_64.config
+  randdefnsconfig  i386     10a26d3742e32cf5c19a5c18c195c2e810ec27de4aef62e9b69875fd835b8cfd OK         kconfig-randdefnsconfig-i386.config
+  randdefnsconfig  arm64    d3b9b9e906bb604dd10837fbe530d43baa94e6cc0608f70e38a93c099cfb2159 OK         kconfig-randdefnsconfig-arm64.config
+  randdefnsconfig  riscv    931dd01ade5490fa4dd85e7cf9746e4346bc35e5a723f3eac3789dbb1734ec2b OK         kconfig-randdefnsconfig-riscv.config
+  rand500nsconfig  x86_64   331869532b753263f94971ad77abc90641cf43d5a47fbbf9254b93e589a982db OK         kconfig-rand500nsconfig-x86_64.config
+  rand500nsconfig  i386     418f145aea2433d4ab2e352aff83cba00d52d17580f92fc404af7ab0c714f7d1 OK         kconfig-rand500nsconfig-i386.config
+  rand500nsconfig  arm64    86cdc8cf2a4f269e3419435dacc97ea4450d00b9634ff41f2eed6b920d6bdbcc OK         kconfig-rand500nsconfig-arm64.config
+  rand500nsconfig  riscv    8a110fd7f62a2e179e86b5b7a7c9bac74dbc8dd15e10cd5317855f168bd58ece OK         kconfig-rand500nsconfig-riscv.config
 
 Perf build: PASS
 
 Report dir: /home/mainuser/git/kernel-test-data/reports/stable-rc-7.3-2026-11-21_16-15-20-v7.3.6-rc2/
 
 ══ Build Performance ══════════════════════════════════════════════
-  Build wall time : 169m15s
-  Test  wall time : 0m00s
-  ccache hit rate : 10%  (4429 hits / 42073 total)
+  Build wall time : 232m10s
+  Test  wall time : 35m20s
+  ccache hit rate : 16%  (10735 hits / 63678 total)
 
   Per-combo build times:
-    defconfig-arm64                      99s
-    defconfig-i386                       1914s
-    defconfig-riscv                      80s
-    defconfig-x86_64                     1987s
-    kunitconfig-arm64                    92s
-    kunitconfig-i386                     4282s
-    kunitconfig-riscv                    71s
-    kunitconfig-x86_64                   4577s
-    rand500config-arm64                  1229s
-    rand500config-i386                   1221s
-    rand500config-riscv                  1039s
-    rand500config-x86_64                 1357s
-    randdefconfig-arm64                  5748s
-    randdefconfig-i386                   2554s
-    randdefconfig-riscv                  2806s
-    randdefconfig-x86_64                 2349s
-    tinyconfig-arm64                     31s
-    tinyconfig-i386                      448s
-    tinyconfig-riscv                     33s
-    tinyconfig-x86_64                    476s
+    defnsconfig-arm64                    12s
+    defnsconfig-i386                     6392s
+    defnsconfig-riscv                    12s
+    defnsconfig-x86_64                   6676s
+    kunitnsconfig-arm64                  148s
+    kunitnsconfig-i386                   5853s
+    kunitnsconfig-riscv                  108s
+    kunitnsconfig-x86_64                 6049s
+    rand500nsconfig-arm64                2035s
+    rand500nsconfig-i386                 1067s
+    rand500nsconfig-riscv                1889s
+    rand500nsconfig-x86_64               1069s
+    randdefnsconfig-arm64                6454s
+    randdefnsconfig-i386                 2435s
+    randdefnsconfig-riscv                3035s
+    randdefnsconfig-x86_64               3112s
+    tinynsconfig-arm64                   63s
+    tinynsconfig-i386                    1486s
+    tinynsconfig-riscv                   60s
+    tinynsconfig-x86_64                  1556s
+
+  Per-combo test times:
+    defnsconfig-i386                     1081s
+    defnsconfig-x86_64                   605s
+    kunitnsconfig-i386                   1080s
+    kunitnsconfig-riscv                  49s
+    kunitnsconfig-x86_64                 647s
+    rand500nsconfig-arm64                22s
+    rand500nsconfig-riscv                14s
+    rand500nsconfig-x86_64               468s
+    randdefnsconfig-arm64                50s
+    randdefnsconfig-i386                 1005s
+    randdefnsconfig-riscv                38s
+    randdefnsconfig-x86_64               538s
+    tinynsconfig-arm64                   21s
+    tinynsconfig-i386                    1064s
+    tinynsconfig-riscv                   19s
+    tinynsconfig-x86_64                  531s

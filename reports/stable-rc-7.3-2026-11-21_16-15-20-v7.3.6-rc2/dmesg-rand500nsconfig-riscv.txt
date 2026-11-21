@@ -1,0 +1,107 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+Unable to handle kernel paging request at virtual address ff1bffffff00002e
+Current swapper/0 pgtable: 4K pagesize, 57-bit VAs, pgdp=0x0000000080826000
+[ff1bffffff00002e] pgd=0000000020208001, p4d=0000000020207801, pud=0000000020208801, pmd=0000000000000000
+Oops [#1]
+CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.3.6-rc2+ #26 PREEMPTLAZY 
+Hardware name: riscv-virtio,qemu (DT)
+epc : _outb+0x2a/0x56
+ ra : winbond_sio_enter+0x32/0x48
+epc : ffffffff8012dc56 ra : ffffffff8012de76 sp : ff60000001093ba0
+ gp : ffffffff8061afc0 tp : ff6000000108b9c0 t0 : ff6000000114b0c0
+ t1 : ffffffff8003e856 t2 : ff1bfffffec01236 s0 : ffffffff809fabe0
+ s1 : 000000000000002e a0 : 0000000000000087 a1 : 000000000000002e
+ a2 : 0000000000000001 a3 : ff20000000000000 a4 : 0004000000000000
+ a5 : ff1bffffff00002e a6 : ffffffff800143de a7 : 000000000000000d
+ s2 : ff60000001093c80 s3 : ff600000013dbc00 s4 : 0000000000000dc0
+ s5 : 0000000000ffffff s6 : ffffffff803ef4d0 s7 : ffffffff80526018
+ s8 : ffffffff8061cf78 s9 : ffffffff802effc0 s10: ffffffff801b9ad8
+ s11: 0000000000000000 t3 : 0000000072000000 t4 : 0000000000000107
+ t5 : 0000000026a17b90 t6 : ff600000010e4260 ssp : 0000000000000000
+status: 0000000200000120 badaddr: ff1bffffff00002e cause: 000000000000000f
+[<ffffffff8012dc56>] _outb+0x2a/0x56
+[<ffffffff8012df8a>] winbond_gpio_check_chip+0x10/0x7a
+[<ffffffff8012e068>] winbond_gpio_imatch+0x74/0x92
+[<ffffffff801b9a48>] isa_bus_match+0x2c/0x3a
+[<ffffffff801b3576>] __device_attach_driver+0x4a/0x88
+[<ffffffff801b352c>] __device_attach_driver+0x0/0x88
+[<ffffffff801b1e74>] bus_for_each_drv+0x6e/0x76
+[<ffffffff801b31aa>] __device_attach+0x80/0xc8
+[<ffffffff801b376c>] device_initial_probe+0x24/0x50
+[<ffffffff801b1e9c>] __bus_probe_device+0x20/0x7c
+[<ffffffff801b08ee>] device_add+0x1c4/0x2fc
+[<ffffffff801b9b9a>] isa_register_driver+0xba/0xfc
+[<ffffffff802effc0>] ignore_unknown_bootoption+0x0/0x4
+[<ffffffff80301496>] winbond_gpio_idriver_init+0x0/0x12
+[<ffffffff802f0af0>] do_one_initcall+0x60/0xee
+[<ffffffff802f0de8>] kernel_init_freeable+0x212/0x22e
+[<ffffffff802ea584>] kernel_init+0x0/0x108
+[<ffffffff802ea59e>] kernel_init+0x1a/0x108
+[<ffffffff802ea584>] kernel_init+0x0/0x108
+[<ffffffff80008204>] ret_from_fork_kernel+0xc/0x6c
+[<ffffffff802ea584>] kernel_init+0x0/0x108
+[<ffffffff802efe62>] ret_from_exception_end+0x16/0x18
+Code: 57fd 17da 4705 96be 174a 07b7 ff00 97ae 97b6 8f99 (8023) 00a7 
+---[ end trace 0000000000000000 ]---
+Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b
+Rebooting in 5 seconds..
