@@ -1,0 +1,105 @@
+*** Default configuration is based on 'defconfig'
+#
+# configuration written to .config
+#
+.config:7320:warning: override: reassigning to symbol WATCHDOG
+.config:7321:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:7322:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:7327:warning: override: reassigning to symbol BPF_SYSCALL
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  UPD     include/config/kernel.release
+  UPD     include/generated/utsrelease.h
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  CC      kernel/sys.o
+  CC      kernel/module/main.o
+  AR      kernel/module/built-in.a
+  UPD     kernel/config_data
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  CC      drivers/pci/access.o
+  AR      kernel/built-in.a
+  CC      drivers/pci/bus.o
+  CC      drivers/pci/probe.o
+  CC      drivers/pci/host-bridge.o
+  CC      drivers/pci/remove.o
+  CC      drivers/pci/pci.o
+  CC      drivers/pci/pci-driver.o
+  CC      drivers/pci/search.o
+  CC      drivers/pci/rebar.o
+  CC      drivers/pci/rom.o
+  CC      drivers/pci/setup-res.o
+  CC      drivers/pci/irq.o
+  CC      drivers/pci/vpd.o
+  CC      drivers/pci/setup-bus.o
+  CC      drivers/pci/vc.o
+  CC      drivers/pci/mmap.o
+  CC      drivers/pci/devres.o
+  CC      drivers/pci/msi/pcidev_msi.o
+  CC      drivers/pci/pcie/portdrv.o
+  CC      drivers/pci/msi/msi.o
+  CC      drivers/pci/pcie/rcec.o
+  AR      drivers/pci/msi/built-in.a
+  CC      drivers/pci/pwrctrl/core.o
+  CC      drivers/pci/pcie/bwctrl.o
+  CC      drivers/pci/pcie/aspm.o
+  AR      drivers/pci/pwrctrl/built-in.a
+  CC      drivers/pci/proc.o
+  CC      drivers/pci/pci-sysfs.o
+  CC      drivers/pci/pcie/pme.o
+  AR      drivers/pci/pcie/built-in.a
+  CC      drivers/pci/slot.o
+  CC      drivers/pci/pci-acpi.o
+  CC      drivers/pci/iomap.o
+  CC      drivers/pci/of.o
+  CC      drivers/pci/quirks.o
+  CC      drivers/pci/pci-label.o
+  CC      drivers/pci/controller/pci-host-common.o
+  CC      drivers/pci/controller/pci-host-generic.o
+  CC      drivers/pci/controller/pcie-xilinx.o
+  CC      drivers/pci/controller/dwc/pcie-designware.o
+  CC      drivers/pci/controller/dwc/pcie-designware-host.o
+  CC      drivers/pci/controller/dwc/pcie-fu740.o
+  CC      drivers/pci/controller/dwc/pcie-spacemit-k1.o
+  CC      drivers/pci/controller/dwc/pcie-ultrarisc.o
+  AR      drivers/pci/controller/dwc/built-in.a
+  AR      drivers/pci/controller/built-in.a
+  AR      drivers/pci/built-in.a
+  CC      drivers/base/firmware_loader/main.o
+  AR      drivers/base/firmware_loader/built-in.a
+  AR      drivers/base/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  CC      .vmlinux.export.o
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/riscv/boot/Image
+  Kernel: arch/riscv/boot/Image is ready
