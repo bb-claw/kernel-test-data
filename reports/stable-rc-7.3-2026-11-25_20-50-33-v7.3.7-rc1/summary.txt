@@ -1,0 +1,46 @@
+Subject: [REPORT] Linux v7.3.7-rc1 boot test: FAIL on arm64
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           7f248ec61cf15ba19f8e05cc6e5639e10e67767b
+Host:             x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:           lld
+Tested ARCH:      arm64
+
+Tested-by: Benjamin Boortz <benjamin.boortz@secure.mailbox.org>
+
+---
+
+Linux v7.3.7-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     7f248ec61cf15ba19f8e05cc6e5639e10e67767b
+Host:       x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:     lld
+Started:    2026-11-25T20:50:33Z
+Duration:   67m25s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+kunitconfig      arm64    PASS     FAIL         kunit:260/260 sh:4/4 20:51:17  66m40s   Init started but TEST_DONE not reached — kernel may have crashed mid-test
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  kunitconfig      arm64    1e197893449e69cdc5ce51ba13600efc6da1db5165b9eb7e648774faffd966a8 OK         kconfig-kunitconfig-arm64.config
+
+Perf build: PASS
+
+Report dir: /home/mainuser/git/kernel-test-data/reports/stable-rc-7.3-2026-11-25_20-50-33-v7.3.7-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 0m41s
+  Test  wall time : 66m40s
+  ccache hit rate : 50%  (1895 hits / 3726 total)
+
+  Per-combo build times:
+    kunitconfig-arm64                    41s
+
+  Per-combo test times:
+    kunitconfig-arm64                    4000s
