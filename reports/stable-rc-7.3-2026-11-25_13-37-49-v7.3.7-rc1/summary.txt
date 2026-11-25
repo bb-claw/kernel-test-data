@@ -1,0 +1,127 @@
+Subject: [REPORT] Linux v7.3.7-rc1 boot test: FAIL on x86_64/i386/arm64/riscv
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           43300f3460b6d80ce250046ecd50723f16b4b2ea
+Host:             x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <benjamin.boortz@secure.mailbox.org>
+
+---
+
+Linux v7.3.7-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     43300f3460b6d80ce250046ecd50723f16b4b2ea
+Host:       x86_64  |  AMD EPYC-Rome Processor  |  7763 MiB
+Linker:     lld
+Started:    2026-11-25T13:37:49Z
+Duration:   204m44s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+defconfig        x86_64   PASS     PASS         52/52          16:38:20  3m09s    
+defconfig        i386     PASS     PASS         52/52          16:38:20  6m15s    
+defconfig        arm64    PASS     PASS         52/52          16:38:20  28s      
+defconfig        riscv    PASS     PASS         52/52          16:38:20  26s      
+tinyconfig       x86_64   PASS     PASS         52/52          16:38:46  2m46s    
+tinyconfig       i386     PASS     PASS         52/52          16:38:48  5m45s    
+tinyconfig       arm64    PASS     PASS         52/52          16:41:29  8s       
+tinyconfig       riscv    PASS     PASS         52/52          16:41:32  8s       
+kunitconfig      x86_64   PASS     PASS         kunit:261/261 sh:52/52 16:41:37  3m18s    
+kunitconfig      i386     PASS     PASS         kunit:261/261 sh:52/52 16:41:40  6m28s    
+kunitconfig      arm64    PASS     FAIL         kunit:260/260 sh:4/4 16:44:33  18m00s   Init started but TEST_DONE not reached — kernel may have crashed mid-test
+kunitconfig      riscv    PASS     PASS         kunit:29/29 sh:52/52 16:44:35  25s      
+randdefconfig    x86_64   PASS     PASS         52/52          16:44:55  3m02s    
+randdefconfig    i386     PASS     PASS         51/52          16:45:01  5m38s    1 failed
+randdefconfig    arm64    PASS     PASS         52/52          16:47:57  26s      
+randdefconfig    riscv    PASS     PASS         51/52          16:48:08  21s      1 failed
+rand500config    x86_64   PASS     PASS         51/52          16:48:23  2m34s    1 failed
+rand500config    i386     PASS     PASS         52/52          16:48:29  6m02s    
+rand500config    arm64    PASS     PASS         52/52          16:50:39  9s       
+rand500config    riscv    PASS     PASS         52/52          16:50:48  11s      
+
+Failed tests:
+  randdefconfig    i386     350_ns-time
+  randdefconfig    riscv    490_bpf
+  rand500config    x86_64   490_bpf
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  defconfig        x86_64   411628e2c8670087da675526e9547bba08e6b1e4fcf50c8f6229663703838933 OK         kconfig-defconfig-x86_64.config
+  defconfig        i386     c0f4700345bff945bf67eb66324f1e7e39b176bd9ef75211c385accc96527f5a OK         kconfig-defconfig-i386.config
+  defconfig        arm64    76155137045b312eea6250baf3d9db06ba22db95ac53d18d3f4ea0524c3a0a49 OK         kconfig-defconfig-arm64.config
+  defconfig        riscv    075b46381e5f8d6b7edda873e881d0244836d6164c2ded33f73638524b4c8469 OK         kconfig-defconfig-riscv.config
+  tinyconfig       x86_64   bc876958443787514ac0b197fe6d2e7e0783bea73e5b98b7dec186376ac2f451 OK         kconfig-tinyconfig-x86_64.config
+  tinyconfig       i386     4774c5ddce6153b3d4aae9501bbb50ca1853169f03f99b7d1e6f8a7256b72fca OK         kconfig-tinyconfig-i386.config
+  tinyconfig       arm64    0847560eb8422acf209f030d5fbb31f78e3d2f792b9795c64a5c62c70be49733 OK         kconfig-tinyconfig-arm64.config
+  tinyconfig       riscv    f84c83afbd74b8634fa33f185871aebc2e2f9af2a68cd7516f2be3d2b18f1aa3 OK         kconfig-tinyconfig-riscv.config
+  kunitconfig      x86_64   b67920f0e0ef0037b9653080d0795f9e7fc1a490ff17057a9280bd263dc82b9a OK         kconfig-kunitconfig-x86_64.config
+  kunitconfig      i386     1c0a11913d5ec175b629904417e2699beb02675ef7b77f4f5ab12eac9a9a349f OK         kconfig-kunitconfig-i386.config
+  kunitconfig      arm64    1e197893449e69cdc5ce51ba13600efc6da1db5165b9eb7e648774faffd966a8 OK         kconfig-kunitconfig-arm64.config
+  kunitconfig      riscv    3ac7773c8b8fa9db7ed6bd94287915b2285f3f8052ead4d6db22593e552f195c OK         kconfig-kunitconfig-riscv.config
+  randdefconfig    x86_64   b7772b5930d277975fa489aaee2f0bc98d6b03d086f40fe24aa919168fb03503 OK         kconfig-randdefconfig-x86_64.config
+  randdefconfig    i386     2c0f3f6b8d5872e17f6faa705415389791016cb354e488cf453f6682f4ce3146 OK         kconfig-randdefconfig-i386.config
+  randdefconfig    arm64    3e94db7c7df00d22c4fec0154c831b5e67fe73e2ec0eeea2986f404b7dbec337 OK         kconfig-randdefconfig-arm64.config
+  randdefconfig    riscv    4988615e387facc866cafe8f959a89f22eed3a40c79ee6d3ec8a883cfd2b746e OK         kconfig-randdefconfig-riscv.config
+  rand500config    x86_64   f921570cfea6b89913c34d4e72420c14860af88bdde6c7e7acc7044f16343ac4 OK         kconfig-rand500config-x86_64.config
+  rand500config    i386     ab60088f248150ea57a608f93686e0a05b9a6a6b7b3a66781c9f5aa53b535143 OK         kconfig-rand500config-i386.config
+  rand500config    arm64    472c2898b7cdafe3b00af2e2c9c32f8d43be0480a9a4c5d8244b7255b7600007 OK         kconfig-rand500config-arm64.config
+  rand500config    riscv    2db9ef7ce8121ad1b19eb04c23ddd0120bfc65e9ce197634faa78230ed46ce84 OK         kconfig-rand500config-riscv.config
+
+Perf build: PASS
+
+Report dir: /home/mainuser/git/kernel-test-data/reports/stable-rc-7.3-2026-11-25_13-37-49-v7.3.7-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 180m14s
+  Test  wall time : 24m13s
+  ccache hit rate : 7%  (3256 hits / 44080 total)
+
+  Per-combo build times:
+    defconfig-arm64                      4116s
+    defconfig-i386                       3099s
+    defconfig-riscv                      2459s
+    defconfig-x86_64                     3231s
+    kunitconfig-arm64                    4904s
+    kunitconfig-i386                     3055s
+    kunitconfig-riscv                    2482s
+    kunitconfig-x86_64                   3183s
+    rand500config-arm64                  613s
+    rand500config-i386                   574s
+    rand500config-riscv                  455s
+    rand500config-x86_64                 837s
+    randdefconfig-arm64                  3514s
+    randdefconfig-i386                   2097s
+    randdefconfig-riscv                  1200s
+    randdefconfig-x86_64                 1735s
+    tinyconfig-arm64                     429s
+    tinyconfig-i386                      400s
+    tinyconfig-riscv                     338s
+    tinyconfig-x86_64                    476s
+
+  Per-combo test times:
+    defconfig-arm64                      28s
+    defconfig-i386                       375s
+    defconfig-riscv                      26s
+    defconfig-x86_64                     189s
+    kunitconfig-arm64                    1080s
+    kunitconfig-i386                     388s
+    kunitconfig-riscv                    25s
+    kunitconfig-x86_64                   198s
+    rand500config-arm64                  9s
+    rand500config-i386                   362s
+    rand500config-riscv                  11s
+    rand500config-x86_64                 154s
+    randdefconfig-arm64                  26s
+    randdefconfig-i386                   338s
+    randdefconfig-riscv                  21s
+    randdefconfig-x86_64                 182s
+    tinyconfig-arm64                     8s
+    tinyconfig-i386                      345s
+    tinyconfig-riscv                     8s
+    tinyconfig-x86_64                    166s
