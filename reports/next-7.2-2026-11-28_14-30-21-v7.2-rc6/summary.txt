@@ -1,11 +1,11 @@
-Subject: [REPORT] Linux v7.2-rc6 boot test: PASS on x86_64
-build and booted: PASS
+Subject: [REPORT] Linux v7.2-rc6 boot test: FAIL on i386
+build and booted: FAIL
 Label:            next
 Repository:       git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 Commit:           ea2bff00da89d7767d677bb68470130ba96f4928
 Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:           lld
-Tested ARCH:      x86_64
+Tested ARCH:      i386
 
 Tested-by: Benjamin Boortz <bennib@mailbox.org>
 
@@ -18,27 +18,29 @@ Commit:     ea2bff00da89d7767d677bb68470130ba96f4928
 Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:     lld
 Started:    2026-11-28T13:30:21Z
-Duration:   16m21s
-Result:     PASS
+Duration:   17m55s
+Result:     FAIL
 
 Config           Arch     Build    Boot         Tests          Started   Dur      Notes
 ------           ----     -----    ----         -----          -------   ---      -----
-localconfig      x86_64   PASS     PASS         52/52          13:46:16  26s      
+localconfig      i386     ?        ?            ?/?            ?         ?        
+tinyconfig       i386     PASS     PASS         52/52          13:47:57  19s      
 
 Config fingerprints (sha256):
   Config           Arch     SHA256                                                           Verified   File
   ------           ----     ------                                                           --------   ----
-  localconfig      x86_64   71b56d9f950733cfc56132b6c5c7b13179acb767b800070468eb437c3108f198 OK         kconfig-localconfig-x86_64.config
+  localconfig      i386     unknown                                                          ?          kconfig-localconfig-i386.config
+  tinyconfig       i386     0319bdce0d4fc51f8744cbcea289445f11e572c88ba2431817bd8f2bae6bc9fa OK         kconfig-tinyconfig-i386.config
 
 Report dir: /home/benni/git/kernel-test-data/reports/next-7.2-2026-11-28_14-30-21-v7.2-rc6/
 
 ══ Build Performance ══════════════════════════════════════════════
-  Build wall time : 7m39s
-  Test  wall time : 0m26s
-  ccache hit rate : 10%  (387 hits / 3765 total)
+  Build wall time : 1m11s
+  Test  wall time : 0m19s
+  ccache hit rate : 48%  (589 hits / 1203 total)
 
   Per-combo build times:
-    localconfig-x86_64                   459s
+    tinyconfig-i386                      71s
 
   Per-combo test times:
-    localconfig-x86_64                   26s
+    tinyconfig-i386                      19s
