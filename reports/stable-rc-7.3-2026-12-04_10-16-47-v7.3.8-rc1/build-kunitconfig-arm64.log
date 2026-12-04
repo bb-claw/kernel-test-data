@@ -1,0 +1,71 @@
+.config:12101:warning: override: reassigning to symbol PRINTK
+.config:12105:warning: override: reassigning to symbol TTY
+.config:12108:warning: override: reassigning to symbol BLK_DEV_INITRD
+.config:12109:warning: override: reassigning to symbol RD_GZIP
+.config:12112:warning: override: reassigning to symbol BINFMT_ELF
+.config:12113:warning: override: reassigning to symbol BINFMT_SCRIPT
+.config:12116:warning: override: reassigning to symbol TMPFS
+.config:12119:warning: override: reassigning to symbol KUNIT
+.config:12135:warning: override: reassigning to symbol OF_UNITTEST
+.config:12140:warning: override: reassigning to symbol WATCHDOG
+.config:12141:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:12142:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:12144:warning: override: reassigning to symbol SERIAL_AMBA_PL011
+.config:12145:warning: override: reassigning to symbol SERIAL_AMBA_PL011_CONSOLE
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  UPD     include/config/kernel.release
+  UPD     include/generated/utsrelease.h
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  CC      kernel/sys.o
+  CC      mm/shmem.o
+  CC      kernel/module/main.o
+  AR      mm/built-in.a
+  CC      fs/ext4/inline.o
+  AR      kernel/module/built-in.a
+  AR      kernel/built-in.a
+  CC      security/keys/key.o
+  CC      fs/ext4/xattr.o
+  CC      security/keys/keyctl_pkey.o
+  AR      security/keys/built-in.a
+  AR      security/built-in.a
+  AR      fs/ext4/built-in.a
+  AR      fs/built-in.a
+  CC      drivers/gpio/gpiolib.o
+  AR      drivers/gpio/built-in.a
+  CC      drivers/base/firmware_loader/main.o
+  AR      drivers/base/firmware_loader/built-in.a
+  AR      drivers/base/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
