@@ -1,0 +1,43 @@
+Subject: [REPORT] Linux v7.3.6 boot test: FAIL on arm64
+build and booted: FAIL
+Label:            stable
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+Commit:           1a0388846138eda9f6eb4258ff227a223afc2f52
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      arm64
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.3.6 boot test report
+Label:      stable
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+Commit:     1a0388846138eda9f6eb4258ff227a223afc2f52
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-11-26T06:12:37Z
+Duration:   2m02s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+kunitconfig      arm64    PASS     FAIL         kunit:260/260 sh:4/4 06:12:39  2m00s    Init started but TEST_DONE not reached — kernel may have crashed mid-test
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  kunitconfig      arm64    bfc7bb310db4e2d72cb389595a994702a77361f33f21dc600bdb4d29498ebf36 OK         kconfig-kunitconfig-arm64.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/stable-7.3-2026-11-26_07-12-37-v7.3.6/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 7m41s
+  Test  wall time : 2m00s
+
+  Per-combo build times:
+    kunitconfig-arm64                    461s
+
+  Per-combo test times:
+    kunitconfig-arm64                    120s

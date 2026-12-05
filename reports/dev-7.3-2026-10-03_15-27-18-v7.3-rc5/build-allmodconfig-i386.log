@@ -1,0 +1,19 @@
+  SYNC    include/config/auto.conf
+  GEN     usr/initramfs_data.cpio
+  UPD     init/utsversion-tmp.h
+  COPY    usr/initramfs_inc_data
+  CC      init/version.o
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  GEN     kernel/kheaders_data.tar.xz
+  CC [M]  kernel/kheaders.o
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST Module.symvers
+ERROR: modpost: section header offset=11258999068426292 in file 'vmlinux.o' is bigger than filesize=65097240
+make[4]: *** [/home/benni/git/linux-dev/scripts/Makefile.modpost:147: Module.symvers] Error 1
+make[3]: *** [/home/benni/git/linux-dev/Makefile:2179: modpost] Error 2
+make[2]: *** [Makefile:248: __sub-make] Error 2

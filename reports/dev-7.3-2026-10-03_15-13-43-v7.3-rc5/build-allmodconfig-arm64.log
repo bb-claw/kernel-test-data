@@ -1,0 +1,644 @@
+  SYNC    include/config/auto.conf
+  GEN     usr/initramfs_data.cpio
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  GEN     kernel/kheaders_data.tar.xz
+  CC [M]  kernel/kheaders.o
+  CC [M]  drivers/net/ethernet/myricom/myri10ge/myri10ge.o
+  AR      drivers/net/ethernet/natsemi/built-in.a
+  CC [M]  drivers/net/ethernet/natsemi/natsemi.o
+In file included from ../../../linux-dev/include/linux/io.h:12,
+                 from ../../../linux-dev/include/linux/irq.h:20,
+                 from ../../../linux-dev/include/asm-generic/hardirq.h:17,
+                 from ../../../linux-dev/arch/arm64/include/asm/hardirq.h:17,
+                 from ../../../linux-dev/include/linux/hardirq.h:11,
+                 from ../../../linux-dev/include/linux/interrupt.h:11,
+                 from ../../../linux-dev/include/linux/trace_recursion.h:5,
+                 from ../../../linux-dev/include/linux/ftrace.h:10,
+                 from ../../../linux-dev/include/linux/kprobes.h:28,
+                 from ../../../linux-dev/include/linux/kgdb.h:17,
+                 from ../../../linux-dev/arch/arm64/include/asm/cacheflush.h:11,
+                 from ../../../linux-dev/include/linux/cacheflush.h:5,
+                 from ../../../linux-dev/include/linux/highmem.h:8,
+                 from ../../../linux-dev/include/linux/bvec.h:10,
+                 from ../../../linux-dev/include/linux/skbuff.h:17,
+                 from ../../../linux-dev/include/linux/tcp.h:17,
+                 from ../../../linux-dev/drivers/net/ethernet/myricom/myri10ge/myri10ge.c:43:
+In function '__const_memcpy_toio_aligned64',
+    inlined from '__iowrite64_copy' at ../../../linux-dev/arch/arm64/include/asm/io.h:260:3,
+    inlined from 'myri10ge_dummy_rdma' at ../../../linux-dev/drivers/net/ethernet/myricom/myri10ge/myri10ge.c:535:2:
+../../../linux-dev/arch/arm64/include/asm/io.h:217:17: error: '*(const u64 *)(&buf[6])' is used uninitialized [-Werror=uninitialized]
+  217 |                 asm volatile("str %x0, [%8, #8 * 0]\n"
+      |                 ^~~
+../../../linux-dev/drivers/net/ethernet/myricom/myri10ge/myri10ge.c: In function 'myri10ge_dummy_rdma':
+../../../linux-dev/drivers/net/ethernet/myricom/myri10ge/myri10ge.c:511:16: note: '*(const u64 *)(&buf[6])' was declared here
+  511 |         __be32 buf[16] __attribute__ ((__aligned__(8)));
+      |                ^~~
+cc1: all warnings being treated as errors
+make[9]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:290: drivers/net/ethernet/myricom/myri10ge/myri10ge.o] Error 1
+make[8]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:551: drivers/net/ethernet/myricom/myri10ge] Error 2
+make[7]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:551: drivers/net/ethernet/myricom] Error 2
+make[7]: *** Waiting for unfinished jobs....
+  CC      drivers/thermal/thermal_core.o
+  CC      drivers/watchdog/watchdog_core.o
+  CC      drivers/watchdog/watchdog_dev.o
+  CC [M]  drivers/net/ethernet/natsemi/ns83820.o
+  CC      drivers/thermal/thermal_sysfs.o
+  CC      drivers/watchdog/watchdog_pretimeout.o
+  CC      drivers/watchdog/watchdog_hrtimer_pretimeout.o
+  CC      drivers/thermal/thermal_trip.o
+  CC      drivers/md/dm-builtin.o
+  CC      drivers/watchdog/rtd119x_wdt.o
+  CC      drivers/thermal/thermal_helpers.o
+make[6]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:551: drivers/net/ethernet] Error 2
+make[5]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:551: drivers/net] Error 2
+make[5]: *** Waiting for unfinished jobs....
+  CC [M]  drivers/watchdog/pretimeout_dump.o
+  CC [M]  drivers/md/md-linear.o
+  CC [M]  drivers/watchdog/pretimeout_noop.o
+  CC      drivers/thermal/thermal_thresholds.o
+  CC [M]  drivers/watchdog/pretimeout_panic.o
+  CC      drivers/thermal/thermal_netlink.o
+  CC [M]  drivers/md/raid0.o
+  CC [M]  drivers/watchdog/pcwd_pci.o
+  CC [M]  drivers/md/raid1.o
+  CC [M]  drivers/watchdog/wdt_pci.o
+  CC      drivers/thermal/thermal_debugfs.o
+  CC [M]  drivers/watchdog/pcwd_usb.o
+  CC      drivers/thermal/thermal_of.o
+  CC      drivers/thermal/gov_fair_share.o
+  CC [M]  drivers/watchdog/sp805_wdt.o
+  CC [M]  drivers/watchdog/sbsa_gwdt.o
+  CC      drivers/thermal/gov_bang_bang.o
+  CC      drivers/thermal/gov_step_wise.o
+  CC      drivers/thermal/gov_user_space.o
+  CC [M]  drivers/watchdog/armada_37xx_wdt.o
+  CC [M]  drivers/md/raid10.o
+  CC [M]  drivers/watchdog/airoha_wdt.o
+  CC      drivers/thermal/gov_power_allocator.o
+  CC [M]  drivers/md/raid5.o
+  CC [M]  drivers/watchdog/asm9260_wdt.o
+  CC [M]  drivers/watchdog/at91rm9200_wdt.o
+  CC      drivers/thermal/cpufreq_cooling.o
+  CC [M]  drivers/watchdog/at91sam9_wdt.o
+  CC      drivers/thermal/cpuidle_cooling.o
+  CC [M]  drivers/watchdog/cadence_wdt.o
+  CC      drivers/thermal/devfreq_cooling.o
+  CC [M]  drivers/watchdog/omap_wdt.o
+  CC [M]  drivers/watchdog/ftwdt010_wdt.o
+  CC      drivers/thermal/pcie_cooling.o
+  AR      drivers/thermal/broadcom/built-in.a
+  CC [M]  drivers/thermal/broadcom/bcm2711_thermal.o
+  CC [M]  drivers/watchdog/s3c2410_wdt.o
+  CC [M]  drivers/watchdog/sa1100_wdt.o
+  CC [M]  drivers/thermal/broadcom/bcm2835_thermal.o
+  CC [M]  drivers/thermal/broadcom/brcmstb_thermal.o
+  CC [M]  drivers/watchdog/sama5d4_wdt.o
+  CC [M]  drivers/watchdog/dw_wdt.o
+  CC [M]  drivers/thermal/broadcom/ns-thermal.o
+  AR      drivers/thermal/renesas/built-in.a
+  CC [M]  drivers/thermal/renesas/rcar_gen3_thermal.o
+  CC [M]  drivers/thermal/broadcom/sr-thermal.o
+  CC [M]  drivers/watchdog/ep93xx_wdt.o
+  CC [M]  drivers/thermal/renesas/rcar_thermal.o
+  CC [M]  drivers/md/raid5-cache.o
+  CC [M]  drivers/thermal/renesas/rzg2l_thermal.o
+  CC [M]  drivers/watchdog/pnx4008_wdt.o
+  CC [M]  drivers/watchdog/davinci_wdt.o
+  CC [M]  drivers/watchdog/rti_wdt.o
+  CC [M]  drivers/thermal/renesas/rzg3e_thermal.o
+  AR      drivers/thermal/samsung/built-in.a
+  CC [M]  drivers/thermal/samsung/exynos_tmu.o
+  CC [M]  drivers/md/raid5-ppl.o
+  CC [M]  drivers/watchdog/sunxi_wdt.o
+  CC [M]  drivers/thermal/renesas/rzg3s_thermal.o
+  LD [M]  drivers/thermal/samsung/exynos_thermal.o
+  AR      drivers/thermal/intel/built-in.a
+  CC [M]  drivers/watchdog/rn5t618_wdt.o
+  AR      drivers/thermal/st/built-in.a
+  CC [M]  drivers/thermal/st/st_thermal.o
+  CC [M]  drivers/thermal/st/st_thermal_memmap.o
+  CC [M]  drivers/watchdog/npcm_wdt.o
+  CC [M]  drivers/watchdog/stmp3xxx_rtc_wdt.o
+  AR      drivers/thermal/qcom/built-in.a
+  CC [M]  drivers/thermal/qcom/tsens.o
+  CC [M]  drivers/md/md-cluster.o
+  CC [M]  drivers/thermal/qcom/tsens-v2.o
+  CC [M]  drivers/watchdog/ts4800_wdt.o
+  CC [M]  drivers/thermal/qcom/tsens-v1.o
+  CC [M]  drivers/watchdog/ts72xx_wdt.o
+  CC [M]  drivers/watchdog/imx2_wdt.o
+  CC [M]  drivers/md/md.o
+  AR      drivers/thermal/tegra/built-in.a
+  CC [M]  drivers/thermal/tegra/soctherm.o
+  CC [M]  drivers/thermal/qcom/tsens-v0_1.o
+  CC [M]  drivers/watchdog/imx_sc_wdt.o
+  CC [M]  drivers/thermal/qcom/tsens-8960.o
+  CC [M]  drivers/watchdog/imx7ulp_wdt.o
+  CC [M]  drivers/thermal/qcom/qcom-spmi-adc-tm5.o
+  CC [M]  drivers/thermal/tegra/soctherm-fuse.o
+  CC [M]  drivers/watchdog/s32g_wdt.o
+  CC [M]  drivers/thermal/tegra/tegra132-soctherm.o
+  CC [M]  drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.o
+  CC [M]  drivers/watchdog/retu_wdt.o
+  CC [M]  drivers/thermal/tegra/tegra210-soctherm.o
+  CC [M]  drivers/thermal/qcom/qcom-spmi-mbg-tm.o
+  CC [M]  drivers/watchdog/bcm2835_wdt.o
+  CC [M]  drivers/thermal/tegra/tegra-bpmp-thermal.o
+  CC [M]  drivers/thermal/qcom/qcom-spmi-temp-alarm.o
+  CC [M]  drivers/watchdog/moxart_wdt.o
+  CC [M]  drivers/thermal/tegra/tegra30-tsensor.o
+  CC [M]  drivers/watchdog/st_lpc_wdt.o
+  CC [M]  drivers/thermal/qcom/lmh.o
+  LD [M]  drivers/thermal/tegra/tegra-soctherm.o
+  CC [M]  drivers/watchdog/qcom-wdt.o
+  AR      drivers/thermal/mediatek/built-in.a
+  CC [M]  drivers/thermal/mediatek/auxadc_thermal.o
+  LD [M]  drivers/thermal/qcom/qcom_tsens.o
+  CC [M]  drivers/thermal/mediatek/lvts_thermal.o
+  CC [M]  drivers/watchdog/bcm_kona_wdt.o
+  CC [M]  drivers/md/md-bitmap.o
+  CC [M]  drivers/watchdog/tegra_wdt.o
+  AR      drivers/thermal/spacemit/built-in.a
+  CC [M]  drivers/thermal/spacemit/k1_tsensor.o
+  CC [M]  drivers/thermal/k3_bandgap.o
+  CC [M]  drivers/watchdog/meson_gxbb_wdt.o
+  CC [M]  drivers/watchdog/meson_wdt.o
+  CC [M]  drivers/thermal/k3_j72xx_bandgap.o
+  CC [M]  drivers/md/md-llbitmap.o
+  CC [M]  drivers/watchdog/mtk_wdt.o
+  CC [M]  drivers/thermal/thermal_mmio.o
+  CC [M]  drivers/thermal/airoha_thermal.o
+  CC [M]  drivers/watchdog/digicolor_wdt.o
+  CC [M]  drivers/watchdog/lpc18xx_wdt.o
+  CC [M]  drivers/thermal/spear_thermal.o
+  CC [M]  drivers/thermal/sun8i_thermal.o
+  CC [M]  drivers/md/dm-uevent.o
+  CC [M]  drivers/watchdog/bcm7038_wdt.o
+  CC [M]  drivers/watchdog/renesas_wdt.o
+  CC [M]  drivers/md/dm-zone.o
+  CC [M]  drivers/watchdog/renesas_wwdt.o
+  CC [M]  drivers/thermal/rockchip_thermal.o
+  CC [M]  drivers/thermal/kirkwood_thermal.o
+  CC [M]  drivers/watchdog/rza_wdt.o
+  CC [M]  drivers/md/dm-ima.o
+  CC [M]  drivers/thermal/dove_thermal.o
+  CC [M]  drivers/thermal/armada_thermal.o
+  CC [M]  drivers/watchdog/rzn1_wdt.o
+  CC [M]  drivers/watchdog/rzg2l_wdt.o
+  CC [M]  drivers/thermal/imx_thermal.o
+  CC [M]  drivers/md/dm-audit.o
+  CC [M]  drivers/md/dm.o
+  CC [M]  drivers/watchdog/rzv2h_wdt.o
+  CC [M]  drivers/thermal/imx_sc_thermal.o
+  CC [M]  drivers/thermal/imx8mm_thermal.o
+  CC [M]  drivers/watchdog/aspeed_wdt.o
+  CC [M]  drivers/md/dm-table.o
+  CC [M]  drivers/watchdog/stm32_iwdg.o
+  CC [M]  drivers/thermal/imx91_thermal.o
+  CC [M]  drivers/watchdog/uniphier_wdt.o
+  CC [M]  drivers/thermal/qoriq_thermal.o
+  CC [M]  drivers/thermal/da9062-thermal.o
+  CC [M]  drivers/watchdog/sprd_wdt.o
+  CC [M]  drivers/md/dm-target.o
+  CC [M]  drivers/md/dm-linear.o
+  CC [M]  drivers/thermal/hisi_thermal.o
+  CC [M]  drivers/watchdog/pm8916_wdt.o
+  CC [M]  drivers/thermal/thermal-generic-adc.o
+  CC [M]  drivers/md/dm-stripe.o
+  CC [M]  drivers/watchdog/arm_smc_wdt.o
+  CC [M]  drivers/watchdog/gxp-wdt.o
+  CC [M]  drivers/thermal/uniphier_thermal.o
+  CC [M]  drivers/md/dm-ioctl.o
+  CC [M]  drivers/thermal/amlogic_thermal.o
+  CC [M]  drivers/watchdog/visconti_wdt.o
+  CC [M]  drivers/md/dm-io.o
+  CC [M]  drivers/thermal/sprd_thermal.o
+  CC [M]  drivers/watchdog/msc313e_wdt.o
+  CC [M]  drivers/watchdog/apple_wdt.o
+  CC [M]  drivers/md/dm-kcopyd.o
+  CC [M]  drivers/md/dm-sysfs.o
+  CC [M]  drivers/thermal/khadas_mcu_fan.o
+  CC [M]  drivers/watchdog/sunplus_wdt.o
+  CC [M]  drivers/thermal/loongson2_thermal.o
+  CC [M]  drivers/watchdog/marvell_gti_wdt.o
+  CC [M]  drivers/md/dm-stats.o
+  CC [M]  drivers/watchdog/gunyah_wdt.o
+  CC [M]  drivers/thermal/ti-soc-thermal/ti-bandgap.o
+  CC [M]  drivers/thermal/ti-soc-thermal/ti-thermal-common.o
+  CC [M]  drivers/watchdog/ma35d1_wdt.o
+  CC [M]  drivers/thermal/testing/command.o
+  CC [M]  drivers/md/dm-rq.o
+  CC [M]  drivers/watchdog/advantechwdt.o
+  CC [M]  drivers/thermal/testing/zone.o
+  CC [M]  drivers/thermal/ti-soc-thermal/dra752-thermal-data.o
+  CC [M]  drivers/watchdog/advantech_ec_wdt.o
+  CC [M]  drivers/md/dm-io-rewind.o
+  CC [M]  drivers/thermal/ti-soc-thermal/omap3-thermal-data.o
+  LD [M]  drivers/thermal/testing/thermal-testing.o
+  CC [M]  drivers/md/dm-unstripe.o
+  CC [M]  drivers/watchdog/alim1535_wdt.o
+  CC [M]  drivers/thermal/ti-soc-thermal/omap4-thermal-data.o
+  CC [M]  drivers/thermal/ti-soc-thermal/omap5-thermal-data.o
+  CC [M]  drivers/md/dm-bufio.o
+  AR      drivers/thermal/built-in.a
+  CC [M]  drivers/watchdog/alim7101_wdt.o
+  CC [M]  drivers/watchdog/ebc-c384_wdt.o
+  LD [M]  drivers/thermal/ti-soc-thermal/ti-soc-thermal.o
+  CC [M]  drivers/watchdog/exar_wdt.o
+  CC [M]  drivers/md/dm-bio-prison-v1.o
+  CC [M]  drivers/md/dm-bio-prison-v2.o
+  CC [M]  drivers/watchdog/f71808e_wdt.o
+  CC [M]  drivers/watchdog/sp5100_tco.o
+  CC [M]  drivers/md/dm-crypt.o
+  CC [M]  drivers/md/dm-inlinecrypt.o
+  CC [M]  drivers/watchdog/sbc_fitpc2_wdt.o
+  CC [M]  drivers/md/dm-delay.o
+  CC [M]  drivers/watchdog/eurotechwdt.o
+  CC [M]  drivers/watchdog/ib700wdt.o
+  CC [M]  drivers/md/dm-dust.o
+  CC [M]  drivers/watchdog/ibmasr.o
+  CC [M]  drivers/watchdog/wafer5823wdt.o
+  CC [M]  drivers/md/dm-flakey.o
+  CC [M]  drivers/watchdog/i6300esb.o
+  CC [M]  drivers/watchdog/ie6xx_wdt.o
+  CC [M]  drivers/watchdog/lenovo_se10_wdt.o
+  CC [M]  drivers/watchdog/lenovo_se30_wdt.o
+  CC [M]  drivers/md/dm-path-selector.o
+  CC [M]  drivers/md/dm-mpath.o
+  CC [M]  drivers/watchdog/lenovo_se30g2_se60_wdt.o
+  CC [M]  drivers/md/dm-ps-round-robin.o
+  CC [M]  drivers/watchdog/it8712f_wdt.o
+  CC [M]  drivers/md/dm-ps-queue-length.o
+  CC [M]  drivers/watchdog/it87_wdt.o
+  CC [M]  drivers/md/dm-ps-service-time.o
+  CC [M]  drivers/watchdog/hpwdt.o
+  CC [M]  drivers/watchdog/kempld_wdt.o
+  CC [M]  drivers/md/dm-ps-historical-service-time.o
+  CC [M]  drivers/watchdog/sc1200wdt.o
+  CC [M]  drivers/watchdog/pc87413_wdt.o
+  CC [M]  drivers/watchdog/nv_tco.o
+  CC [M]  drivers/md/dm-ps-io-affinity.o
+  CC [M]  drivers/md/dm-switch.o
+  CC [M]  drivers/watchdog/rdc321x_wdt.o
+  CC [M]  drivers/watchdog/sbc60xxwdt.o
+  CC [M]  drivers/watchdog/sch311x_wdt.o
+  CC [M]  drivers/md/dm-snap.o
+  CC [M]  drivers/md/dm-exception-store.o
+  CC [M]  drivers/md/dm-snap-transient.o
+  CC [M]  drivers/watchdog/smsc37b787_wdt.o
+  CC [M]  drivers/watchdog/tqmx86_wdt.o
+  CC [M]  drivers/watchdog/via_wdt.o
+  CC [M]  drivers/md/dm-snap-persistent.o
+  CC [M]  drivers/md/dm-raid1.o
+  CC [M]  drivers/watchdog/w83627hf_wdt.o
+  CC [M]  drivers/watchdog/w83877f_wdt.o
+  CC [M]  drivers/watchdog/w83977f_wdt.o
+  CC [M]  drivers/md/dm-log.o
+  CC [M]  drivers/md/dm-region-hash.o
+  CC [M]  drivers/watchdog/sbc_epx_c3.o
+  CC [M]  drivers/watchdog/intel_oc_wdt.o
+  CC [M]  drivers/watchdog/nic7018_wdt.o
+  CC [M]  drivers/watchdog/mlx_wdt.o
+  CC [M]  drivers/md/dm-log-userspace-base.o
+  CC [M]  drivers/md/dm-log-userspace-transfer.o
+  CC [M]  drivers/md/dm-zero.o
+  CC [M]  drivers/watchdog/keembay_wdt.o
+  CC [M]  drivers/watchdog/of_xilinx_wdt.o
+  CC [M]  drivers/watchdog/xilinx_wwdt.o
+  CC [M]  drivers/md/dm-raid.o
+  CC [M]  drivers/md/dm-thin.o
+  CC [M]  drivers/md/dm-thin-metadata.o
+  CC [M]  drivers/watchdog/bcm47xx_wdt.o
+  CC [M]  drivers/watchdog/jz4740_wdt.o
+  CC [M]  drivers/watchdog/loongson1_wdt.o
+  CC [M]  drivers/watchdog/imgpdc_wdt.o
+  CC [M]  drivers/watchdog/mt7621_wdt.o
+  CC [M]  drivers/md/dm-verity-fec.o
+  CC [M]  drivers/md/dm-verity-verify-sig.o
+  CC [M]  drivers/watchdog/pic32-wdt.o
+  CC [M]  drivers/watchdog/pic32-dmt.o
+  CC [M]  drivers/watchdog/realtek_otto_wdt.o
+  CC [M]  drivers/md/dm-verity-target.o
+  CC [M]  drivers/md/dm-cache-target.o
+  CC [M]  drivers/md/dm-cache-metadata.o
+  CC [M]  drivers/watchdog/mena21_wdt.o
+  CC [M]  drivers/watchdog/atcwdt200_wdt.o
+  CC [M]  drivers/watchdog/starfive-wdt.o
+  CC [M]  drivers/md/dm-cache-policy.o
+  CC [M]  drivers/watchdog/xen_wdt.o
+  CC [M]  drivers/watchdog/cros_ec_wdt.o
+  CC [M]  drivers/md/dm-cache-background-tracker.o
+  CC [M]  drivers/watchdog/da9052_wdt.o
+  CC [M]  drivers/md/dm-cache-policy-smq.o
+  CC [M]  drivers/md/dm-ebs-target.o
+  CC [M]  drivers/watchdog/da9055_wdt.o
+  CC [M]  drivers/watchdog/da9062_wdt.o
+  CC [M]  drivers/watchdog/da9063_wdt.o
+  CC [M]  drivers/watchdog/gpio_wdt.o
+  CC [M]  drivers/md/dm-era-target.o
+  CC [M]  drivers/md/dm-clone-target.o
+  CC [M]  drivers/md/dm-clone-metadata.o
+  CC [M]  drivers/watchdog/wdat_wdt.o
+  CC [M]  drivers/watchdog/wm831x_wdt.o
+  CC [M]  drivers/md/dm-log-writes.o
+  CC [M]  drivers/watchdog/max63xx_wdt.o
+  CC [M]  drivers/watchdog/max77620_wdt.o
+  CC [M]  drivers/md/dm-integrity.o
+  CC [M]  drivers/watchdog/nct6694_wdt.o
+  CC [M]  drivers/md/dm-zoned-target.o
+  CC [M]  drivers/watchdog/ziirave_wdt.o
+  CC [M]  drivers/md/dm-zoned-metadata.o
+  CC [M]  drivers/watchdog/softdog.o
+  CC [M]  drivers/watchdog/menf21bmc_wdt.o
+  CC [M]  drivers/md/dm-zoned-reclaim.o
+  CC [M]  drivers/watchdog/menz69_wdt.o
+  CC [M]  drivers/watchdog/rave-sp-wdt.o
+  CC [M]  drivers/md/dm-writecache.o
+  CC [M]  drivers/watchdog/sl28cpld_wdt.o
+  CC [M]  drivers/md/bcache/alloc.o
+  CC [M]  drivers/md/bcache/bset.o
+  AR      drivers/watchdog/built-in.a
+  CC [M]  drivers/md/bcache/btree.o
+  CC [M]  drivers/md/bcache/debug.o
+  CC [M]  drivers/md/bcache/extents.o
+  CC [M]  drivers/md/bcache/io.o
+  CC [M]  drivers/md/persistent-data/dm-array.o
+  CC [M]  drivers/md/bcache/journal.o
+  CC [M]  drivers/md/persistent-data/dm-bitset.o
+  CC [M]  drivers/md/bcache/movinggc.o
+  CC [M]  drivers/md/persistent-data/dm-block-manager.o
+  CC [M]  drivers/md/dm-vdo/action-manager.o
+  CC [M]  drivers/md/dm-vdo/admin-state.o
+  CC [M]  drivers/md/bcache/request.o
+  CC [M]  drivers/md/persistent-data/dm-space-map-common.o
+  CC [M]  drivers/md/dm-vdo/block-map.o
+  CC [M]  drivers/md/bcache/stats.o
+  CC [M]  drivers/md/dm-vdo/completion.o
+  CC [M]  drivers/md/persistent-data/dm-space-map-disk.o
+  CC [M]  drivers/md/bcache/super.o
+  CC [M]  drivers/md/bcache/sysfs.o
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_get_nr_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:51:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   51 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_get_nr_free':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:60:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   60 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_extend':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:44:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   44 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_destroy':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:37:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   37 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_new_block':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:134:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+  134 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_inc_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:108:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+  108 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_set_count':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:95:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   95 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_get_count':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:70:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+   70 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_dec_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:121:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+  121 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_copy_root':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:182:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+  182 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c: In function 'sm_disk_commit':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-disk.c:161:25: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_disk' and 'struct dm_space_map'
+
+  161 |         struct sm_disk *smd = container_of(sm, struct sm_disk, sm);
+      |                         ^~~
+  CC [M]  drivers/md/persistent-data/dm-space-map-metadata.o
+  CC [M]  drivers/md/dm-vdo/data-vio.o
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_get_nr_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:285:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  285 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_get_nr_free':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:294:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  294 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_register_threshold_callback':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:529:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  529 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_get_nr_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:599:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  599 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_get_nr_free':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:608:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  608 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_get_count':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:618:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  618 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_new_block':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:643:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  643 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_destroy':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:278:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  278 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_inc_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:659:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  659 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_bootstrap_dec_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:671:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  671 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_count_is_more_than_one':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:347:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  347 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_get_count':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:307:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  307 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_new_block_':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:453:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  453 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_new_block':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:489:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  489 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_inc_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:417:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  417 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_set_count':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:399:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  399 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_dec_blocks':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:436:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  436 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_copy_root':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:545:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  545 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_commit':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:512:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  512 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'sm_metadata_extend':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:722:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  722 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'dm_sm_metadata_create':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:790:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  790 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c: In function 'dm_sm_metadata_open':
+../../../linux-dev/drivers/md/persistent-data/dm-space-map-metadata.c:832:29: note: randstruct: casting between randomized structure pointer types (ssa): 'struct sm_metadata' and 'struct dm_space_map'
+
+  832 |         struct sm_metadata *smm = container_of(sm, struct sm_metadata, sm);
+      |                             ^~~
+  CC [M]  drivers/md/persistent-data/dm-transaction-manager.o
+  CC [M]  drivers/md/persistent-data/dm-btree.o
+  CC [M]  drivers/md/bcache/trace.o
+  CC [M]  drivers/md/bcache/util.o
+  CC [M]  drivers/md/dm-vdo/dedupe.o
+  CC [M]  drivers/md/dm-vdo/dm-vdo-target.o
+  CC [M]  drivers/md/persistent-data/dm-btree-remove.o
+  CC [M]  drivers/md/bcache/writeback.o
+  CC [M]  drivers/md/persistent-data/dm-btree-spine.o
+  CC [M]  drivers/md/bcache/features.o
+  CC [M]  drivers/md/dm-vdo/dump.o
+  LD [M]  drivers/md/persistent-data/dm-persistent-data.o
+  CC [M]  drivers/md/dm-vdo/encodings.o
+  CC [M]  drivers/md/dm-pcache/dm_pcache.o
+  AR      drivers/md/built-in.a
+  CC [M]  drivers/md/dm-vdo/errors.o
+  LD [M]  drivers/md/bcache/bcache.o
+  CC [M]  drivers/md/dm-vdo/flush.o
+  CC [M]  drivers/md/dm-pcache/cache_dev.o
+  CC [M]  drivers/md/dm-pcache/segment.o
+  CC [M]  drivers/md/dm-pcache/backing_dev.o
+  CC [M]  drivers/md/dm-vdo/funnel-queue.o
+  CC [M]  drivers/md/dm-vdo/funnel-workqueue.o
+  CC [M]  drivers/md/dm-vdo/int-map.o
+  CC [M]  drivers/md/dm-vdo/io-submitter.o
+  CC [M]  drivers/md/dm-pcache/cache.o
+  CC [M]  drivers/md/dm-pcache/cache_gc.o
+  CC [M]  drivers/md/dm-pcache/cache_writeback.o
+  CC [M]  drivers/md/dm-vdo/logger.o
+  LD [M]  drivers/md/linear.o
+  CC [M]  drivers/md/dm-pcache/cache_segment.o
+  LD [M]  drivers/md/raid456.o
+  CC [M]  drivers/md/dm-pcache/cache_key.o
+  CC [M]  drivers/md/dm-vdo/logical-zone.o
+  CC [M]  drivers/md/dm-vdo/memory-alloc.o
+  CC [M]  drivers/md/dm-vdo/message-stats.o
+  CC [M]  drivers/md/dm-pcache/cache_req.o
+  LD [M]  drivers/md/md-mod.o
+  CC [M]  drivers/md/dm-vdo/murmurhash3.o
+  LD [M]  drivers/md/dm-mod.o
+  CC [M]  drivers/md/dm-vdo/packer.o
+  LD [M]  drivers/md/dm-bio-prison.o
+  CC [M]  drivers/md/dm-vdo/permassert.o
+  LD [M]  drivers/md/dm-multipath.o
+  CC [M]  drivers/md/dm-vdo/physical-zone.o
+  LD [M]  drivers/md/dm-round-robin.o
+  CC [M]  drivers/md/dm-vdo/priority-table.o
+  LD [M]  drivers/md/dm-pcache/dm-pcache.o
+  CC [M]  drivers/md/dm-vdo/recovery-journal.o
+  LD [M]  drivers/md/dm-queue-length.o
+  CC [M]  drivers/md/dm-vdo/repair.o
+  LD [M]  drivers/md/dm-service-time.o
+  CC [M]  drivers/md/dm-vdo/slab-depot.o
+  CC [M]  drivers/md/dm-vdo/status-codes.o
+  LD [M]  drivers/md/dm-historical-service-time.o
+  CC [M]  drivers/md/dm-vdo/string-utils.o
+  LD [M]  drivers/md/dm-io-affinity.o
+  LD [M]  drivers/md/dm-snapshot.o
+  CC [M]  drivers/md/dm-vdo/thread-device.o
+  LD [M]  drivers/md/dm-mirror.o
+  CC [M]  drivers/md/dm-vdo/thread-registry.o
+  LD [M]  drivers/md/dm-log-userspace.o
+  CC [M]  drivers/md/dm-vdo/thread-utils.o
+  LD [M]  drivers/md/dm-thin-pool.o
+  CC [M]  drivers/md/dm-vdo/vdo.o
+  LD [M]  drivers/md/dm-verity.o
+  CC [M]  drivers/md/dm-vdo/vio.o
+  LD [M]  drivers/md/dm-cache.o
+  CC [M]  drivers/md/dm-vdo/wait-queue.o
+  LD [M]  drivers/md/dm-cache-smq.o
+  CC [M]  drivers/md/dm-vdo/indexer/chapter-index.o
+  LD [M]  drivers/md/dm-ebs.o
+  CC [M]  drivers/md/dm-vdo/indexer/config.o
+  CC [M]  drivers/md/dm-vdo/indexer/delta-index.o
+  LD [M]  drivers/md/dm-era.o
+  CC [M]  drivers/md/dm-vdo/indexer/funnel-requestqueue.o
+  LD [M]  drivers/md/dm-clone.o
+  CC [M]  drivers/md/dm-vdo/indexer/geometry.o
+  LD [M]  drivers/md/dm-zoned.o
+  CC [M]  drivers/md/dm-vdo/indexer/index.o
+  CC [M]  drivers/md/dm-vdo/indexer/index-layout.o
+  CC [M]  drivers/md/dm-vdo/indexer/index-page-map.o
+  CC [M]  drivers/md/dm-vdo/indexer/index-session.o
+  CC [M]  drivers/md/dm-vdo/indexer/io-factory.o
+  CC [M]  drivers/md/dm-vdo/indexer/open-chapter.o
+  CC [M]  drivers/md/dm-vdo/indexer/radix-sort.o
+  CC [M]  drivers/md/dm-vdo/indexer/sparse-cache.o
+  CC [M]  drivers/md/dm-vdo/indexer/volume.o
+  CC [M]  drivers/md/dm-vdo/indexer/volume-index.o
+  LD [M]  drivers/md/dm-vdo/dm-vdo.o
+make[4]: *** [/home/benni/git/linux-dev/scripts/Makefile.build:551: drivers] Error 2
+make[3]: *** [/home/benni/git/linux-dev/Makefile:2229: .] Error 2
+make[2]: *** [Makefile:248: __sub-make] Error 2

@@ -1,0 +1,62 @@
+[    0.000000] Linux version 7.2.13-rc1-g5df15e92b341 (benni@bb-82jq) (gcc-15 (GCC) 15.3.0, LLD 22.1.8) #38 SMP PREEMPT_DYNAMIC 2026-10-23T18:46:50Z
+[    0.000000] Command line: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001ffdefff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000001ffdf000-0x000000001fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000020000000-0x00000000afffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000fed20000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000100000000-0x000000fcffffffff]
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+[    0.000000] earlycon: uart8250 at I/O port 0x3f8 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.051337] BUG: kernel NULL pointer dereference, address: 000000000000002c
+[    0.051546] #PF: supervisor write access in kernel mode
+[    0.051546] #PF: error_code(0x0002) - not-present page
+[    0.051546] PGD 0 P4D 0 
+[    0.051546] Oops: Oops: 0002 [#1] SMP NOPTI
+[    0.051546] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.2.13-rc1-g5df15e92b341 #38 PREEMPT(lazy) 
+[    0.051546] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS Arch Linux 1.17.0-2-2 04/01/2014
+[    0.051546] RIP: 0010:rest_init+0x31/0xc0
+[    0.051546] Code: 00 02 00 00 31 f6 48 c7 c7 00 b1 3d 8d e8 47 63 f2 fe 89 c3 e8 40 d8 fc fe 89 df 48 c7 c6 80 4f e5 8d e8 b2 3f f5 fe 48 89 c7 <81> 48 2c 00 00 00 04 65 8b 05 c5 4f 5d 01 89 c2 c1 e8 06 83 e2 3f
+[    0.051546] RSP: 0000:ffffffff8de03ef0 EFLAGS: 00010246
+[    0.051546] RAX: 0000000000000000 RBX: 00000000ffffffea RCX: 0000000000000000
+[    0.051546] RDX: 0000000000000000 RSI: ffffffffffffffea RDI: 0000000000000000
+[    0.051546] RBP: ffffa1b79ffd5c00 R08: 000000004c3f69e5 R09: ffffffff8de54f80
+[    0.051546] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000036
+[    0.051546] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000014770
+[    0.051546] FS:  0000000000000000(0000) GS:ffffa1b810a64000(0000) knlGS:0000000000000000
+[    0.051546] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    0.051546] CR2: 000000000000002c CR3: 000000000b030000 CR4: 00000000000006f0
+[    0.051546] Call Trace:
+[    0.051546]  <TASK>
+[    0.051546]  start_kernel+0x7bb/0x7c0
+[    0.051546]  x86_64_start_reservations+0x24/0x30
+[    0.051546]  x86_64_start_kernel+0xd1/0xe0
+[    0.051546]  common_startup_64+0x13e/0x158
+[    0.051546]  </TASK>
+[    0.051546] Modules linked in:
+[    0.051546] CR2: 000000000000002c
+[    0.051546] ---[ end trace 0000000000000000 ]---
+[    0.051546] RIP: 0010:rest_init+0x31/0xc0
+[    0.051546] Code: 00 02 00 00 31 f6 48 c7 c7 00 b1 3d 8d e8 47 63 f2 fe 89 c3 e8 40 d8 fc fe 89 df 48 c7 c6 80 4f e5 8d e8 b2 3f f5 fe 48 89 c7 <81> 48 2c 00 00 00 04 65 8b 05 c5 4f 5d 01 89 c2 c1 e8 06 83 e2 3f
+[    0.051546] RSP: 0000:ffffffff8de03ef0 EFLAGS: 00010246
+[    0.051546] RAX: 0000000000000000 RBX: 00000000ffffffea RCX: 0000000000000000
+[    0.051546] RDX: 0000000000000000 RSI: ffffffffffffffea RDI: 0000000000000000
+[    0.051546] RBP: ffffa1b79ffd5c00 R08: 000000004c3f69e5 R09: ffffffff8de54f80
+[    0.051546] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000036
+[    0.051546] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000014770
+[    0.051546] FS:  0000000000000000(0000) GS:ffffa1b810a64000(0000) knlGS:0000000000000000
+[    0.051546] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[    0.051546] CR2: 000000000000002c CR3: 000000000b030000 CR4: 00000000000006f0
+[    0.051546] Kernel panic - not syncing: Attempted to kill the idle task!
+[    0.051546] Rebooting in 5 seconds..
