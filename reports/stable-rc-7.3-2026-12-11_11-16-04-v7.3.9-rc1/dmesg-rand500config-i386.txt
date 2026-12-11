@@ -1,0 +1,658 @@
+Linux version 7.3.9-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #53 PREEMPT 2026-12-11T11:16:04Z
+x86/CPU: Model not found in latest microcode list
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+earlycon: uart8250 I/O:0x3f8 (options '')
+printk: legacy bootconsole [uart8250] enabled
+
+Start testing bitmap vs IDA vs Maple Tree region allocation
+memory: bitmap is exact; IDA and Maple Tree are lower bounds
+Type      alloc (ns)     free (ns)   regions  capacity  memory (B)
+Bitmap    8538917816       3051186     60716   1000000      125000
+Maple     1161039731    1056097332     60716   1000000      740404
+IDA       2696758655    1896812240     60716   1000000      130208
+Bitmap      84236279        310743      6097    100000       12500
+Maple       82346983      91243660      6097    100000       74548
+IDA        228809304     194812211      6097    100000       13496
+Bitmap        950474         86993       624     10000        1252
+Maple        7684171       7120513       624     10000        7732
+IDA         22102100      17278227       624     10000        1632
+Bitmap         27943          7825        64      1000         128
+Maple         660539        674456        64      1000        1076
+IDA          4686135       3084128        64      1000         180
+Bitmap          9748          4559        20       100          16
+Maple         109105        161454        20       100         308
+IDA           433824        215314        20       100         180
+Bitmap          5430          2424        10        10           4
+Maple          69060         73217        10        10         308
+IDA            26630        114886        10        10          52
+
+---- ht: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=0) ]]
+-------------
+
+---- ht: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=2),  val 1 (tid=0) ]]
+-------------
+
+---- ht: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=0) ]]
+-------------
+
+---- ht: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=2),  val 1 (tid=0) ]]
+-------------
+dummy-irq: no IRQ given.  Use irq=N
+[0mBOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[32m[    0.000000] [0mLinux version 7.3.9-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #53 PREEMPT 2026-12-11T11:16:04Z
+[32m[    0.000000] [33mx86/CPU[0m: Model not found in latest microcode list
+[32m[    0.000000] [0mBIOS-provided physical RAM map:
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [gap 0x00000000000a0000-0x00000000000effff]
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [gap 0x0000000020000000-0x00000000fffbffff]
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[32m[    0.000000] [33mearlycon[0m: uart8250 I/O:0x3f8 (options '')
+[32m[    0.000000] [33mprintk[0m: legacy bootconsole [uart8250] enabled
+[32m[    0.000000] [33mNotice[0m: NX (Execute Disable) protection missing in CPU!
+[32m[    0.000000] [33mtsc[0m: Fast TSC calibration using PIT
+[32m[    0.000000] [33mtsc[0m: Detected 2445.402 MHz processor
+[32m[    0.010090] [33me820[0m: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[32m[    0.010462] [33me820[0m: remove [mem 0x000a0000-0x000fffff] System RAM
+[32m[    0.010779] [0mlast_pfn = 0x1ffe0 max_arch_pfn = 0x100000
+[32m[    0.010839] [33mx86/PAT[0m: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+[32m[    0.011021] [33mx86/PAT[0m: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[32m[    0.011817] [33minitial memory mapped[0m: [mem 0x00000000-0x01bfffff]
+[32m[    0.014619] [33mRAMDISK[0m: [mem 0x1fb65000-0x1ffdffff]
+[32m[    0.014861] [0m511MB LOWMEM available.
+[32m[    0.014894] [33mmapped low ram[0m: 0 - 1ffe0000
+[32m[    0.014920] [33mlow ram[0m: 0 - 1ffe0000
+[32m[    0.015724] [0m[gap 0x20000000-0xfffbffff] available for PCI devices
+[32m[    0.016116] [33mclocksource[0m: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[32m[    0.016638] [0mZone ranges:
+[32m[    0.016681] [0mNormal   [mem 0x0000000000001000-0x000000001ffdffff]
+[32m[    0.016803] [0mMovable zone start for each node
+[32m[    0.016849] [0mEarly memory node ranges
+[32m[    0.016909] [33mnode   0[0m: [mem 0x0000000000001000-0x000000000009efff]
+[32m[    0.017037] [33mnode   0[0m: [mem 0x0000000000100000-0x000000001ffdffff]
+[32m[    0.017184] [0mInitmem setup node 0 [mem 0x0000000000001000-0x000000001ffdffff]
+[32m[    0.018764] [33mOn node 0, zone Normal[0m: 1 pages in unavailable ranges
+[32m[    0.026173] [33mOn node 0, zone Normal[0m: 97 pages in unavailable ranges
+[32m[    0.026286] [33mOn node 0, zone Normal[0m: 32 pages in unavailable ranges
+[32m[    0.027157] [33mpcpu-alloc[0m: s0 r0 d32768 u32768 alloc=1*32768
+[32m[    0.027281] [33mpcpu-alloc[0m: [0] 0 
+[32m[    0.028012] [33mKernel command line[0m: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+[32m[    0.031713] [33mprintk[0m: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[32m[    0.032860] [33mDentry cache hash table entries[0m: 65536 (order: 6, 262144 bytes, linear)
+[32m[    0.033510] [33mInode-cache hash table entries[0m: 32768 (order: 5, 131072 bytes, linear)
+[32m[    0.035035] [33mBuilt 1 zonelists, mobility grouping on.  Total pages[0m: 130942
+[32m[    0.035305] [33mmem auto-init[0m: stack:all(zero), heap alloc:off, heap free:off
+[32m[    0.041554] [0mChecking if this processor honours the WP bit even in supervisor mode...Ok.
+[32m[    0.047165] [33mSLUB[0m: HWalign=32, Order=0-1, MinObjects=0, CPUs=1, Nodes=1
+[32m[    0.057032] [33mNR_IRQS[0m: 16, nr_irqs: 16, preallocated irqs: 16
+[32m[    0.066019] [33mclocksource[0m: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[32m[    0.074943] [33mConsole[0m: colour VGA+ 80x25
+[32m[    0.078424] [33mprintk[0m: console [ttyS0] enabled
+[32m[    0.079430] [33mprintk[0m: legacy bootconsole [uart8250] disabled
+[32m[    0.079859] [33mLock dependency validator[0m: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[32m[    0.080652] [33m... MAX_LOCKDEP_SUBCLASSES[0m:  8
+[32m[    0.080709] [33m... MAX_LOCK_DEPTH[0m:          48
+[32m[    0.080753] [33m... MAX_LOCKDEP_KEYS[0m:        8192
+[32m[    0.080777] [33m... CLASSHASH_SIZE[0m:          4096
+[32m[    0.080803] [33m... MAX_LOCKDEP_ENTRIES[0m:     32768
+[32m[    0.080823] [33m... MAX_LOCKDEP_CHAINS[0m:      65536
+[32m[    0.080841] [33m... CHAINHASH_SIZE[0m:          32768
+[32m[    0.080859] [33mmemory used by lock dependency info[0m: 2181 kB
+[32m[    0.080900] [33mper task-struct memory footprint[0m: 2112 bytes
+[32m[    0.082934] [33mclocksource[0m: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fc0f9daa, max_idle_ns: 440795213832 ns
+[32m[    0.083438] [0mCalibrating delay loop (skipped), value calculated using timer frequency.. 4890.80 BogoMIPS (lpj=9781608)
+[32m[    0.085106] [33mLast level iTLB entries[0m: 4KB 0, 2MB 0, 4MB 0
+[32m[    0.085147] [33mLast level dTLB entries[0m: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[32m[    0.085554] [33mCPU[0m: Intel QEMU Virtual CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+[32m[    0.085829] [33mmitigations[0m: Enabled attack vectors: SMT mitigations: off
+[32m[    0.085981] [33mSpeculative Store Bypass[0m: Vulnerable
+[32m[    0.086155] [33mSpectre V2 [0m: Vulnerable
+[32m[    0.086217] [33mITS[0m: Vulnerable
+[32m[    0.086270] [33mMDS[0m: Vulnerable
+[32m[    0.086371] [33mSpectre V1 [0m: Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[32m[    0.088691] [33mL1TF[0m: Kernel not compiled for PAE. No mitigation for L1TF
+[32m[    0.095843] [33mx86/fpu[0m: x87 FPU will use FXSAVE
+[32m[    0.109942] [33mpid_max[0m: default: 32768 minimum: 301
+[32m[    0.116498] [33mMount-cache hash table entries[0m: 1024 (order: 0, 4096 bytes, linear)
+[32m[    0.116862] [33mMountpoint-cache hash table entries[0m: 1024 (order: 0, 4096 bytes, linear)
+[32m[    0.130871] [33mVFS[0m: Finished mounting rootfs on nullfs
+[32m[    0.172959] [33mPerformance Events[0m: PMU not available due to virtualization, using software events only.
+[32m[    0.177555] [33msignal[0m: max sigframe size: 1440
+[32m[    0.186653] [33mMemory[0m: 506532K/523768K available (1702K kernel code, 1997K rwdata, 700K rodata, 240K init, 2416K bss, 16856K reserved, 0K cma-reserved)
+[32m[    0.198511] [33mclocksource[0m: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[32m[    0.204783] [33mpps_core[0m: LinuxPPS API ver. 1 registered
+[32m[    0.204982] [33mpps_core[0m: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[32m[    0.205249] [0mFPGA manager framework
+[32m[    0.207309] [33mclocksource[0m: Switched to clocksource tsc-early
+[32m[    0.222341] [33mplatform rtc_cmos[0m: registered fallback platform RTC device
+[32m[    0.234760] [33mclocksource[0m: wdtest-ktime: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[32m[    0.235115] [33mclocksource_wdtest[0m: Test: State 0 percpu 0
+[32m[    0.235169] [33mclocksource[0m: wdtest-ktime: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[32m[    0.235466] [33mworkingset[0m: timestamp_bits=30 (anon: 25) max_order=17 bucket_order=0 (anon: 0)
+[32m[    0.236819] [33mfuse[0m: init (API version 7.46)
+[32m[    0.245027] [0mUnpacking initramfs...
+[32m[    0.248701] [31m
+Start testing bitmap vs IDA vs Maple Tree region allocation
+[32m[    0.248726] [33mmemory[31m: bitmap is exact; IDA and Maple Tree are lower bounds
+[32m[    0.248738] [31mType      alloc (ns)     free (ns)   regions  capacity  memory (B)
+[32m[    1.235934] [33mclocksource[0m: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fc0f9daa, max_idle_ns: 440795213832 ns
+[32m[    1.236166] [33mclocksource[0m: Switched to clocksource tsc
+[32m[    1.277053] [33mFreeing initrd memory[0m: 4588K
+[32m[   29.402554] [31mBitmap    8538917816       3051186     60716   1000000      125000
+[32m[   31.619976] [31mMaple     1161039731    1056097332     60716   1000000      740404
+[32m[   31.833718] [0mCPA self-test:
+[32m[   31.838476] [0m4k 3040 large 125 gb 0 x 3165[c0000000-dffdf000] miss 0
+[32m[   32.107751] [0m4k 119776 large 11 gb 0 x 119787[c0000000-dffdf000] miss 0
+[32m[   32.254325] [0m4k 119776 large 11 gb 0 x 119787[c0000000-dffdf000] miss 0
+[32m[   32.254469] [0mok.
+[32m[   36.213817] [31mIDA       2696758655    1896812240     60716   1000000      130208
+[32m[   38.216812] [31mBitmap      84236279        310743      6097    100000       12500
+[32m[   38.390466] [31mMaple       82346983      91243660      6097    100000       74548
+[32m[   38.814152] [31mIDA        228809304     194812211      6097    100000       13496
+[32m[   39.013437] [31mBitmap        950474         86993       624     10000        1252
+[32m[   39.028303] [31mMaple        7684171       7120513       624     10000        7732
+[32m[   39.067731] [31mIDA         22102100      17278227       624     10000        1632
+[32m[   39.087241] [31mBitmap         27943          7825        64      1000         128
+[32m[   39.088621] [31mMaple         660539        674456        64      1000        1076
+[32m[   39.096432] [31mIDA          4686135       3084128        64      1000         180
+[32m[   39.099103] [31mBitmap          9748          4559        20       100          16
+[32m[   39.099406] [31mMaple         109105        161454        20       100         308
+[32m[   39.100085] [31mIDA           433824        215314        20       100         180
+[32m[   39.100328] [31mBitmap          5430          2424        10        10           4
+[32m[   39.100490] [31mMaple          69060         73217        10        10         308
+[32m[   39.100654] [31mIDA            26630        114886        10        10          52
+[32m[   39.100684] [0mRegion allocation benchmark complete
+[32m[   39.103435] [0mRunning rhashtable test nelem=8, max_size=0, shrinking=0
+[32m[   39.103499] [0mTest 00:
+[32m[   39.106250] [0mAdding 50000 keys
+[32m[   39.558033] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   39.716387] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   39.716462] [0mDeleting 50000 keys
+[32m[   39.966436] [33mDuration of test[0m: 860123662 ns
+[32m[   39.966925] [0mTest 01:
+[32m[   39.969168] [0mAdding 50000 keys
+[32m[   40.457173] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   40.611063] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   40.611117] [0mDeleting 50000 keys
+[32m[   40.964307] [33mDuration of test[0m: 995109926 ns
+[32m[   40.964465] [0mTest 02:
+[32m[   40.967181] [0mAdding 50000 keys
+[32m[   41.388839] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   41.544310] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   41.544379] [0mDeleting 50000 keys
+[32m[   41.789881] [33mDuration of test[0m: 823520618 ns
+[32m[   41.789881] [0mTest 03:
+[32m[   41.793675] [0mAdding 50000 keys
+[32m[   42.317322] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   42.465221] [33mTraversal complete[0m: counted=50000, nelems=50000, entries=50000, table-jumps=0
+[32m[   42.465270] [0mDeleting 50000 keys
+[32m[   42.682118] [33mDuration of test[0m: 888405289 ns
+[32m[   42.761813] [33mtest if its possible to exceed max_size 8192[0m: no, ok
+[32m[   42.762328] [33mAverage test time[0m: 891789873
+[32m[   42.762402] [0mtest inserting duplicates
+[32m[   42.763151] [33m\x0a---- ht[31m: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=0) ]]
+-------------
+[32m[   42.763333] [33m\x0a---- ht[31m: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=2),  val 1 (tid=0) ]]
+-------------
+[32m[   42.763506] [33m\x0a---- ht[31m: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=0) ]]
+-------------
+[32m[   42.763619] [33m\x0a---- ht[31m: ----
+bucket[1] -> [[ val 21 (tid=1) ]] -> [[ val 1 (tid=2),  val 1 (tid=0) ]]
+-------------
+[32m[   42.764452] [33mTesting rhashtable_next_key[0m: pass
+[32m[   42.764514] [0mTesting concurrent rhashtable access from 10 threads
+[32m[   64.872056] [0mtest 3125 add/delete pairs into rhlist
+[32m[   65.009711] [0mtest 3125 random rhlist add/delete operations
+[32m[   65.133699] [0mStarted 10 threads, 0 failed, rhltable test returns 0
+[32m[   65.133774] [33mtest_mul_u64_u64_div_u64[0m: Starting mul_u64_u64_div_u64() test
+[32m[   65.134611] [33mtest_mul_u64_u64_div_u64[0m: Completed mul_u64_u64_div_u64() test, 56 tests, 0 errors, 779193 ns
+[32m[   65.135593] [33mtest_mul_u64_u64_div_u64[0m: Completed test_mul_u64_u64_div_u64() test, 56 tests, 0 errors, 929996 ns
+[32m[   65.136040] [33mIPMI message handler[0m: version 39.2
+[32m[   65.136366] [33mipmi_si[0m: IPMI System Interface driver
+[32m[   65.137653] [33mipmi_si[0m: Unable to find any System Interface(s)
+[32m[   65.186109] [33mSerial[0m: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[32m[   65.191420] [33mserial8250[0m: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[32m[   65.195787] [33mdummy-irq[31m: no IRQ given.  Use irq=N
+[32m[   65.199801] [33mserio[0m: i8042 KBD port at 0x60,0x64 irq 1
+[32m[   65.200147] [33mserio[0m: i8042 AUX port at 0x60,0x64 irq 12
+[32m[   65.202010] [0mDriver for 1-wire Dallas network protocol.
+[32m[   65.208081] [33minput[0m: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[32m[   65.216368] [33mmicrocode[0m: Current revision: 0x00000001
+[32m[   65.217092] [33msched_clock[0m: Marking stable (65197561508, 17642862)->(65218151066, -2946696)
+[32m[   65.404093] [33mFreeing unused kernel image (initmem) memory[0m: 240K
+[32m[   65.407797] [33mWrite protecting kernel text and read-only data[0m: 2404k
+[32m[   65.407878] [33mTesting CPA[0m: Reverting c1000000-c1259000
+[32m[   65.409759] [33mCPA  protect  Rodata RO[0m: 0x00000000c11aa000 - 0x00000000c11aafff PFN 11aa req 0000000000000123 prevent 0000000000000002
+[32m[   65.409921] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ab000 - 0x00000000c11abfff PFN 11ab req 0000000000000123 prevent 0000000000000002
+[32m[   65.409955] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ac000 - 0x00000000c11acfff PFN 11ac req 0000000000000123 prevent 0000000000000002
+[32m[   65.410016] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ad000 - 0x00000000c11adfff PFN 11ad req 0000000000000123 prevent 0000000000000002
+[32m[   65.410049] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ae000 - 0x00000000c11aefff PFN 11ae req 0000000000000123 prevent 0000000000000002
+[32m[   65.410083] [33mCPA  protect  Rodata RO[0m: 0x00000000c11af000 - 0x00000000c11affff PFN 11af req 0000000000000123 prevent 0000000000000002
+[32m[   65.410114] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b0000 - 0x00000000c11b0fff PFN 11b0 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410146] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b1000 - 0x00000000c11b1fff PFN 11b1 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410173] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b2000 - 0x00000000c11b2fff PFN 11b2 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410202] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b3000 - 0x00000000c11b3fff PFN 11b3 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410228] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b4000 - 0x00000000c11b4fff PFN 11b4 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410252] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b5000 - 0x00000000c11b5fff PFN 11b5 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410278] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b6000 - 0x00000000c11b6fff PFN 11b6 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410304] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b7000 - 0x00000000c11b7fff PFN 11b7 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410329] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b8000 - 0x00000000c11b8fff PFN 11b8 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410374] [33mCPA  protect  Rodata RO[0m: 0x00000000c11b9000 - 0x00000000c11b9fff PFN 11b9 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410401] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ba000 - 0x00000000c11bafff PFN 11ba req 0000000000000123 prevent 0000000000000002
+[32m[   65.410430] [33mCPA  protect  Rodata RO[0m: 0x00000000c11bb000 - 0x00000000c11bbfff PFN 11bb req 0000000000000123 prevent 0000000000000002
+[32m[   65.410461] [33mCPA  protect  Rodata RO[0m: 0x00000000c11bc000 - 0x00000000c11bcfff PFN 11bc req 0000000000000123 prevent 0000000000000002
+[32m[   65.410492] [33mCPA  protect  Rodata RO[0m: 0x00000000c11bd000 - 0x00000000c11bdfff PFN 11bd req 0000000000000123 prevent 0000000000000002
+[32m[   65.410522] [33mCPA  protect  Rodata RO[0m: 0x00000000c11be000 - 0x00000000c11befff PFN 11be req 0000000000000123 prevent 0000000000000002
+[32m[   65.410557] [33mCPA  protect  Rodata RO[0m: 0x00000000c11bf000 - 0x00000000c11bffff PFN 11bf req 0000000000000123 prevent 0000000000000002
+[32m[   65.410593] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c0000 - 0x00000000c11c0fff PFN 11c0 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410633] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c1000 - 0x00000000c11c1fff PFN 11c1 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410669] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c2000 - 0x00000000c11c2fff PFN 11c2 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410705] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c3000 - 0x00000000c11c3fff PFN 11c3 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410743] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c4000 - 0x00000000c11c4fff PFN 11c4 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410777] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c5000 - 0x00000000c11c5fff PFN 11c5 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410812] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c6000 - 0x00000000c11c6fff PFN 11c6 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410845] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c7000 - 0x00000000c11c7fff PFN 11c7 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410874] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c8000 - 0x00000000c11c8fff PFN 11c8 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410901] [33mCPA  protect  Rodata RO[0m: 0x00000000c11c9000 - 0x00000000c11c9fff PFN 11c9 req 0000000000000123 prevent 0000000000000002
+[32m[   65.410926] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ca000 - 0x00000000c11cafff PFN 11ca req 0000000000000123 prevent 0000000000000002
+[32m[   65.410953] [33mCPA  protect  Rodata RO[0m: 0x00000000c11cb000 - 0x00000000c11cbfff PFN 11cb req 0000000000000123 prevent 0000000000000002
+[32m[   65.410981] [33mCPA  protect  Rodata RO[0m: 0x00000000c11cc000 - 0x00000000c11ccfff PFN 11cc req 0000000000000123 prevent 0000000000000002
+[32m[   65.411008] [33mCPA  protect  Rodata RO[0m: 0x00000000c11cd000 - 0x00000000c11cdfff PFN 11cd req 0000000000000123 prevent 0000000000000002
+[32m[   65.411035] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ce000 - 0x00000000c11cefff PFN 11ce req 0000000000000123 prevent 0000000000000002
+[32m[   65.411066] [33mCPA  protect  Rodata RO[0m: 0x00000000c11cf000 - 0x00000000c11cffff PFN 11cf req 0000000000000123 prevent 0000000000000002
+[32m[   65.411097] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d0000 - 0x00000000c11d0fff PFN 11d0 req 0000000000000123 prevent 0000000000000002
+[32m[   65.411134] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d1000 - 0x00000000c11d1fff PFN 11d1 req 0000000000000123 prevent 0000000000000002
+[32m[   65.411444] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d2000 - 0x00000000c11d2fff PFN 11d2 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412136] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d3000 - 0x00000000c11d3fff PFN 11d3 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412183] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d4000 - 0x00000000c11d4fff PFN 11d4 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412214] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d5000 - 0x00000000c11d5fff PFN 11d5 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412243] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d6000 - 0x00000000c11d6fff PFN 11d6 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412273] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d7000 - 0x00000000c11d7fff PFN 11d7 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412307] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d8000 - 0x00000000c11d8fff PFN 11d8 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412367] [33mCPA  protect  Rodata RO[0m: 0x00000000c11d9000 - 0x00000000c11d9fff PFN 11d9 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412404] [33mCPA  protect  Rodata RO[0m: 0x00000000c11da000 - 0x00000000c11dafff PFN 11da req 0000000000000123 prevent 0000000000000002
+[32m[   65.412443] [33mCPA  protect  Rodata RO[0m: 0x00000000c11db000 - 0x00000000c11dbfff PFN 11db req 0000000000000123 prevent 0000000000000002
+[32m[   65.412483] [33mCPA  protect  Rodata RO[0m: 0x00000000c11dc000 - 0x00000000c11dcfff PFN 11dc req 0000000000000123 prevent 0000000000000002
+[32m[   65.412523] [33mCPA  protect  Rodata RO[0m: 0x00000000c11dd000 - 0x00000000c11ddfff PFN 11dd req 0000000000000123 prevent 0000000000000002
+[32m[   65.412561] [33mCPA  protect  Rodata RO[0m: 0x00000000c11de000 - 0x00000000c11defff PFN 11de req 0000000000000123 prevent 0000000000000002
+[32m[   65.412599] [33mCPA  protect  Rodata RO[0m: 0x00000000c11df000 - 0x00000000c11dffff PFN 11df req 0000000000000123 prevent 0000000000000002
+[32m[   65.412630] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e0000 - 0x00000000c11e0fff PFN 11e0 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412661] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e1000 - 0x00000000c11e1fff PFN 11e1 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412692] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e2000 - 0x00000000c11e2fff PFN 11e2 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412709] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e3000 - 0x00000000c11e3fff PFN 11e3 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412727] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e4000 - 0x00000000c11e4fff PFN 11e4 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412742] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e5000 - 0x00000000c11e5fff PFN 11e5 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412757] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e6000 - 0x00000000c11e6fff PFN 11e6 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412772] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e7000 - 0x00000000c11e7fff PFN 11e7 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412787] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e8000 - 0x00000000c11e8fff PFN 11e8 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412802] [33mCPA  protect  Rodata RO[0m: 0x00000000c11e9000 - 0x00000000c11e9fff PFN 11e9 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412817] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ea000 - 0x00000000c11eafff PFN 11ea req 0000000000000123 prevent 0000000000000002
+[32m[   65.412832] [33mCPA  protect  Rodata RO[0m: 0x00000000c11eb000 - 0x00000000c11ebfff PFN 11eb req 0000000000000123 prevent 0000000000000002
+[32m[   65.412847] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ec000 - 0x00000000c11ecfff PFN 11ec req 0000000000000123 prevent 0000000000000002
+[32m[   65.412862] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ed000 - 0x00000000c11edfff PFN 11ed req 0000000000000123 prevent 0000000000000002
+[32m[   65.412877] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ee000 - 0x00000000c11eefff PFN 11ee req 0000000000000123 prevent 0000000000000002
+[32m[   65.412893] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ef000 - 0x00000000c11effff PFN 11ef req 0000000000000123 prevent 0000000000000002
+[32m[   65.412909] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f0000 - 0x00000000c11f0fff PFN 11f0 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412924] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f1000 - 0x00000000c11f1fff PFN 11f1 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412939] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f2000 - 0x00000000c11f2fff PFN 11f2 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412954] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f3000 - 0x00000000c11f3fff PFN 11f3 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412969] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f4000 - 0x00000000c11f4fff PFN 11f4 req 0000000000000123 prevent 0000000000000002
+[32m[   65.412984] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f5000 - 0x00000000c11f5fff PFN 11f5 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413000] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f6000 - 0x00000000c11f6fff PFN 11f6 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413014] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f7000 - 0x00000000c11f7fff PFN 11f7 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413029] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f8000 - 0x00000000c11f8fff PFN 11f8 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413044] [33mCPA  protect  Rodata RO[0m: 0x00000000c11f9000 - 0x00000000c11f9fff PFN 11f9 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413059] [33mCPA  protect  Rodata RO[0m: 0x00000000c11fa000 - 0x00000000c11fafff PFN 11fa req 0000000000000123 prevent 0000000000000002
+[32m[   65.413074] [33mCPA  protect  Rodata RO[0m: 0x00000000c11fb000 - 0x00000000c11fbfff PFN 11fb req 0000000000000123 prevent 0000000000000002
+[32m[   65.413089] [33mCPA  protect  Rodata RO[0m: 0x00000000c11fc000 - 0x00000000c11fcfff PFN 11fc req 0000000000000123 prevent 0000000000000002
+[32m[   65.413104] [33mCPA  protect  Rodata RO[0m: 0x00000000c11fd000 - 0x00000000c11fdfff PFN 11fd req 0000000000000123 prevent 0000000000000002
+[32m[   65.413119] [33mCPA  protect  Rodata RO[0m: 0x00000000c11fe000 - 0x00000000c11fefff PFN 11fe req 0000000000000123 prevent 0000000000000002
+[32m[   65.413134] [33mCPA  protect  Rodata RO[0m: 0x00000000c11ff000 - 0x00000000c11fffff PFN 11ff req 0000000000000123 prevent 0000000000000002
+[32m[   65.413148] [33mCPA  protect  Rodata RO[0m: 0x00000000c1200000 - 0x00000000c1200fff PFN 1200 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413163] [33mCPA  protect  Rodata RO[0m: 0x00000000c1201000 - 0x00000000c1201fff PFN 1201 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413178] [33mCPA  protect  Rodata RO[0m: 0x00000000c1202000 - 0x00000000c1202fff PFN 1202 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413193] [33mCPA  protect  Rodata RO[0m: 0x00000000c1203000 - 0x00000000c1203fff PFN 1203 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413208] [33mCPA  protect  Rodata RO[0m: 0x00000000c1204000 - 0x00000000c1204fff PFN 1204 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413223] [33mCPA  protect  Rodata RO[0m: 0x00000000c1205000 - 0x00000000c1205fff PFN 1205 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413238] [33mCPA  protect  Rodata RO[0m: 0x00000000c1206000 - 0x00000000c1206fff PFN 1206 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413253] [33mCPA  protect  Rodata RO[0m: 0x00000000c1207000 - 0x00000000c1207fff PFN 1207 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413268] [33mCPA  protect  Rodata RO[0m: 0x00000000c1208000 - 0x00000000c1208fff PFN 1208 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413283] [33mCPA  protect  Rodata RO[0m: 0x00000000c1209000 - 0x00000000c1209fff PFN 1209 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413298] [33mCPA  protect  Rodata RO[0m: 0x00000000c120a000 - 0x00000000c120afff PFN 120a req 0000000000000123 prevent 0000000000000002
+[32m[   65.413313] [33mCPA  protect  Rodata RO[0m: 0x00000000c120b000 - 0x00000000c120bfff PFN 120b req 0000000000000123 prevent 0000000000000002
+[32m[   65.413328] [33mCPA  protect  Rodata RO[0m: 0x00000000c120c000 - 0x00000000c120cfff PFN 120c req 0000000000000123 prevent 0000000000000002
+[32m[   65.413362] [33mCPA  protect  Rodata RO[0m: 0x00000000c120d000 - 0x00000000c120dfff PFN 120d req 0000000000000123 prevent 0000000000000002
+[32m[   65.413378] [33mCPA  protect  Rodata RO[0m: 0x00000000c120e000 - 0x00000000c120efff PFN 120e req 0000000000000123 prevent 0000000000000002
+[32m[   65.413394] [33mCPA  protect  Rodata RO[0m: 0x00000000c120f000 - 0x00000000c120ffff PFN 120f req 0000000000000123 prevent 0000000000000002
+[32m[   65.413409] [33mCPA  protect  Rodata RO[0m: 0x00000000c1210000 - 0x00000000c1210fff PFN 1210 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413424] [33mCPA  protect  Rodata RO[0m: 0x00000000c1211000 - 0x00000000c1211fff PFN 1211 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413439] [33mCPA  protect  Rodata RO[0m: 0x00000000c1212000 - 0x00000000c1212fff PFN 1212 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413455] [33mCPA  protect  Rodata RO[0m: 0x00000000c1213000 - 0x00000000c1213fff PFN 1213 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413471] [33mCPA  protect  Rodata RO[0m: 0x00000000c1214000 - 0x00000000c1214fff PFN 1214 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413489] [33mCPA  protect  Rodata RO[0m: 0x00000000c1215000 - 0x00000000c1215fff PFN 1215 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413513] [33mCPA  protect  Rodata RO[0m: 0x00000000c1216000 - 0x00000000c1216fff PFN 1216 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413548] [33mCPA  protect  Rodata RO[0m: 0x00000000c1217000 - 0x00000000c1217fff PFN 1217 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413577] [33mCPA  protect  Rodata RO[0m: 0x00000000c1218000 - 0x00000000c1218fff PFN 1218 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413607] [33mCPA  protect  Rodata RO[0m: 0x00000000c1219000 - 0x00000000c1219fff PFN 1219 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413638] [33mCPA  protect  Rodata RO[0m: 0x00000000c121a000 - 0x00000000c121afff PFN 121a req 0000000000000123 prevent 0000000000000002
+[32m[   65.413669] [33mCPA  protect  Rodata RO[0m: 0x00000000c121b000 - 0x00000000c121bfff PFN 121b req 0000000000000123 prevent 0000000000000002
+[32m[   65.413697] [33mCPA  protect  Rodata RO[0m: 0x00000000c121c000 - 0x00000000c121cfff PFN 121c req 0000000000000123 prevent 0000000000000002
+[32m[   65.413727] [33mCPA  protect  Rodata RO[0m: 0x00000000c121d000 - 0x00000000c121dfff PFN 121d req 0000000000000123 prevent 0000000000000002
+[32m[   65.413758] [33mCPA  protect  Rodata RO[0m: 0x00000000c121e000 - 0x00000000c121efff PFN 121e req 0000000000000123 prevent 0000000000000002
+[32m[   65.413787] [33mCPA  protect  Rodata RO[0m: 0x00000000c121f000 - 0x00000000c121ffff PFN 121f req 0000000000000123 prevent 0000000000000002
+[32m[   65.413813] [33mCPA  protect  Rodata RO[0m: 0x00000000c1220000 - 0x00000000c1220fff PFN 1220 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413842] [33mCPA  protect  Rodata RO[0m: 0x00000000c1221000 - 0x00000000c1221fff PFN 1221 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413872] [33mCPA  protect  Rodata RO[0m: 0x00000000c1222000 - 0x00000000c1222fff PFN 1222 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413903] [33mCPA  protect  Rodata RO[0m: 0x00000000c1223000 - 0x00000000c1223fff PFN 1223 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413934] [33mCPA  protect  Rodata RO[0m: 0x00000000c1224000 - 0x00000000c1224fff PFN 1224 req 0000000000000123 prevent 0000000000000002
+[32m[   65.413965] [33mCPA  protect  Rodata RO[0m: 0x00000000c1225000 - 0x00000000c1225fff PFN 1225 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414029] [33mCPA  protect  Rodata RO[0m: 0x00000000c1226000 - 0x00000000c1226fff PFN 1226 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414058] [33mCPA  protect  Rodata RO[0m: 0x00000000c1227000 - 0x00000000c1227fff PFN 1227 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414082] [33mCPA  protect  Rodata RO[0m: 0x00000000c1228000 - 0x00000000c1228fff PFN 1228 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414107] [33mCPA  protect  Rodata RO[0m: 0x00000000c1229000 - 0x00000000c1229fff PFN 1229 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414134] [33mCPA  protect  Rodata RO[0m: 0x00000000c122a000 - 0x00000000c122afff PFN 122a req 0000000000000123 prevent 0000000000000002
+[32m[   65.414160] [33mCPA  protect  Rodata RO[0m: 0x00000000c122b000 - 0x00000000c122bfff PFN 122b req 0000000000000123 prevent 0000000000000002
+[32m[   65.414191] [33mCPA  protect  Rodata RO[0m: 0x00000000c122c000 - 0x00000000c122cfff PFN 122c req 0000000000000123 prevent 0000000000000002
+[32m[   65.414227] [33mCPA  protect  Rodata RO[0m: 0x00000000c122d000 - 0x00000000c122dfff PFN 122d req 0000000000000123 prevent 0000000000000002
+[32m[   65.414259] [33mCPA  protect  Rodata RO[0m: 0x00000000c122e000 - 0x00000000c122efff PFN 122e req 0000000000000123 prevent 0000000000000002
+[32m[   65.414292] [33mCPA  protect  Rodata RO[0m: 0x00000000c122f000 - 0x00000000c122ffff PFN 122f req 0000000000000123 prevent 0000000000000002
+[32m[   65.414320] [33mCPA  protect  Rodata RO[0m: 0x00000000c1230000 - 0x00000000c1230fff PFN 1230 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414362] [33mCPA  protect  Rodata RO[0m: 0x00000000c1231000 - 0x00000000c1231fff PFN 1231 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414388] [33mCPA  protect  Rodata RO[0m: 0x00000000c1232000 - 0x00000000c1232fff PFN 1232 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414404] [33mCPA  protect  Rodata RO[0m: 0x00000000c1233000 - 0x00000000c1233fff PFN 1233 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414419] [33mCPA  protect  Rodata RO[0m: 0x00000000c1234000 - 0x00000000c1234fff PFN 1234 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414435] [33mCPA  protect  Rodata RO[0m: 0x00000000c1235000 - 0x00000000c1235fff PFN 1235 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414450] [33mCPA  protect  Rodata RO[0m: 0x00000000c1236000 - 0x00000000c1236fff PFN 1236 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414465] [33mCPA  protect  Rodata RO[0m: 0x00000000c1237000 - 0x00000000c1237fff PFN 1237 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414480] [33mCPA  protect  Rodata RO[0m: 0x00000000c1238000 - 0x00000000c1238fff PFN 1238 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414495] [33mCPA  protect  Rodata RO[0m: 0x00000000c1239000 - 0x00000000c1239fff PFN 1239 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414510] [33mCPA  protect  Rodata RO[0m: 0x00000000c123a000 - 0x00000000c123afff PFN 123a req 0000000000000123 prevent 0000000000000002
+[32m[   65.414525] [33mCPA  protect  Rodata RO[0m: 0x00000000c123b000 - 0x00000000c123bfff PFN 123b req 0000000000000123 prevent 0000000000000002
+[32m[   65.414540] [33mCPA  protect  Rodata RO[0m: 0x00000000c123c000 - 0x00000000c123cfff PFN 123c req 0000000000000123 prevent 0000000000000002
+[32m[   65.414555] [33mCPA  protect  Rodata RO[0m: 0x00000000c123d000 - 0x00000000c123dfff PFN 123d req 0000000000000123 prevent 0000000000000002
+[32m[   65.414570] [33mCPA  protect  Rodata RO[0m: 0x00000000c123e000 - 0x00000000c123efff PFN 123e req 0000000000000123 prevent 0000000000000002
+[32m[   65.414586] [33mCPA  protect  Rodata RO[0m: 0x00000000c123f000 - 0x00000000c123ffff PFN 123f req 0000000000000123 prevent 0000000000000002
+[32m[   65.414601] [33mCPA  protect  Rodata RO[0m: 0x00000000c1240000 - 0x00000000c1240fff PFN 1240 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414617] [33mCPA  protect  Rodata RO[0m: 0x00000000c1241000 - 0x00000000c1241fff PFN 1241 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414635] [33mCPA  protect  Rodata RO[0m: 0x00000000c1242000 - 0x00000000c1242fff PFN 1242 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414650] [33mCPA  protect  Rodata RO[0m: 0x00000000c1243000 - 0x00000000c1243fff PFN 1243 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414665] [33mCPA  protect  Rodata RO[0m: 0x00000000c1244000 - 0x00000000c1244fff PFN 1244 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414680] [33mCPA  protect  Rodata RO[0m: 0x00000000c1245000 - 0x00000000c1245fff PFN 1245 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414696] [33mCPA  protect  Rodata RO[0m: 0x00000000c1246000 - 0x00000000c1246fff PFN 1246 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414712] [33mCPA  protect  Rodata RO[0m: 0x00000000c1247000 - 0x00000000c1247fff PFN 1247 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414728] [33mCPA  protect  Rodata RO[0m: 0x00000000c1248000 - 0x00000000c1248fff PFN 1248 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414743] [33mCPA  protect  Rodata RO[0m: 0x00000000c1249000 - 0x00000000c1249fff PFN 1249 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414758] [33mCPA  protect  Rodata RO[0m: 0x00000000c124a000 - 0x00000000c124afff PFN 124a req 0000000000000123 prevent 0000000000000002
+[32m[   65.414773] [33mCPA  protect  Rodata RO[0m: 0x00000000c124b000 - 0x00000000c124bfff PFN 124b req 0000000000000123 prevent 0000000000000002
+[32m[   65.414788] [33mCPA  protect  Rodata RO[0m: 0x00000000c124c000 - 0x00000000c124cfff PFN 124c req 0000000000000123 prevent 0000000000000002
+[32m[   65.414803] [33mCPA  protect  Rodata RO[0m: 0x00000000c124d000 - 0x00000000c124dfff PFN 124d req 0000000000000123 prevent 0000000000000002
+[32m[   65.414818] [33mCPA  protect  Rodata RO[0m: 0x00000000c124e000 - 0x00000000c124efff PFN 124e req 0000000000000123 prevent 0000000000000002
+[32m[   65.414834] [33mCPA  protect  Rodata RO[0m: 0x00000000c124f000 - 0x00000000c124ffff PFN 124f req 0000000000000123 prevent 0000000000000002
+[32m[   65.414849] [33mCPA  protect  Rodata RO[0m: 0x00000000c1250000 - 0x00000000c1250fff PFN 1250 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414864] [33mCPA  protect  Rodata RO[0m: 0x00000000c1251000 - 0x00000000c1251fff PFN 1251 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414879] [33mCPA  protect  Rodata RO[0m: 0x00000000c1252000 - 0x00000000c1252fff PFN 1252 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414894] [33mCPA  protect  Rodata RO[0m: 0x00000000c1253000 - 0x00000000c1253fff PFN 1253 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414909] [33mCPA  protect  Rodata RO[0m: 0x00000000c1254000 - 0x00000000c1254fff PFN 1254 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414924] [33mCPA  protect  Rodata RO[0m: 0x00000000c1255000 - 0x00000000c1255fff PFN 1255 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414940] [33mCPA  protect  Rodata RO[0m: 0x00000000c1256000 - 0x00000000c1256fff PFN 1256 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414955] [33mCPA  protect  Rodata RO[0m: 0x00000000c1257000 - 0x00000000c1257fff PFN 1257 req 0000000000000123 prevent 0000000000000002
+[32m[   65.414970] [33mCPA  protect  Rodata RO[0m: 0x00000000c1258000 - 0x00000000c1258fff PFN 1258 req 0000000000000123 prevent 0000000000000002
+[32m[   65.415044] [33mTesting CPA[0m: write protecting again
+[32m[   65.417948] [33mrodata_test[0m: all tests were successful
+[32m[   65.418046] [0mRun /init as init process
+[32m[   65.418065] [0mwith arguments:
+[32m[   65.418088] [0m/init
+[32m[   65.418112] [0mwith environment:
+[32m[   65.418133] [0mHOME=/
+[32m[   65.418149] [0mTERM=linux
+[32m[   65.686162] [33minput[0m: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[0minfo: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+skip: /proc/version not readable (CONFIG_PROC_FS may be off)
+skip: /sys/kernel not present (CONFIG_SYSFS may be off)
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+skip: procfs not mounted — skipping check-proc
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+skip: sysfs not mounted — skipping check-sysfs
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+skip: dmesg not available
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+skip: /dev/zero not present
+ok: /dev/console exists
+skip: /dev/urandom and /dev/random not present
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+skip: procfs not mounted — skipping check-kernel
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+skip: /proc/interrupts not available (CONFIG_PROC_FS may be off)
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+skip: dmesg not available
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+skip: no network support (CONFIG_NET likely off)
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+skip: /dev/urandom not present (CONFIG_RANDOM may be off)
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child wait
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+skip: /proc/sys not present (CONFIG_PROC_SYSCTL may be off)
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+skip: /proc/self/maps not readable — skipping mmap checks
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+ok: SIGTERM (-TERM) terminates background process
+ok: SIGKILL (-KILL) terminates background process
+ok: SIGUSR1 (-USR1) terminates background process
+skip: /proc/self/status: SigBlk not available
+skip: /proc/self/status: SigIgn not available
+skip: /proc/self/status: SigCgt not available
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+skip: 1 MiB pipe test: no /dev/zero or /dev/urandom on this kernel
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+skip: /proc/uptime not available
+ok: clock epoch sane: 1796992311 (2026-12-11T12:31:51Z)
+skip: /proc/uptime advance check: not available
+skip: sleep 0: sleep not functional on this build
+skip: /proc/timer_list not available (CONFIG_POSIX_TIMERS may be disabled)
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+skip: /proc/loadavg not available
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+skip: /proc/self/status: voluntary_ctxt_switches not available
+skip: /proc/self/status: nonvoluntary_ctxt_switches not available
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+skip: /proc/sys/kernel/sem absent (CONFIG_SYSVIPC may be off)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+skip: /proc/net absent (CONFIG_NET or CONFIG_PROC_FS may be off)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+skip: bind mount: /proc/mounts not available
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+skip: proc-sys-vm: procfs absent or vm sysctl unavailable
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+skip: proc-self-extended: /proc/self/fd absent (procfs disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/mnt)
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+skip: CONFIG_CGROUP_NS=n (no /proc/self/ns/cgroup)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: not riscv (arch=i686)
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=i686)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+skip: perf_event_paranoid absent (CONFIG_PERF_EVENTS=n)
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 4 bytes
+ok: align: 32-bit pointer size (i386)
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+skip: tmpfs too small for 5 GiB sparse file
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+skip: prctl(PR_GET_SECCOMP) failed — seccomp not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+skip: io_uring_setup not available
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+skip: timerfd_create failed
+skip: eventfd failed
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+skip: proc/sysfs not available — proc-based field checks skipped
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.9-rc1+ #53 PREEMPT 2026-12-11T11:16:04Z i686
+       PAGESIZE: 4096
+    CLOCKSOURCE: n/a           USER: root uid=0
+           ASLR: n/a DMESG_RESTRICT: n/a  KPTR_RESTRICT: n/a          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+skip: CONFIG_SYSVIPC not available (/proc/sysvipc absent)
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+reboot: Restarting system
