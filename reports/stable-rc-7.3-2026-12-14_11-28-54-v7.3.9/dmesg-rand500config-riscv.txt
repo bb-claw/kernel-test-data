@@ -1,0 +1,1712 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+Booting Linux on hartid 0
+Linux version 7.3.9+ (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, Debian LLD 18.1.8) #51 SMP PREEMPT 2026-12-14T11:28:54Z
+random: crng init done
+Machine model: riscv-virtio,qemu
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10005
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI SRST extension detected
+SBI DBCN extension detected
+earlycon: ns16550a0 MMIO:0x0000000010000000 (options '')
+printk: legacy bootconsole [ns16550a0] enabled
+torture module --- rcu:  disable_onoff_at_boot=0 ftrace_dump_at_shutdown=0 verbose_sleep_frequency=0 verbose_sleep_duration=1 random_shuffle=0 still booting
+rcu-ref-scale: --- Start of test:  verbose=0 verbose_batched=0 shutdown_secs=300 holdoff=10 lookup_instances=0 loops=10000 nreaders=-1 nruns=30 readdelay=0
+[0mBOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[32m[    1.144604] [33mkobject[0m: 'ttyr6' (00000000cbd04c17): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.144627] [33mkobject[0m: 'ttyr6' (00000000cbd04c17): kobject_uevent_env
+[32m[    1.144644] [33mkobject[0m: 'ttyr6' (00000000cbd04c17): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.144663] [33mkobject[0m: 'ttyr6' (00000000cbd04c17): kobject_uevent_env
+[32m[    1.144684] [33mkobject[0m: 'ttyr6' (00000000cbd04c17): fill_kobj_path: path = '/devices/virtual/tty/ttyr6'
+[32m[    1.144722] [33mkobject[0m: 'ttyr7' (00000000591ffa3c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.144745] [33mkobject[0m: 'ttyr7' (00000000591ffa3c): kobject_uevent_env
+[32m[    1.144761] [33mkobject[0m: 'ttyr7' (00000000591ffa3c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.144782] [33mkobject[0m: 'ttyr7' (00000000591ffa3c): kobject_uevent_env
+[32m[    1.144803] [33mkobject[0m: 'ttyr7' (00000000591ffa3c): fill_kobj_path: path = '/devices/virtual/tty/ttyr7'
+[32m[    1.144952] [33mkobject[0m: 'ttyr8' (0000000029051e84): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.145030] [33mkobject[0m: 'ttyr8' (0000000029051e84): kobject_uevent_env
+[32m[    1.145068] [33mkobject[0m: 'ttyr8' (0000000029051e84): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.145112] [33mkobject[0m: 'ttyr8' (0000000029051e84): kobject_uevent_env
+[32m[    1.145163] [33mkobject[0m: 'ttyr8' (0000000029051e84): fill_kobj_path: path = '/devices/virtual/tty/ttyr8'
+[32m[    1.145250] [33mkobject[0m: 'ttyr9' (0000000097ef1e76): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.145305] [33mkobject[0m: 'ttyr9' (0000000097ef1e76): kobject_uevent_env
+[32m[    1.145343] [33mkobject[0m: 'ttyr9' (0000000097ef1e76): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.145393] [33mkobject[0m: 'ttyr9' (0000000097ef1e76): kobject_uevent_env
+[32m[    1.145445] [33mkobject[0m: 'ttyr9' (0000000097ef1e76): fill_kobj_path: path = '/devices/virtual/tty/ttyr9'
+[32m[    1.145536] [33mkobject[0m: 'ttyra' (000000009148dca3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.145594] [33mkobject[0m: 'ttyra' (000000009148dca3): kobject_uevent_env
+[32m[    1.145632] [33mkobject[0m: 'ttyra' (000000009148dca3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.145676] [33mkobject[0m: 'ttyra' (000000009148dca3): kobject_uevent_env
+[32m[    1.145725] [33mkobject[0m: 'ttyra' (000000009148dca3): fill_kobj_path: path = '/devices/virtual/tty/ttyra'
+[32m[    1.145811] [33mkobject[0m: 'ttyrb' (00000000ba683051): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.145867] [33mkobject[0m: 'ttyrb' (00000000ba683051): kobject_uevent_env
+[32m[    1.145907] [33mkobject[0m: 'ttyrb' (00000000ba683051): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.145954] [33mkobject[0m: 'ttyrb' (00000000ba683051): kobject_uevent_env
+[32m[    1.146027] [33mkobject[0m: 'ttyrb' (00000000ba683051): fill_kobj_path: path = '/devices/virtual/tty/ttyrb'
+[32m[    1.146120] [33mkobject[0m: 'ttyrc' (000000007699c151): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.146177] [33mkobject[0m: 'ttyrc' (000000007699c151): kobject_uevent_env
+[32m[    1.146217] [33mkobject[0m: 'ttyrc' (000000007699c151): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.146264] [33mkobject[0m: 'ttyrc' (000000007699c151): kobject_uevent_env
+[32m[    1.146316] [33mkobject[0m: 'ttyrc' (000000007699c151): fill_kobj_path: path = '/devices/virtual/tty/ttyrc'
+[32m[    1.146426] [33mkobject[0m: 'ttyrd' (000000005679c01e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.146489] [33mkobject[0m: 'ttyrd' (000000005679c01e): kobject_uevent_env
+[32m[    1.146528] [33mkobject[0m: 'ttyrd' (000000005679c01e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.146575] [33mkobject[0m: 'ttyrd' (000000005679c01e): kobject_uevent_env
+[32m[    1.146626] [33mkobject[0m: 'ttyrd' (000000005679c01e): fill_kobj_path: path = '/devices/virtual/tty/ttyrd'
+[32m[    1.146717] [33mkobject[0m: 'ttyre' (000000004c99d671): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.146772] [33mkobject[0m: 'ttyre' (000000004c99d671): kobject_uevent_env
+[32m[    1.146814] [33mkobject[0m: 'ttyre' (000000004c99d671): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.146858] [33mkobject[0m: 'ttyre' (000000004c99d671): kobject_uevent_env
+[32m[    1.146906] [33mkobject[0m: 'ttyre' (000000004c99d671): fill_kobj_path: path = '/devices/virtual/tty/ttyre'
+[32m[    1.147013] [33mkobject[0m: 'ttyrf' (00000000e260ba8d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.147068] [33mkobject[0m: 'ttyrf' (00000000e260ba8d): kobject_uevent_env
+[32m[    1.147106] [33mkobject[0m: 'ttyrf' (00000000e260ba8d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.147151] [33mkobject[0m: 'ttyrf' (00000000e260ba8d): kobject_uevent_env
+[32m[    1.147200] [33mkobject[0m: 'ttyrf' (00000000e260ba8d): fill_kobj_path: path = '/devices/virtual/tty/ttyrf'
+[32m[    1.147301] [33mkobject[0m: 'ttys0' (000000000c4980f5): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.147357] [33mkobject[0m: 'ttys0' (000000000c4980f5): kobject_uevent_env
+[32m[    1.147395] [33mkobject[0m: 'ttys0' (000000000c4980f5): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.147440] [33mkobject[0m: 'ttys0' (000000000c4980f5): kobject_uevent_env
+[32m[    1.147489] [33mkobject[0m: 'ttys0' (000000000c4980f5): fill_kobj_path: path = '/devices/virtual/tty/ttys0'
+[32m[    1.147578] [33mkobject[0m: 'ttys1' (00000000f0d0cf78): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.147633] [33mkobject[0m: 'ttys1' (00000000f0d0cf78): kobject_uevent_env
+[32m[    1.147669] [33mkobject[0m: 'ttys1' (00000000f0d0cf78): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.147715] [33mkobject[0m: 'ttys1' (00000000f0d0cf78): kobject_uevent_env
+[32m[    1.147766] [33mkobject[0m: 'ttys1' (00000000f0d0cf78): fill_kobj_path: path = '/devices/virtual/tty/ttys1'
+[32m[    1.147852] [33mkobject[0m: 'ttys2' (000000008087bd35): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.147912] [33mkobject[0m: 'ttys2' (000000008087bd35): kobject_uevent_env
+[32m[    1.147953] [33mkobject[0m: 'ttys2' (000000008087bd35): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.148018] [33mkobject[0m: 'ttys2' (000000008087bd35): kobject_uevent_env
+[32m[    1.148071] [33mkobject[0m: 'ttys2' (000000008087bd35): fill_kobj_path: path = '/devices/virtual/tty/ttys2'
+[32m[    1.163425] [33mkobject[0m: 'ttys3' (00000000f249a9bf): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.163477] [33mkobject[0m: 'ttys3' (00000000f249a9bf): kobject_uevent_env
+[32m[    1.163496] [33mkobject[0m: 'ttys3' (00000000f249a9bf): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.163522] [33mkobject[0m: 'ttys3' (00000000f249a9bf): kobject_uevent_env
+[32m[    1.163549] [33mkobject[0m: 'ttys3' (00000000f249a9bf): fill_kobj_path: path = '/devices/virtual/tty/ttys3'
+[32m[    1.163592] [33mkobject[0m: 'ttys4' (00000000aa3ac3eb): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.163616] [33mkobject[0m: 'ttys4' (00000000aa3ac3eb): kobject_uevent_env
+[32m[    1.163633] [33mkobject[0m: 'ttys4' (00000000aa3ac3eb): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.163653] [33mkobject[0m: 'ttys4' (00000000aa3ac3eb): kobject_uevent_env
+[32m[    1.163675] [33mkobject[0m: 'ttys4' (00000000aa3ac3eb): fill_kobj_path: path = '/devices/virtual/tty/ttys4'
+[32m[    1.163714] [33mkobject[0m: 'ttys5' (00000000996ce915): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.163737] [33mkobject[0m: 'ttys5' (00000000996ce915): kobject_uevent_env
+[32m[    1.163754] [33mkobject[0m: 'ttys5' (00000000996ce915): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.163773] [33mkobject[0m: 'ttys5' (00000000996ce915): kobject_uevent_env
+[32m[    1.163794] [33mkobject[0m: 'ttys5' (00000000996ce915): fill_kobj_path: path = '/devices/virtual/tty/ttys5'
+[32m[    1.163832] [33mkobject[0m: 'ttys6' (00000000e15caaca): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.163855] [33mkobject[0m: 'ttys6' (00000000e15caaca): kobject_uevent_env
+[32m[    1.163872] [33mkobject[0m: 'ttys6' (00000000e15caaca): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.163916] [33mkobject[0m: 'ttys6' (00000000e15caaca): kobject_uevent_env
+[32m[    1.163946] [33mkobject[0m: 'ttys6' (00000000e15caaca): fill_kobj_path: path = '/devices/virtual/tty/ttys6'
+[32m[    1.164006] [33mkobject[0m: 'ttys7' (00000000e44cfb39): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.164034] [33mkobject[0m: 'ttys7' (00000000e44cfb39): kobject_uevent_env
+[32m[    1.164051] [33mkobject[0m: 'ttys7' (00000000e44cfb39): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.164072] [33mkobject[0m: 'ttys7' (00000000e44cfb39): kobject_uevent_env
+[32m[    1.166229] [33mkobject[0m: 'ttys7' (00000000e44cfb39): fill_kobj_path: path = '/devices/virtual/tty/ttys7'
+[32m[    1.166331] [33mkobject[0m: 'ttys8' (00000000c4ca45fb): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.166395] [33mkobject[0m: 'ttys8' (00000000c4ca45fb): kobject_uevent_env
+[32m[    1.166433] [33mkobject[0m: 'ttys8' (00000000c4ca45fb): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.166471] [33mkobject[0m: 'ttys8' (00000000c4ca45fb): kobject_uevent_env
+[32m[    1.166513] [33mkobject[0m: 'ttys8' (00000000c4ca45fb): fill_kobj_path: path = '/devices/virtual/tty/ttys8'
+[32m[    1.166588] [33mkobject[0m: 'ttys9' (00000000061620e1): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.166634] [33mkobject[0m: 'ttys9' (00000000061620e1): kobject_uevent_env
+[32m[    1.166665] [33mkobject[0m: 'ttys9' (00000000061620e1): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.166747] [33mkobject[0m: 'ttys9' (00000000061620e1): kobject_uevent_env
+[32m[    1.166809] [33mkobject[0m: 'ttys9' (00000000061620e1): fill_kobj_path: path = '/devices/virtual/tty/ttys9'
+[32m[    1.166897] [33mkobject[0m: 'ttysa' (0000000065fdc96e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.166955] [33mkobject[0m: 'ttysa' (0000000065fdc96e): kobject_uevent_env
+[32m[    1.167007] [33mkobject[0m: 'ttysa' (0000000065fdc96e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167050] [33mkobject[0m: 'ttysa' (0000000065fdc96e): kobject_uevent_env
+[32m[    1.167100] [33mkobject[0m: 'ttysa' (0000000065fdc96e): fill_kobj_path: path = '/devices/virtual/tty/ttysa'
+[32m[    1.167172] [33mkobject[0m: 'ttysb' (00000000c5b0f7b7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.167203] [33mkobject[0m: 'ttysb' (00000000c5b0f7b7): kobject_uevent_env
+[32m[    1.167220] [33mkobject[0m: 'ttysb' (00000000c5b0f7b7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167241] [33mkobject[0m: 'ttysb' (00000000c5b0f7b7): kobject_uevent_env
+[32m[    1.167265] [33mkobject[0m: 'ttysb' (00000000c5b0f7b7): fill_kobj_path: path = '/devices/virtual/tty/ttysb'
+[32m[    1.167345] [33mkobject[0m: 'ttysc' (0000000072c5d5a9): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.167373] [33mkobject[0m: 'ttysc' (0000000072c5d5a9): kobject_uevent_env
+[32m[    1.167389] [33mkobject[0m: 'ttysc' (0000000072c5d5a9): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167410] [33mkobject[0m: 'ttysc' (0000000072c5d5a9): kobject_uevent_env
+[32m[    1.167433] [33mkobject[0m: 'ttysc' (0000000072c5d5a9): fill_kobj_path: path = '/devices/virtual/tty/ttysc'
+[32m[    1.167482] [33mkobject[0m: 'ttysd' (000000005f910d04): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.167508] [33mkobject[0m: 'ttysd' (000000005f910d04): kobject_uevent_env
+[32m[    1.167533] [33mkobject[0m: 'ttysd' (000000005f910d04): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167585] [33mkobject[0m: 'ttysd' (000000005f910d04): kobject_uevent_env
+[32m[    1.167635] [33mkobject[0m: 'ttysd' (000000005f910d04): fill_kobj_path: path = '/devices/virtual/tty/ttysd'
+[32m[    1.167731] [33mkobject[0m: 'ttyse' (00000000a481af82): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.167768] [33mkobject[0m: 'ttyse' (00000000a481af82): kobject_uevent_env
+[32m[    1.167787] [33mkobject[0m: 'ttyse' (00000000a481af82): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167809] [33mkobject[0m: 'ttyse' (00000000a481af82): kobject_uevent_env
+[32m[    1.167832] [33mkobject[0m: 'ttyse' (00000000a481af82): fill_kobj_path: path = '/devices/virtual/tty/ttyse'
+[32m[    1.167874] [33mkobject[0m: 'ttysf' (000000000bb2f7f9): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.167929] [33mkobject[0m: 'ttysf' (000000000bb2f7f9): kobject_uevent_env
+[32m[    1.167949] [33mkobject[0m: 'ttysf' (000000000bb2f7f9): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.167987] [33mkobject[0m: 'ttysf' (000000000bb2f7f9): kobject_uevent_env
+[32m[    1.168012] [33mkobject[0m: 'ttysf' (000000000bb2f7f9): fill_kobj_path: path = '/devices/virtual/tty/ttysf'
+[32m[    1.168066] [33mkobject[0m: 'ttyt0' (000000007aa0e0c7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168167] [33mkobject[0m: 'ttyt0' (000000007aa0e0c7): kobject_uevent_env
+[32m[    1.168188] [33mkobject[0m: 'ttyt0' (000000007aa0e0c7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.168212] [33mkobject[0m: 'ttyt0' (000000007aa0e0c7): kobject_uevent_env
+[32m[    1.168236] [33mkobject[0m: 'ttyt0' (000000007aa0e0c7): fill_kobj_path: path = '/devices/virtual/tty/ttyt0'
+[32m[    1.168283] [33mkobject[0m: 'ttyt1' (0000000065e473a2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168311] [33mkobject[0m: 'ttyt1' (0000000065e473a2): kobject_uevent_env
+[32m[    1.168328] [33mkobject[0m: 'ttyt1' (0000000065e473a2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.168350] [33mkobject[0m: 'ttyt1' (0000000065e473a2): kobject_uevent_env
+[32m[    1.168372] [33mkobject[0m: 'ttyt1' (0000000065e473a2): fill_kobj_path: path = '/devices/virtual/tty/ttyt1'
+[32m[    1.168410] [33mkobject[0m: 'ttyt2' (000000002fc262a1): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168437] [33mkobject[0m: 'ttyt2' (000000002fc262a1): kobject_uevent_env
+[32m[    1.168454] [33mkobject[0m: 'ttyt2' (000000002fc262a1): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.168475] [33mkobject[0m: 'ttyt2' (000000002fc262a1): kobject_uevent_env
+[32m[    1.168497] [33mkobject[0m: 'ttyt2' (000000002fc262a1): fill_kobj_path: path = '/devices/virtual/tty/ttyt2'
+[32m[    1.168536] [33mkobject[0m: 'ttyt3' (00000000dba68e6a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168561] [33mkobject[0m: 'ttyt3' (00000000dba68e6a): kobject_uevent_env
+[32m[    1.168578] [33mkobject[0m: 'ttyt3' (00000000dba68e6a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.168599] [33mkobject[0m: 'ttyt3' (00000000dba68e6a): kobject_uevent_env
+[32m[    1.168623] [33mkobject[0m: 'ttyt3' (00000000dba68e6a): fill_kobj_path: path = '/devices/virtual/tty/ttyt3'
+[32m[    1.168662] [33mkobject[0m: 'ttyt4' (000000003acb895a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168691] [33mkobject[0m: 'ttyt4' (000000003acb895a): kobject_uevent_env
+[32m[    1.168709] [33mkobject[0m: 'ttyt4' (000000003acb895a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.168730] [33mkobject[0m: 'ttyt4' (000000003acb895a): kobject_uevent_env
+[32m[    1.168754] [33mkobject[0m: 'ttyt4' (000000003acb895a): fill_kobj_path: path = '/devices/virtual/tty/ttyt4'
+[32m[    1.168793] [33mkobject[0m: 'ttyt5' (000000002fa5d145): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.168819] [33mkobject[0m: 'ttyt5' (000000002fa5d145): kobject_uevent_env
+[32m[    1.168858] [33mkobject[0m: 'ttyt5' (000000002fa5d145): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173254] [33mkobject[0m: 'ttyt5' (000000002fa5d145): kobject_uevent_env
+[32m[    1.173284] [33mkobject[0m: 'ttyt5' (000000002fa5d145): fill_kobj_path: path = '/devices/virtual/tty/ttyt5'
+[32m[    1.173335] [33mkobject[0m: 'ttyt6' (00000000f4764a51): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.173362] [33mkobject[0m: 'ttyt6' (00000000f4764a51): kobject_uevent_env
+[32m[    1.173379] [33mkobject[0m: 'ttyt6' (00000000f4764a51): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173399] [33mkobject[0m: 'ttyt6' (00000000f4764a51): kobject_uevent_env
+[32m[    1.173422] [33mkobject[0m: 'ttyt6' (00000000f4764a51): fill_kobj_path: path = '/devices/virtual/tty/ttyt6'
+[32m[    1.173463] [33mkobject[0m: 'ttyt7' (00000000467c4af6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.173487] [33mkobject[0m: 'ttyt7' (00000000467c4af6): kobject_uevent_env
+[32m[    1.173504] [33mkobject[0m: 'ttyt7' (00000000467c4af6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173524] [33mkobject[0m: 'ttyt7' (00000000467c4af6): kobject_uevent_env
+[32m[    1.173545] [33mkobject[0m: 'ttyt7' (00000000467c4af6): fill_kobj_path: path = '/devices/virtual/tty/ttyt7'
+[32m[    1.173594] [33mkobject[0m: 'ttyt8' (00000000db7a8099): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.173620] [33mkobject[0m: 'ttyt8' (00000000db7a8099): kobject_uevent_env
+[32m[    1.173637] [33mkobject[0m: 'ttyt8' (00000000db7a8099): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173657] [33mkobject[0m: 'ttyt8' (00000000db7a8099): kobject_uevent_env
+[32m[    1.173679] [33mkobject[0m: 'ttyt8' (00000000db7a8099): fill_kobj_path: path = '/devices/virtual/tty/ttyt8'
+[32m[    1.173718] [33mkobject[0m: 'ttyt9' (000000008e471abb): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.173743] [33mkobject[0m: 'ttyt9' (000000008e471abb): kobject_uevent_env
+[32m[    1.173759] [33mkobject[0m: 'ttyt9' (000000008e471abb): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173779] [33mkobject[0m: 'ttyt9' (000000008e471abb): kobject_uevent_env
+[32m[    1.173802] [33mkobject[0m: 'ttyt9' (000000008e471abb): fill_kobj_path: path = '/devices/virtual/tty/ttyt9'
+[32m[    1.173841] [33mkobject[0m: 'ttyta' (00000000f6dbfa67): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.173864] [33mkobject[0m: 'ttyta' (00000000f6dbfa67): kobject_uevent_env
+[32m[    1.173881] [33mkobject[0m: 'ttyta' (00000000f6dbfa67): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.173901] [33mkobject[0m: 'ttyta' (00000000f6dbfa67): kobject_uevent_env
+[32m[    1.173926] [33mkobject[0m: 'ttyta' (00000000f6dbfa67): fill_kobj_path: path = '/devices/virtual/tty/ttyta'
+[32m[    1.174045] [33mkobject[0m: 'ttytb' (0000000063223138): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.174105] [33mkobject[0m: 'ttytb' (0000000063223138): kobject_uevent_env
+[32m[    1.174140] [33mkobject[0m: 'ttytb' (0000000063223138): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.174164] [33mkobject[0m: 'ttytb' (0000000063223138): kobject_uevent_env
+[32m[    1.174189] [33mkobject[0m: 'ttytb' (0000000063223138): fill_kobj_path: path = '/devices/virtual/tty/ttytb'
+[32m[    1.174234] [33mkobject[0m: 'ttytc' (0000000068fc4d36): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.174260] [33mkobject[0m: 'ttytc' (0000000068fc4d36): kobject_uevent_env
+[32m[    1.174276] [33mkobject[0m: 'ttytc' (0000000068fc4d36): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.174296] [33mkobject[0m: 'ttytc' (0000000068fc4d36): kobject_uevent_env
+[32m[    1.174318] [33mkobject[0m: 'ttytc' (0000000068fc4d36): fill_kobj_path: path = '/devices/virtual/tty/ttytc'
+[32m[    1.174404] [33mkobject[0m: 'ttytd' (00000000c4944ea7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.174461] [33mkobject[0m: 'ttytd' (00000000c4944ea7): kobject_uevent_env
+[32m[    1.174493] [33mkobject[0m: 'ttytd' (00000000c4944ea7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.174531] [33mkobject[0m: 'ttytd' (00000000c4944ea7): kobject_uevent_env
+[32m[    1.174574] [33mkobject[0m: 'ttytd' (00000000c4944ea7): fill_kobj_path: path = '/devices/virtual/tty/ttytd'
+[32m[    1.174659] [33mkobject[0m: 'ttyte' (00000000c6562877): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.174708] [33mkobject[0m: 'ttyte' (00000000c6562877): kobject_uevent_env
+[32m[    1.174739] [33mkobject[0m: 'ttyte' (00000000c6562877): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.174776] [33mkobject[0m: 'ttyte' (00000000c6562877): kobject_uevent_env
+[32m[    1.174816] [33mkobject[0m: 'ttyte' (00000000c6562877): fill_kobj_path: path = '/devices/virtual/tty/ttyte'
+[32m[    1.174910] [33mkobject[0m: 'ttytf' (00000000fca9221c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.174979] [33mkobject[0m: 'ttytf' (00000000fca9221c): kobject_uevent_env
+[32m[    1.175011] [33mkobject[0m: 'ttytf' (00000000fca9221c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.175049] [33mkobject[0m: 'ttytf' (00000000fca9221c): kobject_uevent_env
+[32m[    1.175090] [33mkobject[0m: 'ttytf' (00000000fca9221c): fill_kobj_path: path = '/devices/virtual/tty/ttytf'
+[32m[    1.175319] [33mkobject[0m: 'ttyu0' (000000004f06e629): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.175367] [33mkobject[0m: 'ttyu0' (000000004f06e629): kobject_uevent_env
+[32m[    1.175398] [33mkobject[0m: 'ttyu0' (000000004f06e629): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.175435] [33mkobject[0m: 'ttyu0' (000000004f06e629): kobject_uevent_env
+[32m[    1.175481] [33mkobject[0m: 'ttyu0' (000000004f06e629): fill_kobj_path: path = '/devices/virtual/tty/ttyu0'
+[32m[    1.175559] [33mkobject[0m: 'ttyu1' (00000000a8ebd548): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.175604] [33mkobject[0m: 'ttyu1' (00000000a8ebd548): kobject_uevent_env
+[32m[    1.175635] [33mkobject[0m: 'ttyu1' (00000000a8ebd548): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.197364] [33mkobject[0m: 'ttyu1' (00000000a8ebd548): kobject_uevent_env
+[32m[    1.197451] [33mkobject[0m: 'ttyu1' (00000000a8ebd548): fill_kobj_path: path = '/devices/virtual/tty/ttyu1'
+[32m[    1.197532] [33mkobject[0m: 'ttyu2' (00000000f0d4ef72): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.197568] [33mkobject[0m: 'ttyu2' (00000000f0d4ef72): kobject_uevent_env
+[32m[    1.197585] [33mkobject[0m: 'ttyu2' (00000000f0d4ef72): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.197606] [33mkobject[0m: 'ttyu2' (00000000f0d4ef72): kobject_uevent_env
+[32m[    1.197628] [33mkobject[0m: 'ttyu2' (00000000f0d4ef72): fill_kobj_path: path = '/devices/virtual/tty/ttyu2'
+[32m[    1.197668] [33mkobject[0m: 'ttyu3' (00000000f7e44499): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.197695] [33mkobject[0m: 'ttyu3' (00000000f7e44499): kobject_uevent_env
+[32m[    1.197712] [33mkobject[0m: 'ttyu3' (00000000f7e44499): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.197732] [33mkobject[0m: 'ttyu3' (00000000f7e44499): kobject_uevent_env
+[32m[    1.197753] [33mkobject[0m: 'ttyu3' (00000000f7e44499): fill_kobj_path: path = '/devices/virtual/tty/ttyu3'
+[32m[    1.197834] [33mkobject[0m: 'ttyu4' (000000002f9692a8): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.197865] [33mkobject[0m: 'ttyu4' (000000002f9692a8): kobject_uevent_env
+[32m[    1.197882] [33mkobject[0m: 'ttyu4' (000000002f9692a8): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.197904] [33mkobject[0m: 'ttyu4' (000000002f9692a8): kobject_uevent_env
+[32m[    1.197927] [33mkobject[0m: 'ttyu4' (000000002f9692a8): fill_kobj_path: path = '/devices/virtual/tty/ttyu4'
+[32m[    1.197983] [33mkobject[0m: 'ttyu5' (000000000ea31f6e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198009] [33mkobject[0m: 'ttyu5' (000000000ea31f6e): kobject_uevent_env
+[32m[    1.198026] [33mkobject[0m: 'ttyu5' (000000000ea31f6e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198098] [33mkobject[0m: 'ttyu5' (000000000ea31f6e): kobject_uevent_env
+[32m[    1.198124] [33mkobject[0m: 'ttyu5' (000000000ea31f6e): fill_kobj_path: path = '/devices/virtual/tty/ttyu5'
+[32m[    1.198169] [33mkobject[0m: 'ttyu6' (00000000c4e82b4f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198194] [33mkobject[0m: 'ttyu6' (00000000c4e82b4f): kobject_uevent_env
+[32m[    1.198211] [33mkobject[0m: 'ttyu6' (00000000c4e82b4f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198231] [33mkobject[0m: 'ttyu6' (00000000c4e82b4f): kobject_uevent_env
+[32m[    1.198252] [33mkobject[0m: 'ttyu6' (00000000c4e82b4f): fill_kobj_path: path = '/devices/virtual/tty/ttyu6'
+[32m[    1.198291] [33mkobject[0m: 'ttyu7' (0000000029b4780e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198314] [33mkobject[0m: 'ttyu7' (0000000029b4780e): kobject_uevent_env
+[32m[    1.198330] [33mkobject[0m: 'ttyu7' (0000000029b4780e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198350] [33mkobject[0m: 'ttyu7' (0000000029b4780e): kobject_uevent_env
+[32m[    1.198371] [33mkobject[0m: 'ttyu7' (0000000029b4780e): fill_kobj_path: path = '/devices/virtual/tty/ttyu7'
+[32m[    1.198425] [33mkobject[0m: 'ttyu8' (00000000736d0880): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198450] [33mkobject[0m: 'ttyu8' (00000000736d0880): kobject_uevent_env
+[32m[    1.198467] [33mkobject[0m: 'ttyu8' (00000000736d0880): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198487] [33mkobject[0m: 'ttyu8' (00000000736d0880): kobject_uevent_env
+[32m[    1.198509] [33mkobject[0m: 'ttyu8' (00000000736d0880): fill_kobj_path: path = '/devices/virtual/tty/ttyu8'
+[32m[    1.198548] [33mkobject[0m: 'ttyu9' (000000001438480e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198572] [33mkobject[0m: 'ttyu9' (000000001438480e): kobject_uevent_env
+[32m[    1.198589] [33mkobject[0m: 'ttyu9' (000000001438480e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198608] [33mkobject[0m: 'ttyu9' (000000001438480e): kobject_uevent_env
+[32m[    1.198630] [33mkobject[0m: 'ttyu9' (000000001438480e): fill_kobj_path: path = '/devices/virtual/tty/ttyu9'
+[32m[    1.198670] [33mkobject[0m: 'ttyua' (00000000021f3b5e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198694] [33mkobject[0m: 'ttyua' (00000000021f3b5e): kobject_uevent_env
+[32m[    1.198711] [33mkobject[0m: 'ttyua' (00000000021f3b5e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198731] [33mkobject[0m: 'ttyua' (00000000021f3b5e): kobject_uevent_env
+[32m[    1.198753] [33mkobject[0m: 'ttyua' (00000000021f3b5e): fill_kobj_path: path = '/devices/virtual/tty/ttyua'
+[32m[    1.198792] [33mkobject[0m: 'ttyub' (000000004daa9650): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198816] [33mkobject[0m: 'ttyub' (000000004daa9650): kobject_uevent_env
+[32m[    1.198833] [33mkobject[0m: 'ttyub' (000000004daa9650): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198852] [33mkobject[0m: 'ttyub' (000000004daa9650): kobject_uevent_env
+[32m[    1.198874] [33mkobject[0m: 'ttyub' (000000004daa9650): fill_kobj_path: path = '/devices/virtual/tty/ttyub'
+[32m[    1.198912] [33mkobject[0m: 'ttyuc' (000000008d67ee36): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.198935] [33mkobject[0m: 'ttyuc' (000000008d67ee36): kobject_uevent_env
+[32m[    1.198951] [33mkobject[0m: 'ttyuc' (000000008d67ee36): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.198989] [33mkobject[0m: 'ttyuc' (000000008d67ee36): kobject_uevent_env
+[32m[    1.199011] [33mkobject[0m: 'ttyuc' (000000008d67ee36): fill_kobj_path: path = '/devices/virtual/tty/ttyuc'
+[32m[    1.199056] [33mkobject[0m: 'ttyud' (000000007ab89bdd): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199081] [33mkobject[0m: 'ttyud' (000000007ab89bdd): kobject_uevent_env
+[32m[    1.199098] [33mkobject[0m: 'ttyud' (000000007ab89bdd): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199118] [33mkobject[0m: 'ttyud' (000000007ab89bdd): kobject_uevent_env
+[32m[    1.199140] [33mkobject[0m: 'ttyud' (000000007ab89bdd): fill_kobj_path: path = '/devices/virtual/tty/ttyud'
+[32m[    1.199179] [33mkobject[0m: 'ttyue' (00000000fb24f64b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199203] [33mkobject[0m: 'ttyue' (00000000fb24f64b): kobject_uevent_env
+[32m[    1.199219] [33mkobject[0m: 'ttyue' (00000000fb24f64b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199240] [33mkobject[0m: 'ttyue' (00000000fb24f64b): kobject_uevent_env
+[32m[    1.199262] [33mkobject[0m: 'ttyue' (00000000fb24f64b): fill_kobj_path: path = '/devices/virtual/tty/ttyue'
+[32m[    1.199300] [33mkobject[0m: 'ttyuf' (00000000d0c471ec): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199324] [33mkobject[0m: 'ttyuf' (00000000d0c471ec): kobject_uevent_env
+[32m[    1.199340] [33mkobject[0m: 'ttyuf' (00000000d0c471ec): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199360] [33mkobject[0m: 'ttyuf' (00000000d0c471ec): kobject_uevent_env
+[32m[    1.199381] [33mkobject[0m: 'ttyuf' (00000000d0c471ec): fill_kobj_path: path = '/devices/virtual/tty/ttyuf'
+[32m[    1.199453] [33mkobject[0m: 'ttyv0' (00000000bd46fa4c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199497] [33mkobject[0m: 'ttyv0' (00000000bd46fa4c): kobject_uevent_env
+[32m[    1.199514] [33mkobject[0m: 'ttyv0' (00000000bd46fa4c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199535] [33mkobject[0m: 'ttyv0' (00000000bd46fa4c): kobject_uevent_env
+[32m[    1.199558] [33mkobject[0m: 'ttyv0' (00000000bd46fa4c): fill_kobj_path: path = '/devices/virtual/tty/ttyv0'
+[32m[    1.199601] [33mkobject[0m: 'ttyv1' (00000000ddeae6da): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199625] [33mkobject[0m: 'ttyv1' (00000000ddeae6da): kobject_uevent_env
+[32m[    1.199641] [33mkobject[0m: 'ttyv1' (00000000ddeae6da): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199661] [33mkobject[0m: 'ttyv1' (00000000ddeae6da): kobject_uevent_env
+[32m[    1.199699] [33mkobject[0m: 'ttyv1' (00000000ddeae6da): fill_kobj_path: path = '/devices/virtual/tty/ttyv1'
+[32m[    1.199766] [33mkobject[0m: 'ttyv2' (00000000a6a29bb7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199793] [33mkobject[0m: 'ttyv2' (00000000a6a29bb7): kobject_uevent_env
+[32m[    1.199810] [33mkobject[0m: 'ttyv2' (00000000a6a29bb7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199830] [33mkobject[0m: 'ttyv2' (00000000a6a29bb7): kobject_uevent_env
+[32m[    1.199852] [33mkobject[0m: 'ttyv2' (00000000a6a29bb7): fill_kobj_path: path = '/devices/virtual/tty/ttyv2'
+[32m[    1.199892] [33mkobject[0m: 'ttyv3' (0000000086187e92): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.199916] [33mkobject[0m: 'ttyv3' (0000000086187e92): kobject_uevent_env
+[32m[    1.199933] [33mkobject[0m: 'ttyv3' (0000000086187e92): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.199953] [33mkobject[0m: 'ttyv3' (0000000086187e92): kobject_uevent_env
+[32m[    1.199995] [33mkobject[0m: 'ttyv3' (0000000086187e92): fill_kobj_path: path = '/devices/virtual/tty/ttyv3'
+[32m[    1.200076] [33mkobject[0m: 'ttyv4' (00000000500a81ee): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.203458] [33mkobject[0m: 'ttyv4' (00000000500a81ee): kobject_uevent_env
+[32m[    1.203481] [33mkobject[0m: 'ttyv4' (00000000500a81ee): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.203505] [33mkobject[0m: 'ttyv4' (00000000500a81ee): kobject_uevent_env
+[32m[    1.203534] [33mkobject[0m: 'ttyv4' (00000000500a81ee): fill_kobj_path: path = '/devices/virtual/tty/ttyv4'
+[32m[    1.203658] [33mkobject[0m: 'ttyv5' (00000000c58d7078): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.203730] [33mkobject[0m: 'ttyv5' (00000000c58d7078): kobject_uevent_env
+[32m[    1.203776] [33mkobject[0m: 'ttyv5' (00000000c58d7078): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.203802] [33mkobject[0m: 'ttyv5' (00000000c58d7078): kobject_uevent_env
+[32m[    1.203830] [33mkobject[0m: 'ttyv5' (00000000c58d7078): fill_kobj_path: path = '/devices/virtual/tty/ttyv5'
+[32m[    1.203876] [33mkobject[0m: 'ttyv6' (000000008abf542f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.203903] [33mkobject[0m: 'ttyv6' (000000008abf542f): kobject_uevent_env
+[32m[    1.203920] [33mkobject[0m: 'ttyv6' (000000008abf542f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.203940] [33mkobject[0m: 'ttyv6' (000000008abf542f): kobject_uevent_env
+[32m[    1.203976] [33mkobject[0m: 'ttyv6' (000000008abf542f): fill_kobj_path: path = '/devices/virtual/tty/ttyv6'
+[32m[    1.204021] [33mkobject[0m: 'ttyv7' (0000000025fde55f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.204046] [33mkobject[0m: 'ttyv7' (0000000025fde55f): kobject_uevent_env
+[32m[    1.204065] [33mkobject[0m: 'ttyv7' (0000000025fde55f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.204350] [33mkobject[0m: 'ttyv7' (0000000025fde55f): kobject_uevent_env
+[32m[    1.204384] [33mkobject[0m: 'ttyv7' (0000000025fde55f): fill_kobj_path: path = '/devices/virtual/tty/ttyv7'
+[32m[    1.204448] [33mkobject[0m: 'ttyv8' (000000004a6044d7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.204475] [33mkobject[0m: 'ttyv8' (000000004a6044d7): kobject_uevent_env
+[32m[    1.204493] [33mkobject[0m: 'ttyv8' (000000004a6044d7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.204513] [33mkobject[0m: 'ttyv8' (000000004a6044d7): kobject_uevent_env
+[32m[    1.204546] [33mkobject[0m: 'ttyv8' (000000004a6044d7): fill_kobj_path: path = '/devices/virtual/tty/ttyv8'
+[32m[    1.204661] [33mkobject[0m: 'ttyv9' (00000000c6582b2a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.204733] [33mkobject[0m: 'ttyv9' (00000000c6582b2a): kobject_uevent_env
+[32m[    1.204774] [33mkobject[0m: 'ttyv9' (00000000c6582b2a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.204799] [33mkobject[0m: 'ttyv9' (00000000c6582b2a): kobject_uevent_env
+[32m[    1.204842] [33mkobject[0m: 'ttyv9' (00000000c6582b2a): fill_kobj_path: path = '/devices/virtual/tty/ttyv9'
+[32m[    1.204905] [33mkobject[0m: 'ttyva' (00000000bfc72a30): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.204932] [33mkobject[0m: 'ttyva' (00000000bfc72a30): kobject_uevent_env
+[32m[    1.204976] [33mkobject[0m: 'ttyva' (00000000bfc72a30): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205028] [33mkobject[0m: 'ttyva' (00000000bfc72a30): kobject_uevent_env
+[32m[    1.205055] [33mkobject[0m: 'ttyva' (00000000bfc72a30): fill_kobj_path: path = '/devices/virtual/tty/ttyva'
+[32m[    1.205101] [33mkobject[0m: 'ttyvb' (000000004ea496c4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205126] [33mkobject[0m: 'ttyvb' (000000004ea496c4): kobject_uevent_env
+[32m[    1.205143] [33mkobject[0m: 'ttyvb' (000000004ea496c4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205164] [33mkobject[0m: 'ttyvb' (000000004ea496c4): kobject_uevent_env
+[32m[    1.205185] [33mkobject[0m: 'ttyvb' (000000004ea496c4): fill_kobj_path: path = '/devices/virtual/tty/ttyvb'
+[32m[    1.205228] [33mkobject[0m: 'ttyvc' (0000000021a9ba81): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205252] [33mkobject[0m: 'ttyvc' (0000000021a9ba81): kobject_uevent_env
+[32m[    1.205268] [33mkobject[0m: 'ttyvc' (0000000021a9ba81): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205288] [33mkobject[0m: 'ttyvc' (0000000021a9ba81): kobject_uevent_env
+[32m[    1.205310] [33mkobject[0m: 'ttyvc' (0000000021a9ba81): fill_kobj_path: path = '/devices/virtual/tty/ttyvc'
+[32m[    1.205356] [33mkobject[0m: 'ttyvd' (000000007fd5f2bd): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205381] [33mkobject[0m: 'ttyvd' (000000007fd5f2bd): kobject_uevent_env
+[32m[    1.205397] [33mkobject[0m: 'ttyvd' (000000007fd5f2bd): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205417] [33mkobject[0m: 'ttyvd' (000000007fd5f2bd): kobject_uevent_env
+[32m[    1.205439] [33mkobject[0m: 'ttyvd' (000000007fd5f2bd): fill_kobj_path: path = '/devices/virtual/tty/ttyvd'
+[32m[    1.205477] [33mkobject[0m: 'ttyve' (00000000a68b1df6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205501] [33mkobject[0m: 'ttyve' (00000000a68b1df6): kobject_uevent_env
+[32m[    1.205517] [33mkobject[0m: 'ttyve' (00000000a68b1df6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205548] [33mkobject[0m: 'ttyve' (00000000a68b1df6): kobject_uevent_env
+[32m[    1.205609] [33mkobject[0m: 'ttyve' (00000000a68b1df6): fill_kobj_path: path = '/devices/virtual/tty/ttyve'
+[32m[    1.205724] [33mkobject[0m: 'ttyvf' (000000007f8fe970): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205803] [33mkobject[0m: 'ttyvf' (000000007f8fe970): kobject_uevent_env
+[32m[    1.205842] [33mkobject[0m: 'ttyvf' (000000007f8fe970): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.205865] [33mkobject[0m: 'ttyvf' (000000007f8fe970): kobject_uevent_env
+[32m[    1.205890] [33mkobject[0m: 'ttyvf' (000000007f8fe970): fill_kobj_path: path = '/devices/virtual/tty/ttyvf'
+[32m[    1.205944] [33mkobject[0m: 'ttyw0' (00000000a24de1c8): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.205990] [33mkobject[0m: 'ttyw0' (00000000a24de1c8): kobject_uevent_env
+[32m[    1.206007] [33mkobject[0m: 'ttyw0' (00000000a24de1c8): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206027] [33mkobject[0m: 'ttyw0' (00000000a24de1c8): kobject_uevent_env
+[32m[    1.206065] [33mkobject[0m: 'ttyw0' (00000000a24de1c8): fill_kobj_path: path = '/devices/virtual/tty/ttyw0'
+[32m[    1.206135] [33mkobject[0m: 'ttyw1' (000000005d62034e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206163] [33mkobject[0m: 'ttyw1' (000000005d62034e): kobject_uevent_env
+[32m[    1.206180] [33mkobject[0m: 'ttyw1' (000000005d62034e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206201] [33mkobject[0m: 'ttyw1' (000000005d62034e): kobject_uevent_env
+[32m[    1.206223] [33mkobject[0m: 'ttyw1' (000000005d62034e): fill_kobj_path: path = '/devices/virtual/tty/ttyw1'
+[32m[    1.206263] [33mkobject[0m: 'ttyw2' (00000000318803ff): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206287] [33mkobject[0m: 'ttyw2' (00000000318803ff): kobject_uevent_env
+[32m[    1.206304] [33mkobject[0m: 'ttyw2' (00000000318803ff): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206323] [33mkobject[0m: 'ttyw2' (00000000318803ff): kobject_uevent_env
+[32m[    1.206345] [33mkobject[0m: 'ttyw2' (00000000318803ff): fill_kobj_path: path = '/devices/virtual/tty/ttyw2'
+[32m[    1.206384] [33mkobject[0m: 'ttyw3' (000000007fecb55b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206407] [33mkobject[0m: 'ttyw3' (000000007fecb55b): kobject_uevent_env
+[32m[    1.206424] [33mkobject[0m: 'ttyw3' (000000007fecb55b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206443] [33mkobject[0m: 'ttyw3' (000000007fecb55b): kobject_uevent_env
+[32m[    1.206465] [33mkobject[0m: 'ttyw3' (000000007fecb55b): fill_kobj_path: path = '/devices/virtual/tty/ttyw3'
+[32m[    1.206503] [33mkobject[0m: 'ttyw4' (000000007417bcea): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206526] [33mkobject[0m: 'ttyw4' (000000007417bcea): kobject_uevent_env
+[32m[    1.206543] [33mkobject[0m: 'ttyw4' (000000007417bcea): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206562] [33mkobject[0m: 'ttyw4' (000000007417bcea): kobject_uevent_env
+[32m[    1.206588] [33mkobject[0m: 'ttyw4' (000000007417bcea): fill_kobj_path: path = '/devices/virtual/tty/ttyw4'
+[32m[    1.206701] [33mkobject[0m: 'ttyw5' (00000000fc2d5019): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206774] [33mkobject[0m: 'ttyw5' (00000000fc2d5019): kobject_uevent_env
+[32m[    1.206824] [33mkobject[0m: 'ttyw5' (00000000fc2d5019): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.206852] [33mkobject[0m: 'ttyw5' (00000000fc2d5019): kobject_uevent_env
+[32m[    1.206877] [33mkobject[0m: 'ttyw5' (00000000fc2d5019): fill_kobj_path: path = '/devices/virtual/tty/ttyw5'
+[32m[    1.206923] [33mkobject[0m: 'ttyw6' (000000007c587697): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.206949] [33mkobject[0m: 'ttyw6' (000000007c587697): kobject_uevent_env
+[32m[    1.206986] [33mkobject[0m: 'ttyw6' (000000007c587697): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207008] [33mkobject[0m: 'ttyw6' (000000007c587697): kobject_uevent_env
+[32m[    1.207030] [33mkobject[0m: 'ttyw6' (000000007c587697): fill_kobj_path: path = '/devices/virtual/tty/ttyw6'
+[32m[    1.207072] [33mkobject[0m: 'ttyw7' (000000000edba92a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207097] [33mkobject[0m: 'ttyw7' (000000000edba92a): kobject_uevent_env
+[32m[    1.207114] [33mkobject[0m: 'ttyw7' (000000000edba92a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207133] [33mkobject[0m: 'ttyw7' (000000000edba92a): kobject_uevent_env
+[32m[    1.207155] [33mkobject[0m: 'ttyw7' (000000000edba92a): fill_kobj_path: path = '/devices/virtual/tty/ttyw7'
+[32m[    1.207202] [33mkobject[0m: 'ttyw8' (0000000041e64322): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207258] [33mkobject[0m: 'ttyw8' (0000000041e64322): kobject_uevent_env
+[32m[    1.207279] [33mkobject[0m: 'ttyw8' (0000000041e64322): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207300] [33mkobject[0m: 'ttyw8' (0000000041e64322): kobject_uevent_env
+[32m[    1.207323] [33mkobject[0m: 'ttyw8' (0000000041e64322): fill_kobj_path: path = '/devices/virtual/tty/ttyw8'
+[32m[    1.207366] [33mkobject[0m: 'ttyw9' (00000000527ed09a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207390] [33mkobject[0m: 'ttyw9' (00000000527ed09a): kobject_uevent_env
+[32m[    1.207408] [33mkobject[0m: 'ttyw9' (00000000527ed09a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207428] [33mkobject[0m: 'ttyw9' (00000000527ed09a): kobject_uevent_env
+[32m[    1.207449] [33mkobject[0m: 'ttyw9' (00000000527ed09a): fill_kobj_path: path = '/devices/virtual/tty/ttyw9'
+[32m[    1.207488] [33mkobject[0m: 'ttywa' (00000000aa27bd96): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207511] [33mkobject[0m: 'ttywa' (00000000aa27bd96): kobject_uevent_env
+[32m[    1.207528] [33mkobject[0m: 'ttywa' (00000000aa27bd96): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207560] [33mkobject[0m: 'ttywa' (00000000aa27bd96): kobject_uevent_env
+[32m[    1.207627] [33mkobject[0m: 'ttywa' (00000000aa27bd96): fill_kobj_path: path = '/devices/virtual/tty/ttywa'
+[32m[    1.207742] [33mkobject[0m: 'ttywb' (00000000b78f4ff4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207792] [33mkobject[0m: 'ttywb' (00000000b78f4ff4): kobject_uevent_env
+[32m[    1.207812] [33mkobject[0m: 'ttywb' (00000000b78f4ff4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207833] [33mkobject[0m: 'ttywb' (00000000b78f4ff4): kobject_uevent_env
+[32m[    1.207856] [33mkobject[0m: 'ttywb' (00000000b78f4ff4): fill_kobj_path: path = '/devices/virtual/tty/ttywb'
+[32m[    1.207900] [33mkobject[0m: 'ttywc' (000000002e1d50ef): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.207924] [33mkobject[0m: 'ttywc' (000000002e1d50ef): kobject_uevent_env
+[32m[    1.207941] [33mkobject[0m: 'ttywc' (000000002e1d50ef): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.207975] [33mkobject[0m: 'ttywc' (000000002e1d50ef): kobject_uevent_env
+[32m[    1.207999] [33mkobject[0m: 'ttywc' (000000002e1d50ef): fill_kobj_path: path = '/devices/virtual/tty/ttywc'
+[32m[    1.208049] [33mkobject[0m: 'ttywd' (000000000a320068): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.208075] [33mkobject[0m: 'ttywd' (000000000a320068): kobject_uevent_env
+[32m[    1.210652] [33mkobject[0m: 'ttywd' (000000000a320068): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.210686] [33mkobject[0m: 'ttywd' (000000000a320068): kobject_uevent_env
+[32m[    1.210713] [33mkobject[0m: 'ttywd' (000000000a320068): fill_kobj_path: path = '/devices/virtual/tty/ttywd'
+[32m[    1.210764] [33mkobject[0m: 'ttywe' (0000000063c57fbc): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.210802] [33mkobject[0m: 'ttywe' (0000000063c57fbc): kobject_uevent_env
+[32m[    1.210845] [33mkobject[0m: 'ttywe' (0000000063c57fbc): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.210882] [33mkobject[0m: 'ttywe' (0000000063c57fbc): kobject_uevent_env
+[32m[    1.210908] [33mkobject[0m: 'ttywe' (0000000063c57fbc): fill_kobj_path: path = '/devices/virtual/tty/ttywe'
+[32m[    1.210953] [33mkobject[0m: 'ttywf' (00000000bc9ffb2c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.210993] [33mkobject[0m: 'ttywf' (00000000bc9ffb2c): kobject_uevent_env
+[32m[    1.211010] [33mkobject[0m: 'ttywf' (00000000bc9ffb2c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211030] [33mkobject[0m: 'ttywf' (00000000bc9ffb2c): kobject_uevent_env
+[32m[    1.211052] [33mkobject[0m: 'ttywf' (00000000bc9ffb2c): fill_kobj_path: path = '/devices/virtual/tty/ttywf'
+[32m[    1.211100] [33mkobject[0m: 'ttyx0' (00000000b6058a5d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211125] [33mkobject[0m: 'ttyx0' (00000000b6058a5d): kobject_uevent_env
+[32m[    1.211142] [33mkobject[0m: 'ttyx0' (00000000b6058a5d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211161] [33mkobject[0m: 'ttyx0' (00000000b6058a5d): kobject_uevent_env
+[32m[    1.211183] [33mkobject[0m: 'ttyx0' (00000000b6058a5d): fill_kobj_path: path = '/devices/virtual/tty/ttyx0'
+[32m[    1.211222] [33mkobject[0m: 'ttyx1' (000000008de573e2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211245] [33mkobject[0m: 'ttyx1' (000000008de573e2): kobject_uevent_env
+[32m[    1.211262] [33mkobject[0m: 'ttyx1' (000000008de573e2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211281] [33mkobject[0m: 'ttyx1' (000000008de573e2): kobject_uevent_env
+[32m[    1.211305] [33mkobject[0m: 'ttyx1' (000000008de573e2): fill_kobj_path: path = '/devices/virtual/tty/ttyx1'
+[32m[    1.211344] [33mkobject[0m: 'ttyx2' (00000000905c3256): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211367] [33mkobject[0m: 'ttyx2' (00000000905c3256): kobject_uevent_env
+[32m[    1.211384] [33mkobject[0m: 'ttyx2' (00000000905c3256): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211404] [33mkobject[0m: 'ttyx2' (00000000905c3256): kobject_uevent_env
+[32m[    1.211425] [33mkobject[0m: 'ttyx2' (00000000905c3256): fill_kobj_path: path = '/devices/virtual/tty/ttyx2'
+[32m[    1.211463] [33mkobject[0m: 'ttyx3' (00000000d68c2899): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211487] [33mkobject[0m: 'ttyx3' (00000000d68c2899): kobject_uevent_env
+[32m[    1.211504] [33mkobject[0m: 'ttyx3' (00000000d68c2899): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211523] [33mkobject[0m: 'ttyx3' (00000000d68c2899): kobject_uevent_env
+[32m[    1.211545] [33mkobject[0m: 'ttyx3' (00000000d68c2899): fill_kobj_path: path = '/devices/virtual/tty/ttyx3'
+[32m[    1.211583] [33mkobject[0m: 'ttyx4' (00000000c43b8836): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211606] [33mkobject[0m: 'ttyx4' (00000000c43b8836): kobject_uevent_env
+[32m[    1.211623] [33mkobject[0m: 'ttyx4' (00000000c43b8836): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211642] [33mkobject[0m: 'ttyx4' (00000000c43b8836): kobject_uevent_env
+[32m[    1.211664] [33mkobject[0m: 'ttyx4' (00000000c43b8836): fill_kobj_path: path = '/devices/virtual/tty/ttyx4'
+[32m[    1.211701] [33mkobject[0m: 'ttyx5' (00000000688283f4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211725] [33mkobject[0m: 'ttyx5' (00000000688283f4): kobject_uevent_env
+[32m[    1.211741] [33mkobject[0m: 'ttyx5' (00000000688283f4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211761] [33mkobject[0m: 'ttyx5' (00000000688283f4): kobject_uevent_env
+[32m[    1.211782] [33mkobject[0m: 'ttyx5' (00000000688283f4): fill_kobj_path: path = '/devices/virtual/tty/ttyx5'
+[32m[    1.211819] [33mkobject[0m: 'ttyx6' (0000000015e9f2f6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211843] [33mkobject[0m: 'ttyx6' (0000000015e9f2f6): kobject_uevent_env
+[32m[    1.211860] [33mkobject[0m: 'ttyx6' (0000000015e9f2f6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.211879] [33mkobject[0m: 'ttyx6' (0000000015e9f2f6): kobject_uevent_env
+[32m[    1.211900] [33mkobject[0m: 'ttyx6' (0000000015e9f2f6): fill_kobj_path: path = '/devices/virtual/tty/ttyx6'
+[32m[    1.211937] [33mkobject[0m: 'ttyx7' (0000000022bcbae7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.211973] [33mkobject[0m: 'ttyx7' (0000000022bcbae7): kobject_uevent_env
+[32m[    1.211991] [33mkobject[0m: 'ttyx7' (0000000022bcbae7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.212011] [33mkobject[0m: 'ttyx7' (0000000022bcbae7): kobject_uevent_env
+[32m[    1.212032] [33mkobject[0m: 'ttyx7' (0000000022bcbae7): fill_kobj_path: path = '/devices/virtual/tty/ttyx7'
+[32m[    1.212076] [33mkobject[0m: 'ttyx8' (0000000015e8c8a2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.223456] [33mkobject[0m: 'ttyx8' (0000000015e8c8a2): kobject_uevent_env
+[32m[    1.223527] [33mkobject[0m: 'ttyx8' (0000000015e8c8a2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.223606] [33mkobject[0m: 'ttyx8' (0000000015e8c8a2): kobject_uevent_env
+[32m[    1.223646] [33mkobject[0m: 'ttyx8' (0000000015e8c8a2): fill_kobj_path: path = '/devices/virtual/tty/ttyx8'
+[32m[    1.223727] [33mkobject[0m: 'ttyx9' (0000000049ba8759): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.223753] [33mkobject[0m: 'ttyx9' (0000000049ba8759): kobject_uevent_env
+[32m[    1.223770] [33mkobject[0m: 'ttyx9' (0000000049ba8759): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.223790] [33mkobject[0m: 'ttyx9' (0000000049ba8759): kobject_uevent_env
+[32m[    1.223813] [33mkobject[0m: 'ttyx9' (0000000049ba8759): fill_kobj_path: path = '/devices/virtual/tty/ttyx9'
+[32m[    1.223932] [33mkobject[0m: 'ttyxa' (000000002c854b9a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.223981] [33mkobject[0m: 'ttyxa' (000000002c854b9a): kobject_uevent_env
+[32m[    1.224001] [33mkobject[0m: 'ttyxa' (000000002c854b9a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224023] [33mkobject[0m: 'ttyxa' (000000002c854b9a): kobject_uevent_env
+[32m[    1.224050] [33mkobject[0m: 'ttyxa' (000000002c854b9a): fill_kobj_path: path = '/devices/virtual/tty/ttyxa'
+[32m[    1.224301] [33mkobject[0m: 'ttyxb' (00000000fb60e614): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.224335] [33mkobject[0m: 'ttyxb' (00000000fb60e614): kobject_uevent_env
+[32m[    1.224353] [33mkobject[0m: 'ttyxb' (00000000fb60e614): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224375] [33mkobject[0m: 'ttyxb' (00000000fb60e614): kobject_uevent_env
+[32m[    1.224398] [33mkobject[0m: 'ttyxb' (00000000fb60e614): fill_kobj_path: path = '/devices/virtual/tty/ttyxb'
+[32m[    1.224441] [33mkobject[0m: 'ttyxc' (000000003c51e1f3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.224465] [33mkobject[0m: 'ttyxc' (000000003c51e1f3): kobject_uevent_env
+[32m[    1.224482] [33mkobject[0m: 'ttyxc' (000000003c51e1f3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224502] [33mkobject[0m: 'ttyxc' (000000003c51e1f3): kobject_uevent_env
+[32m[    1.224524] [33mkobject[0m: 'ttyxc' (000000003c51e1f3): fill_kobj_path: path = '/devices/virtual/tty/ttyxc'
+[32m[    1.224578] [33mkobject[0m: 'ttyxd' (00000000966894aa): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.224604] [33mkobject[0m: 'ttyxd' (00000000966894aa): kobject_uevent_env
+[32m[    1.224621] [33mkobject[0m: 'ttyxd' (00000000966894aa): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224642] [33mkobject[0m: 'ttyxd' (00000000966894aa): kobject_uevent_env
+[32m[    1.224664] [33mkobject[0m: 'ttyxd' (00000000966894aa): fill_kobj_path: path = '/devices/virtual/tty/ttyxd'
+[32m[    1.224724] [33mkobject[0m: 'ttyxe' (0000000050d09d93): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.224749] [33mkobject[0m: 'ttyxe' (0000000050d09d93): kobject_uevent_env
+[32m[    1.224766] [33mkobject[0m: 'ttyxe' (0000000050d09d93): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224786] [33mkobject[0m: 'ttyxe' (0000000050d09d93): kobject_uevent_env
+[32m[    1.224808] [33mkobject[0m: 'ttyxe' (0000000050d09d93): fill_kobj_path: path = '/devices/virtual/tty/ttyxe'
+[32m[    1.224867] [33mkobject[0m: 'ttyxf' (000000009a59a382): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.224891] [33mkobject[0m: 'ttyxf' (000000009a59a382): kobject_uevent_env
+[32m[    1.224908] [33mkobject[0m: 'ttyxf' (000000009a59a382): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.224928] [33mkobject[0m: 'ttyxf' (000000009a59a382): kobject_uevent_env
+[32m[    1.224949] [33mkobject[0m: 'ttyxf' (000000009a59a382): fill_kobj_path: path = '/devices/virtual/tty/ttyxf'
+[32m[    1.225011] [33mkobject[0m: 'ttyy0' (000000007bb361ea): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225036] [33mkobject[0m: 'ttyy0' (000000007bb361ea): kobject_uevent_env
+[32m[    1.225053] [33mkobject[0m: 'ttyy0' (000000007bb361ea): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225073] [33mkobject[0m: 'ttyy0' (000000007bb361ea): kobject_uevent_env
+[32m[    1.225094] [33mkobject[0m: 'ttyy0' (000000007bb361ea): fill_kobj_path: path = '/devices/virtual/tty/ttyy0'
+[32m[    1.225133] [33mkobject[0m: 'ttyy1' (000000003959d820): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225156] [33mkobject[0m: 'ttyy1' (000000003959d820): kobject_uevent_env
+[32m[    1.225193] [33mkobject[0m: 'ttyy1' (000000003959d820): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225231] [33mkobject[0m: 'ttyy1' (000000003959d820): kobject_uevent_env
+[32m[    1.225255] [33mkobject[0m: 'ttyy1' (000000003959d820): fill_kobj_path: path = '/devices/virtual/tty/ttyy1'
+[32m[    1.225297] [33mkobject[0m: 'ttyy2' (00000000cdba1d68): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225321] [33mkobject[0m: 'ttyy2' (00000000cdba1d68): kobject_uevent_env
+[32m[    1.225338] [33mkobject[0m: 'ttyy2' (00000000cdba1d68): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225358] [33mkobject[0m: 'ttyy2' (00000000cdba1d68): kobject_uevent_env
+[32m[    1.225379] [33mkobject[0m: 'ttyy2' (00000000cdba1d68): fill_kobj_path: path = '/devices/virtual/tty/ttyy2'
+[32m[    1.225418] [33mkobject[0m: 'ttyy3' (000000000cd0f2aa): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225442] [33mkobject[0m: 'ttyy3' (000000000cd0f2aa): kobject_uevent_env
+[32m[    1.225458] [33mkobject[0m: 'ttyy3' (000000000cd0f2aa): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225480] [33mkobject[0m: 'ttyy3' (000000000cd0f2aa): kobject_uevent_env
+[32m[    1.225502] [33mkobject[0m: 'ttyy3' (000000000cd0f2aa): fill_kobj_path: path = '/devices/virtual/tty/ttyy3'
+[32m[    1.225578] [33mkobject[0m: 'ttyy4' (00000000fc4412b8): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225621] [33mkobject[0m: 'ttyy4' (00000000fc4412b8): kobject_uevent_env
+[32m[    1.225643] [33mkobject[0m: 'ttyy4' (00000000fc4412b8): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225665] [33mkobject[0m: 'ttyy4' (00000000fc4412b8): kobject_uevent_env
+[32m[    1.225689] [33mkobject[0m: 'ttyy4' (00000000fc4412b8): fill_kobj_path: path = '/devices/virtual/tty/ttyy4'
+[32m[    1.225731] [33mkobject[0m: 'ttyy5' (00000000643d1b4d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225756] [33mkobject[0m: 'ttyy5' (00000000643d1b4d): kobject_uevent_env
+[32m[    1.225773] [33mkobject[0m: 'ttyy5' (00000000643d1b4d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225792] [33mkobject[0m: 'ttyy5' (00000000643d1b4d): kobject_uevent_env
+[32m[    1.225814] [33mkobject[0m: 'ttyy5' (00000000643d1b4d): fill_kobj_path: path = '/devices/virtual/tty/ttyy5'
+[32m[    1.225853] [33mkobject[0m: 'ttyy6' (000000006805f0df): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.225876] [33mkobject[0m: 'ttyy6' (000000006805f0df): kobject_uevent_env
+[32m[    1.225893] [33mkobject[0m: 'ttyy6' (000000006805f0df): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.225912] [33mkobject[0m: 'ttyy6' (000000006805f0df): kobject_uevent_env
+[32m[    1.225933] [33mkobject[0m: 'ttyy6' (000000006805f0df): fill_kobj_path: path = '/devices/virtual/tty/ttyy6'
+[32m[    1.225987] [33mkobject[0m: 'ttyy7' (000000007decb19e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226012] [33mkobject[0m: 'ttyy7' (000000007decb19e): kobject_uevent_env
+[32m[    1.226031] [33mkobject[0m: 'ttyy7' (000000007decb19e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226051] [33mkobject[0m: 'ttyy7' (000000007decb19e): kobject_uevent_env
+[32m[    1.226073] [33mkobject[0m: 'ttyy7' (000000007decb19e): fill_kobj_path: path = '/devices/virtual/tty/ttyy7'
+[32m[    1.226120] [33mkobject[0m: 'ttyy8' (00000000ac45ab8e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226145] [33mkobject[0m: 'ttyy8' (00000000ac45ab8e): kobject_uevent_env
+[32m[    1.226162] [33mkobject[0m: 'ttyy8' (00000000ac45ab8e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226182] [33mkobject[0m: 'ttyy8' (00000000ac45ab8e): kobject_uevent_env
+[32m[    1.226204] [33mkobject[0m: 'ttyy8' (00000000ac45ab8e): fill_kobj_path: path = '/devices/virtual/tty/ttyy8'
+[32m[    1.226243] [33mkobject[0m: 'ttyy9' (0000000015afb40f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226266] [33mkobject[0m: 'ttyy9' (0000000015afb40f): kobject_uevent_env
+[32m[    1.226283] [33mkobject[0m: 'ttyy9' (0000000015afb40f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226302] [33mkobject[0m: 'ttyy9' (0000000015afb40f): kobject_uevent_env
+[32m[    1.226324] [33mkobject[0m: 'ttyy9' (0000000015afb40f): fill_kobj_path: path = '/devices/virtual/tty/ttyy9'
+[32m[    1.226362] [33mkobject[0m: 'ttyya' (00000000e3b39c83): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226385] [33mkobject[0m: 'ttyya' (00000000e3b39c83): kobject_uevent_env
+[32m[    1.226402] [33mkobject[0m: 'ttyya' (00000000e3b39c83): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226422] [33mkobject[0m: 'ttyya' (00000000e3b39c83): kobject_uevent_env
+[32m[    1.226443] [33mkobject[0m: 'ttyya' (00000000e3b39c83): fill_kobj_path: path = '/devices/virtual/tty/ttyya'
+[32m[    1.226481] [33mkobject[0m: 'ttyyb' (00000000fb4b8a8f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226503] [33mkobject[0m: 'ttyyb' (00000000fb4b8a8f): kobject_uevent_env
+[32m[    1.226520] [33mkobject[0m: 'ttyyb' (00000000fb4b8a8f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226539] [33mkobject[0m: 'ttyyb' (00000000fb4b8a8f): kobject_uevent_env
+[32m[    1.226560] [33mkobject[0m: 'ttyyb' (00000000fb4b8a8f): fill_kobj_path: path = '/devices/virtual/tty/ttyyb'
+[32m[    1.226598] [33mkobject[0m: 'ttyyc' (000000002f3fa2b2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226621] [33mkobject[0m: 'ttyyc' (000000002f3fa2b2): kobject_uevent_env
+[32m[    1.226639] [33mkobject[0m: 'ttyyc' (000000002f3fa2b2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226658] [33mkobject[0m: 'ttyyc' (000000002f3fa2b2): kobject_uevent_env
+[32m[    1.226680] [33mkobject[0m: 'ttyyc' (000000002f3fa2b2): fill_kobj_path: path = '/devices/virtual/tty/ttyyc'
+[32m[    1.226723] [33mkobject[0m: 'ttyyd' (00000000d81489f9): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226747] [33mkobject[0m: 'ttyyd' (00000000d81489f9): kobject_uevent_env
+[32m[    1.226764] [33mkobject[0m: 'ttyyd' (00000000d81489f9): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226784] [33mkobject[0m: 'ttyyd' (00000000d81489f9): kobject_uevent_env
+[32m[    1.226806] [33mkobject[0m: 'ttyyd' (00000000d81489f9): fill_kobj_path: path = '/devices/virtual/tty/ttyyd'
+[32m[    1.226845] [33mkobject[0m: 'ttyye' (00000000c612ed33): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.226868] [33mkobject[0m: 'ttyye' (00000000c612ed33): kobject_uevent_env
+[32m[    1.226885] [33mkobject[0m: 'ttyye' (00000000c612ed33): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.226904] [33mkobject[0m: 'ttyye' (00000000c612ed33): kobject_uevent_env
+[32m[    1.226925] [33mkobject[0m: 'ttyye' (00000000c612ed33): fill_kobj_path: path = '/devices/virtual/tty/ttyye'
+[32m[    1.226983] [33mkobject[0m: 'ttyyf' (000000001ade0f73): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227008] [33mkobject[0m: 'ttyyf' (000000001ade0f73): kobject_uevent_env
+[32m[    1.227025] [33mkobject[0m: 'ttyyf' (000000001ade0f73): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227045] [33mkobject[0m: 'ttyyf' (000000001ade0f73): kobject_uevent_env
+[32m[    1.227067] [33mkobject[0m: 'ttyyf' (000000001ade0f73): fill_kobj_path: path = '/devices/virtual/tty/ttyyf'
+[32m[    1.227112] [33mkobject[0m: 'ttyz0' (000000000416f789): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227137] [33mkobject[0m: 'ttyz0' (000000000416f789): kobject_uevent_env
+[32m[    1.227154] [33mkobject[0m: 'ttyz0' (000000000416f789): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227173] [33mkobject[0m: 'ttyz0' (000000000416f789): kobject_uevent_env
+[32m[    1.227195] [33mkobject[0m: 'ttyz0' (000000000416f789): fill_kobj_path: path = '/devices/virtual/tty/ttyz0'
+[32m[    1.227233] [33mkobject[0m: 'ttyz1' (000000008c83125d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227256] [33mkobject[0m: 'ttyz1' (000000008c83125d): kobject_uevent_env
+[32m[    1.227272] [33mkobject[0m: 'ttyz1' (000000008c83125d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227292] [33mkobject[0m: 'ttyz1' (000000008c83125d): kobject_uevent_env
+[32m[    1.227313] [33mkobject[0m: 'ttyz1' (000000008c83125d): fill_kobj_path: path = '/devices/virtual/tty/ttyz1'
+[32m[    1.227350] [33mkobject[0m: 'ttyz2' (00000000b21ce2d4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227373] [33mkobject[0m: 'ttyz2' (00000000b21ce2d4): kobject_uevent_env
+[32m[    1.227390] [33mkobject[0m: 'ttyz2' (00000000b21ce2d4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227409] [33mkobject[0m: 'ttyz2' (00000000b21ce2d4): kobject_uevent_env
+[32m[    1.227430] [33mkobject[0m: 'ttyz2' (00000000b21ce2d4): fill_kobj_path: path = '/devices/virtual/tty/ttyz2'
+[32m[    1.227468] [33mkobject[0m: 'ttyz3' (00000000315c7171): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227490] [33mkobject[0m: 'ttyz3' (00000000315c7171): kobject_uevent_env
+[32m[    1.227507] [33mkobject[0m: 'ttyz3' (00000000315c7171): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227527] [33mkobject[0m: 'ttyz3' (00000000315c7171): kobject_uevent_env
+[32m[    1.227548] [33mkobject[0m: 'ttyz3' (00000000315c7171): fill_kobj_path: path = '/devices/virtual/tty/ttyz3'
+[32m[    1.227586] [33mkobject[0m: 'ttyz4' (0000000012e3464b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227609] [33mkobject[0m: 'ttyz4' (0000000012e3464b): kobject_uevent_env
+[32m[    1.227626] [33mkobject[0m: 'ttyz4' (0000000012e3464b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227646] [33mkobject[0m: 'ttyz4' (0000000012e3464b): kobject_uevent_env
+[32m[    1.227667] [33mkobject[0m: 'ttyz4' (0000000012e3464b): fill_kobj_path: path = '/devices/virtual/tty/ttyz4'
+[32m[    1.227704] [33mkobject[0m: 'ttyz5' (000000006dc67f1d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227728] [33mkobject[0m: 'ttyz5' (000000006dc67f1d): kobject_uevent_env
+[32m[    1.227745] [33mkobject[0m: 'ttyz5' (000000006dc67f1d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227764] [33mkobject[0m: 'ttyz5' (000000006dc67f1d): kobject_uevent_env
+[32m[    1.227785] [33mkobject[0m: 'ttyz5' (000000006dc67f1d): fill_kobj_path: path = '/devices/virtual/tty/ttyz5'
+[32m[    1.227824] [33mkobject[0m: 'ttyz6' (000000006402e165): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227847] [33mkobject[0m: 'ttyz6' (000000006402e165): kobject_uevent_env
+[32m[    1.227864] [33mkobject[0m: 'ttyz6' (000000006402e165): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.227884] [33mkobject[0m: 'ttyz6' (000000006402e165): kobject_uevent_env
+[32m[    1.227905] [33mkobject[0m: 'ttyz6' (000000006402e165): fill_kobj_path: path = '/devices/virtual/tty/ttyz6'
+[32m[    1.227944] [33mkobject[0m: 'ttyz7' (0000000009edb5df): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.227983] [33mkobject[0m: 'ttyz7' (0000000009edb5df): kobject_uevent_env
+[32m[    1.228001] [33mkobject[0m: 'ttyz7' (0000000009edb5df): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.228021] [33mkobject[0m: 'ttyz7' (0000000009edb5df): kobject_uevent_env
+[32m[    1.228043] [33mkobject[0m: 'ttyz7' (0000000009edb5df): fill_kobj_path: path = '/devices/virtual/tty/ttyz7'
+[32m[    1.249173] [33mkobject[0m: 'ttyz8' (00000000f16a69dd): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.249277] [33mkobject[0m: 'ttyz8' (00000000f16a69dd): kobject_uevent_env
+[32m[    1.249299] [33mkobject[0m: 'ttyz8' (00000000f16a69dd): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.249328] [33mkobject[0m: 'ttyz8' (00000000f16a69dd): kobject_uevent_env
+[32m[    1.249360] [33mkobject[0m: 'ttyz8' (00000000f16a69dd): fill_kobj_path: path = '/devices/virtual/tty/ttyz8'
+[32m[    1.249425] [33mkobject[0m: 'ttyz9' (000000008a069633): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.249453] [33mkobject[0m: 'ttyz9' (000000008a069633): kobject_uevent_env
+[32m[    1.249471] [33mkobject[0m: 'ttyz9' (000000008a069633): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.249492] [33mkobject[0m: 'ttyz9' (000000008a069633): kobject_uevent_env
+[32m[    1.249516] [33mkobject[0m: 'ttyz9' (000000008a069633): fill_kobj_path: path = '/devices/virtual/tty/ttyz9'
+[32m[    1.249557] [33mkobject[0m: 'ttyza' (00000000ae3acab5): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.249585] [33mkobject[0m: 'ttyza' (00000000ae3acab5): kobject_uevent_env
+[32m[    1.249604] [33mkobject[0m: 'ttyza' (00000000ae3acab5): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.249625] [33mkobject[0m: 'ttyza' (00000000ae3acab5): kobject_uevent_env
+[32m[    1.249647] [33mkobject[0m: 'ttyza' (00000000ae3acab5): fill_kobj_path: path = '/devices/virtual/tty/ttyza'
+[32m[    1.249690] [33mkobject[0m: 'ttyzb' (00000000749cf99c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.249718] [33mkobject[0m: 'ttyzb' (00000000749cf99c): kobject_uevent_env
+[32m[    1.249735] [33mkobject[0m: 'ttyzb' (00000000749cf99c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.249757] [33mkobject[0m: 'ttyzb' (00000000749cf99c): kobject_uevent_env
+[32m[    1.249780] [33mkobject[0m: 'ttyzb' (00000000749cf99c): fill_kobj_path: path = '/devices/virtual/tty/ttyzb'
+[32m[    1.249821] [33mkobject[0m: 'ttyzc' (000000007d6b79c0): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.249848] [33mkobject[0m: 'ttyzc' (000000007d6b79c0): kobject_uevent_env
+[32m[    1.249867] [33mkobject[0m: 'ttyzc' (000000007d6b79c0): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.249888] [33mkobject[0m: 'ttyzc' (000000007d6b79c0): kobject_uevent_env
+[32m[    1.249911] [33mkobject[0m: 'ttyzc' (000000007d6b79c0): fill_kobj_path: path = '/devices/virtual/tty/ttyzc'
+[32m[    1.249990] [33mkobject[0m: 'ttyzd' (0000000094d137b0): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250032] [33mkobject[0m: 'ttyzd' (0000000094d137b0): kobject_uevent_env
+[32m[    1.250052] [33mkobject[0m: 'ttyzd' (0000000094d137b0): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250084] [33mkobject[0m: 'ttyzd' (0000000094d137b0): kobject_uevent_env
+[32m[    1.250134] [33mkobject[0m: 'ttyzd' (0000000094d137b0): fill_kobj_path: path = '/devices/virtual/tty/ttyzd'
+[32m[    1.250185] [33mkobject[0m: 'ttyze' (0000000097b14fe4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250212] [33mkobject[0m: 'ttyze' (0000000097b14fe4): kobject_uevent_env
+[32m[    1.250231] [33mkobject[0m: 'ttyze' (0000000097b14fe4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250252] [33mkobject[0m: 'ttyze' (0000000097b14fe4): kobject_uevent_env
+[32m[    1.250275] [33mkobject[0m: 'ttyze' (0000000097b14fe4): fill_kobj_path: path = '/devices/virtual/tty/ttyze'
+[32m[    1.250318] [33mkobject[0m: 'ttyzf' (000000001c490581): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250343] [33mkobject[0m: 'ttyzf' (000000001c490581): kobject_uevent_env
+[32m[    1.250362] [33mkobject[0m: 'ttyzf' (000000001c490581): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250384] [33mkobject[0m: 'ttyzf' (000000001c490581): kobject_uevent_env
+[32m[    1.250408] [33mkobject[0m: 'ttyzf' (000000001c490581): fill_kobj_path: path = '/devices/virtual/tty/ttyzf'
+[32m[    1.250456] [33mkobject[0m: 'ttya0' (00000000ec60ff1a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250486] [33mkobject[0m: 'ttya0' (00000000ec60ff1a): kobject_uevent_env
+[32m[    1.250505] [33mkobject[0m: 'ttya0' (00000000ec60ff1a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250528] [33mkobject[0m: 'ttya0' (00000000ec60ff1a): kobject_uevent_env
+[32m[    1.250565] [33mkobject[0m: 'ttya0' (00000000ec60ff1a): fill_kobj_path: path = '/devices/virtual/tty/ttya0'
+[32m[    1.250613] [33mkobject[0m: 'ttya1' (00000000267c35ad): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250662] [33mkobject[0m: 'ttya1' (00000000267c35ad): kobject_uevent_env
+[32m[    1.250683] [33mkobject[0m: 'ttya1' (00000000267c35ad): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250706] [33mkobject[0m: 'ttya1' (00000000267c35ad): kobject_uevent_env
+[32m[    1.250731] [33mkobject[0m: 'ttya1' (00000000267c35ad): fill_kobj_path: path = '/devices/virtual/tty/ttya1'
+[32m[    1.250787] [33mkobject[0m: 'ttya2' (00000000c6575a0d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.250842] [33mkobject[0m: 'ttya2' (00000000c6575a0d): kobject_uevent_env
+[32m[    1.250877] [33mkobject[0m: 'ttya2' (00000000c6575a0d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.250903] [33mkobject[0m: 'ttya2' (00000000c6575a0d): kobject_uevent_env
+[32m[    1.250928] [33mkobject[0m: 'ttya2' (00000000c6575a0d): fill_kobj_path: path = '/devices/virtual/tty/ttya2'
+[32m[    1.250984] [33mkobject[0m: 'ttya3' (0000000061ccd0c6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251014] [33mkobject[0m: 'ttya3' (0000000061ccd0c6): kobject_uevent_env
+[32m[    1.251034] [33mkobject[0m: 'ttya3' (0000000061ccd0c6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251057] [33mkobject[0m: 'ttya3' (0000000061ccd0c6): kobject_uevent_env
+[32m[    1.251081] [33mkobject[0m: 'ttya3' (0000000061ccd0c6): fill_kobj_path: path = '/devices/virtual/tty/ttya3'
+[32m[    1.251126] [33mkobject[0m: 'ttya4' (000000003638a374): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251153] [33mkobject[0m: 'ttya4' (000000003638a374): kobject_uevent_env
+[32m[    1.251172] [33mkobject[0m: 'ttya4' (000000003638a374): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251195] [33mkobject[0m: 'ttya4' (000000003638a374): kobject_uevent_env
+[32m[    1.251235] [33mkobject[0m: 'ttya4' (000000003638a374): fill_kobj_path: path = '/devices/virtual/tty/ttya4'
+[32m[    1.251295] [33mkobject[0m: 'ttya5' (000000001bffcd11): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251323] [33mkobject[0m: 'ttya5' (000000001bffcd11): kobject_uevent_env
+[32m[    1.251341] [33mkobject[0m: 'ttya5' (000000001bffcd11): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251363] [33mkobject[0m: 'ttya5' (000000001bffcd11): kobject_uevent_env
+[32m[    1.251396] [33mkobject[0m: 'ttya5' (000000001bffcd11): fill_kobj_path: path = '/devices/virtual/tty/ttya5'
+[32m[    1.251443] [33mkobject[0m: 'ttya6' (000000004798bebd): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251486] [33mkobject[0m: 'ttya6' (000000004798bebd): kobject_uevent_env
+[32m[    1.251510] [33mkobject[0m: 'ttya6' (000000004798bebd): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251534] [33mkobject[0m: 'ttya6' (000000004798bebd): kobject_uevent_env
+[32m[    1.251561] [33mkobject[0m: 'ttya6' (000000004798bebd): fill_kobj_path: path = '/devices/virtual/tty/ttya6'
+[32m[    1.251615] [33mkobject[0m: 'ttya7' (00000000e35d264f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251644] [33mkobject[0m: 'ttya7' (00000000e35d264f): kobject_uevent_env
+[32m[    1.251663] [33mkobject[0m: 'ttya7' (00000000e35d264f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251684] [33mkobject[0m: 'ttya7' (00000000e35d264f): kobject_uevent_env
+[32m[    1.251707] [33mkobject[0m: 'ttya7' (00000000e35d264f): fill_kobj_path: path = '/devices/virtual/tty/ttya7'
+[32m[    1.251768] [33mkobject[0m: 'ttya8' (000000008618385f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251807] [33mkobject[0m: 'ttya8' (000000008618385f): kobject_uevent_env
+[32m[    1.251826] [33mkobject[0m: 'ttya8' (000000008618385f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.251849] [33mkobject[0m: 'ttya8' (000000008618385f): kobject_uevent_env
+[32m[    1.251883] [33mkobject[0m: 'ttya8' (000000008618385f): fill_kobj_path: path = '/devices/virtual/tty/ttya8'
+[32m[    1.251950] [33mkobject[0m: 'ttya9' (000000009cb64646): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.251993] [33mkobject[0m: 'ttya9' (000000009cb64646): kobject_uevent_env
+[32m[    1.252012] [33mkobject[0m: 'ttya9' (000000009cb64646): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.252037] [33mkobject[0m: 'ttya9' (000000009cb64646): kobject_uevent_env
+[32m[    1.252062] [33mkobject[0m: 'ttya9' (000000009cb64646): fill_kobj_path: path = '/devices/virtual/tty/ttya9'
+[32m[    1.253939] [33mkobject[0m: 'ttyaa' (000000008519fb8b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.254003] [33mkobject[0m: 'ttyaa' (000000008519fb8b): kobject_uevent_env
+[32m[    1.254024] [33mkobject[0m: 'ttyaa' (000000008519fb8b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.254049] [33mkobject[0m: 'ttyaa' (000000008519fb8b): kobject_uevent_env
+[32m[    1.254091] [33mkobject[0m: 'ttyaa' (000000008519fb8b): fill_kobj_path: path = '/devices/virtual/tty/ttyaa'
+[32m[    1.254153] [33mkobject[0m: 'ttyab' (00000000dadd82f3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.254196] [33mkobject[0m: 'ttyab' (00000000dadd82f3): kobject_uevent_env
+[32m[    1.254215] [33mkobject[0m: 'ttyab' (00000000dadd82f3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.254236] [33mkobject[0m: 'ttyab' (00000000dadd82f3): kobject_uevent_env
+[32m[    1.254261] [33mkobject[0m: 'ttyab' (00000000dadd82f3): fill_kobj_path: path = '/devices/virtual/tty/ttyab'
+[32m[    1.254305] [33mkobject[0m: 'ttyac' (000000008e8a3455): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.254331] [33mkobject[0m: 'ttyac' (000000008e8a3455): kobject_uevent_env
+[32m[    1.254350] [33mkobject[0m: 'ttyac' (000000008e8a3455): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.254370] [33mkobject[0m: 'ttyac' (000000008e8a3455): kobject_uevent_env
+[32m[    1.254399] [33mkobject[0m: 'ttyac' (000000008e8a3455): fill_kobj_path: path = '/devices/virtual/tty/ttyac'
+[32m[    1.254482] [33mkobject[0m: 'ttyad' (000000001fccb872): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.254523] [33mkobject[0m: 'ttyad' (000000001fccb872): kobject_uevent_env
+[32m[    1.254542] [33mkobject[0m: 'ttyad' (000000001fccb872): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.254564] [33mkobject[0m: 'ttyad' (000000001fccb872): kobject_uevent_env
+[32m[    1.254589] [33mkobject[0m: 'ttyad' (000000001fccb872): fill_kobj_path: path = '/devices/virtual/tty/ttyad'
+[32m[    1.254637] [33mkobject[0m: 'ttyae' (0000000085baa255): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.254673] [33mkobject[0m: 'ttyae' (0000000085baa255): kobject_uevent_env
+[32m[    1.254692] [33mkobject[0m: 'ttyae' (0000000085baa255): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.254721] [33mkobject[0m: 'ttyae' (0000000085baa255): kobject_uevent_env
+[32m[    1.254746] [33mkobject[0m: 'ttyae' (0000000085baa255): fill_kobj_path: path = '/devices/virtual/tty/ttyae'
+[32m[    1.274079] [33mkobject[0m: 'ttyaf' (000000006329a048): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.274209] [33mkobject[0m: 'ttyaf' (000000006329a048): kobject_uevent_env
+[32m[    1.274254] [33mkobject[0m: 'ttyaf' (000000006329a048): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.274290] [33mkobject[0m: 'ttyaf' (000000006329a048): kobject_uevent_env
+[32m[    1.274323] [33mkobject[0m: 'ttyaf' (000000006329a048): fill_kobj_path: path = '/devices/virtual/tty/ttyaf'
+[32m[    1.274400] [33mkobject[0m: 'ttyb0' (00000000abdaafaa): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.274432] [33mkobject[0m: 'ttyb0' (00000000abdaafaa): kobject_uevent_env
+[32m[    1.274452] [33mkobject[0m: 'ttyb0' (00000000abdaafaa): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.274473] [33mkobject[0m: 'ttyb0' (00000000abdaafaa): kobject_uevent_env
+[32m[    1.274496] [33mkobject[0m: 'ttyb0' (00000000abdaafaa): fill_kobj_path: path = '/devices/virtual/tty/ttyb0'
+[32m[    1.274541] [33mkobject[0m: 'ttyb1' (000000006eb3de31): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.274571] [33mkobject[0m: 'ttyb1' (000000006eb3de31): kobject_uevent_env
+[32m[    1.274590] [33mkobject[0m: 'ttyb1' (000000006eb3de31): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.274612] [33mkobject[0m: 'ttyb1' (000000006eb3de31): kobject_uevent_env
+[32m[    1.274635] [33mkobject[0m: 'ttyb1' (000000006eb3de31): fill_kobj_path: path = '/devices/virtual/tty/ttyb1'
+[32m[    1.274677] [33mkobject[0m: 'ttyb2' (00000000816a492a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.274704] [33mkobject[0m: 'ttyb2' (00000000816a492a): kobject_uevent_env
+[32m[    1.274722] [33mkobject[0m: 'ttyb2' (00000000816a492a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.274744] [33mkobject[0m: 'ttyb2' (00000000816a492a): kobject_uevent_env
+[32m[    1.274770] [33mkobject[0m: 'ttyb2' (00000000816a492a): fill_kobj_path: path = '/devices/virtual/tty/ttyb2'
+[32m[    1.274822] [33mkobject[0m: 'ttyb3' (0000000020e8825a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.274853] [33mkobject[0m: 'ttyb3' (0000000020e8825a): kobject_uevent_env
+[32m[    1.274871] [33mkobject[0m: 'ttyb3' (0000000020e8825a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.274895] [33mkobject[0m: 'ttyb3' (0000000020e8825a): kobject_uevent_env
+[32m[    1.274926] [33mkobject[0m: 'ttyb3' (0000000020e8825a): fill_kobj_path: path = '/devices/virtual/tty/ttyb3'
+[32m[    1.274987] [33mkobject[0m: 'ttyb4' (00000000f99c284a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275034] [33mkobject[0m: 'ttyb4' (00000000f99c284a): kobject_uevent_env
+[32m[    1.275060] [33mkobject[0m: 'ttyb4' (00000000f99c284a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275086] [33mkobject[0m: 'ttyb4' (00000000f99c284a): kobject_uevent_env
+[32m[    1.275111] [33mkobject[0m: 'ttyb4' (00000000f99c284a): fill_kobj_path: path = '/devices/virtual/tty/ttyb4'
+[32m[    1.275155] [33mkobject[0m: 'ttyb5' (0000000015849f3c): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275182] [33mkobject[0m: 'ttyb5' (0000000015849f3c): kobject_uevent_env
+[32m[    1.275200] [33mkobject[0m: 'ttyb5' (0000000015849f3c): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275223] [33mkobject[0m: 'ttyb5' (0000000015849f3c): kobject_uevent_env
+[32m[    1.275247] [33mkobject[0m: 'ttyb5' (0000000015849f3c): fill_kobj_path: path = '/devices/virtual/tty/ttyb5'
+[32m[    1.275289] [33mkobject[0m: 'ttyb6' (000000001e160747): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275331] [33mkobject[0m: 'ttyb6' (000000001e160747): kobject_uevent_env
+[32m[    1.275351] [33mkobject[0m: 'ttyb6' (000000001e160747): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275373] [33mkobject[0m: 'ttyb6' (000000001e160747): kobject_uevent_env
+[32m[    1.275417] [33mkobject[0m: 'ttyb6' (000000001e160747): fill_kobj_path: path = '/devices/virtual/tty/ttyb6'
+[32m[    1.275466] [33mkobject[0m: 'ttyb7' (0000000052664679): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275495] [33mkobject[0m: 'ttyb7' (0000000052664679): kobject_uevent_env
+[32m[    1.275523] [33mkobject[0m: 'ttyb7' (0000000052664679): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275566] [33mkobject[0m: 'ttyb7' (0000000052664679): kobject_uevent_env
+[32m[    1.275598] [33mkobject[0m: 'ttyb7' (0000000052664679): fill_kobj_path: path = '/devices/virtual/tty/ttyb7'
+[32m[    1.275656] [33mkobject[0m: 'ttyb8' (000000002b545687): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275694] [33mkobject[0m: 'ttyb8' (000000002b545687): kobject_uevent_env
+[32m[    1.275714] [33mkobject[0m: 'ttyb8' (000000002b545687): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275739] [33mkobject[0m: 'ttyb8' (000000002b545687): kobject_uevent_env
+[32m[    1.275763] [33mkobject[0m: 'ttyb8' (000000002b545687): fill_kobj_path: path = '/devices/virtual/tty/ttyb8'
+[32m[    1.275832] [33mkobject[0m: 'ttyb9' (00000000be01881a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.275862] [33mkobject[0m: 'ttyb9' (00000000be01881a): kobject_uevent_env
+[32m[    1.275881] [33mkobject[0m: 'ttyb9' (00000000be01881a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.275903] [33mkobject[0m: 'ttyb9' (00000000be01881a): kobject_uevent_env
+[32m[    1.275926] [33mkobject[0m: 'ttyb9' (00000000be01881a): fill_kobj_path: path = '/devices/virtual/tty/ttyb9'
+[32m[    1.275991] [33mkobject[0m: 'ttyba' (0000000054c3be53): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.276026] [33mkobject[0m: 'ttyba' (0000000054c3be53): kobject_uevent_env
+[32m[    1.276048] [33mkobject[0m: 'ttyba' (0000000054c3be53): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.276079] [33mkobject[0m: 'ttyba' (0000000054c3be53): kobject_uevent_env
+[32m[    1.300624] [33mkobject[0m: 'ttyba' (0000000054c3be53): fill_kobj_path: path = '/devices/virtual/tty/ttyba'
+[32m[    1.300749] [33mkobject[0m: 'ttybb' (0000000026e701b2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.300785] [33mkobject[0m: 'ttybb' (0000000026e701b2): kobject_uevent_env
+[32m[    1.300804] [33mkobject[0m: 'ttybb' (0000000026e701b2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.300849] [33mkobject[0m: 'ttybb' (0000000026e701b2): kobject_uevent_env
+[32m[    1.300874] [33mkobject[0m: 'ttybb' (0000000026e701b2): fill_kobj_path: path = '/devices/virtual/tty/ttybb'
+[32m[    1.300917] [33mkobject[0m: 'ttybc' (0000000013a9c3a1): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.300942] [33mkobject[0m: 'ttybc' (0000000013a9c3a1): kobject_uevent_env
+[32m[    1.300976] [33mkobject[0m: 'ttybc' (0000000013a9c3a1): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301000] [33mkobject[0m: 'ttybc' (0000000013a9c3a1): kobject_uevent_env
+[32m[    1.301023] [33mkobject[0m: 'ttybc' (0000000013a9c3a1): fill_kobj_path: path = '/devices/virtual/tty/ttybc'
+[32m[    1.301082] [33mkobject[0m: 'ttybd' (000000001fb0e336): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301108] [33mkobject[0m: 'ttybd' (000000001fb0e336): kobject_uevent_env
+[32m[    1.301126] [33mkobject[0m: 'ttybd' (000000001fb0e336): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301146] [33mkobject[0m: 'ttybd' (000000001fb0e336): kobject_uevent_env
+[32m[    1.301169] [33mkobject[0m: 'ttybd' (000000001fb0e336): fill_kobj_path: path = '/devices/virtual/tty/ttybd'
+[32m[    1.301209] [33mkobject[0m: 'ttybe' (000000007fb9cd42): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301233] [33mkobject[0m: 'ttybe' (000000007fb9cd42): kobject_uevent_env
+[32m[    1.301250] [33mkobject[0m: 'ttybe' (000000007fb9cd42): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301269] [33mkobject[0m: 'ttybe' (000000007fb9cd42): kobject_uevent_env
+[32m[    1.301291] [33mkobject[0m: 'ttybe' (000000007fb9cd42): fill_kobj_path: path = '/devices/virtual/tty/ttybe'
+[32m[    1.301330] [33mkobject[0m: 'ttybf' (00000000641ba36b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301353] [33mkobject[0m: 'ttybf' (00000000641ba36b): kobject_uevent_env
+[32m[    1.301371] [33mkobject[0m: 'ttybf' (00000000641ba36b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301391] [33mkobject[0m: 'ttybf' (00000000641ba36b): kobject_uevent_env
+[32m[    1.301412] [33mkobject[0m: 'ttybf' (00000000641ba36b): fill_kobj_path: path = '/devices/virtual/tty/ttybf'
+[32m[    1.301458] [33mkobject[0m: 'ttyc0' (0000000008dadbe6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301482] [33mkobject[0m: 'ttyc0' (0000000008dadbe6): kobject_uevent_env
+[32m[    1.301512] [33mkobject[0m: 'ttyc0' (0000000008dadbe6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301556] [33mkobject[0m: 'ttyc0' (0000000008dadbe6): kobject_uevent_env
+[32m[    1.301591] [33mkobject[0m: 'ttyc0' (0000000008dadbe6): fill_kobj_path: path = '/devices/virtual/tty/ttyc0'
+[32m[    1.301634] [33mkobject[0m: 'ttyc1' (0000000035002440): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301659] [33mkobject[0m: 'ttyc1' (0000000035002440): kobject_uevent_env
+[32m[    1.301678] [33mkobject[0m: 'ttyc1' (0000000035002440): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301698] [33mkobject[0m: 'ttyc1' (0000000035002440): kobject_uevent_env
+[32m[    1.301720] [33mkobject[0m: 'ttyc1' (0000000035002440): fill_kobj_path: path = '/devices/virtual/tty/ttyc1'
+[32m[    1.301761] [33mkobject[0m: 'ttyc2' (00000000a377364a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301784] [33mkobject[0m: 'ttyc2' (00000000a377364a): kobject_uevent_env
+[32m[    1.301802] [33mkobject[0m: 'ttyc2' (00000000a377364a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301822] [33mkobject[0m: 'ttyc2' (00000000a377364a): kobject_uevent_env
+[32m[    1.301843] [33mkobject[0m: 'ttyc2' (00000000a377364a): fill_kobj_path: path = '/devices/virtual/tty/ttyc2'
+[32m[    1.301882] [33mkobject[0m: 'ttyc3' (00000000f9482962): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.301904] [33mkobject[0m: 'ttyc3' (00000000f9482962): kobject_uevent_env
+[32m[    1.301921] [33mkobject[0m: 'ttyc3' (00000000f9482962): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.301940] [33mkobject[0m: 'ttyc3' (00000000f9482962): kobject_uevent_env
+[32m[    1.301979] [33mkobject[0m: 'ttyc3' (00000000f9482962): fill_kobj_path: path = '/devices/virtual/tty/ttyc3'
+[32m[    1.302021] [33mkobject[0m: 'ttyc4' (00000000a0cedfe3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302045] [33mkobject[0m: 'ttyc4' (00000000a0cedfe3): kobject_uevent_env
+[32m[    1.302062] [33mkobject[0m: 'ttyc4' (00000000a0cedfe3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302082] [33mkobject[0m: 'ttyc4' (00000000a0cedfe3): kobject_uevent_env
+[32m[    1.302103] [33mkobject[0m: 'ttyc4' (00000000a0cedfe3): fill_kobj_path: path = '/devices/virtual/tty/ttyc4'
+[32m[    1.302141] [33mkobject[0m: 'ttyc5' (00000000d28798a7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302164] [33mkobject[0m: 'ttyc5' (00000000d28798a7): kobject_uevent_env
+[32m[    1.302181] [33mkobject[0m: 'ttyc5' (00000000d28798a7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302202] [33mkobject[0m: 'ttyc5' (00000000d28798a7): kobject_uevent_env
+[32m[    1.302223] [33mkobject[0m: 'ttyc5' (00000000d28798a7): fill_kobj_path: path = '/devices/virtual/tty/ttyc5'
+[32m[    1.302262] [33mkobject[0m: 'ttyc6' (000000004566cbd8): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302285] [33mkobject[0m: 'ttyc6' (000000004566cbd8): kobject_uevent_env
+[32m[    1.302302] [33mkobject[0m: 'ttyc6' (000000004566cbd8): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302321] [33mkobject[0m: 'ttyc6' (000000004566cbd8): kobject_uevent_env
+[32m[    1.302343] [33mkobject[0m: 'ttyc6' (000000004566cbd8): fill_kobj_path: path = '/devices/virtual/tty/ttyc6'
+[32m[    1.302381] [33mkobject[0m: 'ttyc7' (000000007687d849): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302404] [33mkobject[0m: 'ttyc7' (000000007687d849): kobject_uevent_env
+[32m[    1.302420] [33mkobject[0m: 'ttyc7' (000000007687d849): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302440] [33mkobject[0m: 'ttyc7' (000000007687d849): kobject_uevent_env
+[32m[    1.302461] [33mkobject[0m: 'ttyc7' (000000007687d849): fill_kobj_path: path = '/devices/virtual/tty/ttyc7'
+[32m[    1.302505] [33mkobject[0m: 'ttyc8' (00000000d99730dc): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302530] [33mkobject[0m: 'ttyc8' (00000000d99730dc): kobject_uevent_env
+[32m[    1.302547] [33mkobject[0m: 'ttyc8' (00000000d99730dc): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302566] [33mkobject[0m: 'ttyc8' (00000000d99730dc): kobject_uevent_env
+[32m[    1.302588] [33mkobject[0m: 'ttyc8' (00000000d99730dc): fill_kobj_path: path = '/devices/virtual/tty/ttyc8'
+[32m[    1.302626] [33mkobject[0m: 'ttyc9' (0000000092f2ff8e): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302649] [33mkobject[0m: 'ttyc9' (0000000092f2ff8e): kobject_uevent_env
+[32m[    1.302666] [33mkobject[0m: 'ttyc9' (0000000092f2ff8e): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302686] [33mkobject[0m: 'ttyc9' (0000000092f2ff8e): kobject_uevent_env
+[32m[    1.302707] [33mkobject[0m: 'ttyc9' (0000000092f2ff8e): fill_kobj_path: path = '/devices/virtual/tty/ttyc9'
+[32m[    1.302745] [33mkobject[0m: 'ttyca' (00000000661f401f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302769] [33mkobject[0m: 'ttyca' (00000000661f401f): kobject_uevent_env
+[32m[    1.302786] [33mkobject[0m: 'ttyca' (00000000661f401f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302806] [33mkobject[0m: 'ttyca' (00000000661f401f): kobject_uevent_env
+[32m[    1.302827] [33mkobject[0m: 'ttyca' (00000000661f401f): fill_kobj_path: path = '/devices/virtual/tty/ttyca'
+[32m[    1.302865] [33mkobject[0m: 'ttycb' (000000007ff6f13a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.302888] [33mkobject[0m: 'ttycb' (000000007ff6f13a): kobject_uevent_env
+[32m[    1.302905] [33mkobject[0m: 'ttycb' (000000007ff6f13a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.302924] [33mkobject[0m: 'ttycb' (000000007ff6f13a): kobject_uevent_env
+[32m[    1.302946] [33mkobject[0m: 'ttycb' (000000007ff6f13a): fill_kobj_path: path = '/devices/virtual/tty/ttycb'
+[32m[    1.302997] [33mkobject[0m: 'ttycc' (000000007b8be7dc): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.303021] [33mkobject[0m: 'ttycc' (000000007b8be7dc): kobject_uevent_env
+[32m[    1.303038] [33mkobject[0m: 'ttycc' (000000007b8be7dc): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.303058] [33mkobject[0m: 'ttycc' (000000007b8be7dc): kobject_uevent_env
+[32m[    1.303080] [33mkobject[0m: 'ttycc' (000000007b8be7dc): fill_kobj_path: path = '/devices/virtual/tty/ttycc'
+[32m[    1.303124] [33mkobject[0m: 'ttycd' (00000000bd5e7abe): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.330016] [33mkobject[0m: 'ttycd' (00000000bd5e7abe): kobject_uevent_env
+[32m[    1.330055] [33mkobject[0m: 'ttycd' (00000000bd5e7abe): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.330085] [33mkobject[0m: 'ttycd' (00000000bd5e7abe): kobject_uevent_env
+[32m[    1.330117] [33mkobject[0m: 'ttycd' (00000000bd5e7abe): fill_kobj_path: path = '/devices/virtual/tty/ttycd'
+[32m[    1.330191] [33mkobject[0m: 'ttyce' (00000000100f7789): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331181] [33mkobject[0m: 'ttyce' (00000000100f7789): kobject_uevent_env
+[32m[    1.331206] [33mkobject[0m: 'ttyce' (00000000100f7789): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331229] [33mkobject[0m: 'ttyce' (00000000100f7789): kobject_uevent_env
+[32m[    1.331257] [33mkobject[0m: 'ttyce' (00000000100f7789): fill_kobj_path: path = '/devices/virtual/tty/ttyce'
+[32m[    1.331305] [33mkobject[0m: 'ttycf' (00000000cb15263f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331330] [33mkobject[0m: 'ttycf' (00000000cb15263f): kobject_uevent_env
+[32m[    1.331348] [33mkobject[0m: 'ttycf' (00000000cb15263f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331368] [33mkobject[0m: 'ttycf' (00000000cb15263f): kobject_uevent_env
+[32m[    1.331390] [33mkobject[0m: 'ttycf' (00000000cb15263f): fill_kobj_path: path = '/devices/virtual/tty/ttycf'
+[32m[    1.331443] [33mkobject[0m: 'ttyd0' (00000000b778ba82): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331468] [33mkobject[0m: 'ttyd0' (00000000b778ba82): kobject_uevent_env
+[32m[    1.331485] [33mkobject[0m: 'ttyd0' (00000000b778ba82): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331504] [33mkobject[0m: 'ttyd0' (00000000b778ba82): kobject_uevent_env
+[32m[    1.331526] [33mkobject[0m: 'ttyd0' (00000000b778ba82): fill_kobj_path: path = '/devices/virtual/tty/ttyd0'
+[32m[    1.331565] [33mkobject[0m: 'ttyd1' (0000000053f3c356): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331589] [33mkobject[0m: 'ttyd1' (0000000053f3c356): kobject_uevent_env
+[32m[    1.331605] [33mkobject[0m: 'ttyd1' (0000000053f3c356): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331625] [33mkobject[0m: 'ttyd1' (0000000053f3c356): kobject_uevent_env
+[32m[    1.331646] [33mkobject[0m: 'ttyd1' (0000000053f3c356): fill_kobj_path: path = '/devices/virtual/tty/ttyd1'
+[32m[    1.331684] [33mkobject[0m: 'ttyd2' (00000000944e0a6a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331707] [33mkobject[0m: 'ttyd2' (00000000944e0a6a): kobject_uevent_env
+[32m[    1.331724] [33mkobject[0m: 'ttyd2' (00000000944e0a6a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331743] [33mkobject[0m: 'ttyd2' (00000000944e0a6a): kobject_uevent_env
+[32m[    1.331764] [33mkobject[0m: 'ttyd2' (00000000944e0a6a): fill_kobj_path: path = '/devices/virtual/tty/ttyd2'
+[32m[    1.331803] [33mkobject[0m: 'ttyd3' (00000000120efd0b): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.331827] [33mkobject[0m: 'ttyd3' (00000000120efd0b): kobject_uevent_env
+[32m[    1.331844] [33mkobject[0m: 'ttyd3' (00000000120efd0b): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.331863] [33mkobject[0m: 'ttyd3' (00000000120efd0b): kobject_uevent_env
+[32m[    1.331894] [33mkobject[0m: 'ttyd3' (00000000120efd0b): fill_kobj_path: path = '/devices/virtual/tty/ttyd3'
+[32m[    1.331988] [33mkobject[0m: 'ttyd4' (000000009678ab2a): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.332021] [33mkobject[0m: 'ttyd4' (000000009678ab2a): kobject_uevent_env
+[32m[    1.333234] [33mkobject[0m: 'ttyd4' (000000009678ab2a): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333265] [33mkobject[0m: 'ttyd4' (000000009678ab2a): kobject_uevent_env
+[32m[    1.333292] [33mkobject[0m: 'ttyd4' (000000009678ab2a): fill_kobj_path: path = '/devices/virtual/tty/ttyd4'
+[32m[    1.333340] [33mkobject[0m: 'ttyd5' (00000000d6265cd6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333367] [33mkobject[0m: 'ttyd5' (00000000d6265cd6): kobject_uevent_env
+[32m[    1.333384] [33mkobject[0m: 'ttyd5' (00000000d6265cd6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333404] [33mkobject[0m: 'ttyd5' (00000000d6265cd6): kobject_uevent_env
+[32m[    1.333426] [33mkobject[0m: 'ttyd5' (00000000d6265cd6): fill_kobj_path: path = '/devices/virtual/tty/ttyd5'
+[32m[    1.333465] [33mkobject[0m: 'ttyd6' (000000003bcfd494): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333488] [33mkobject[0m: 'ttyd6' (000000003bcfd494): kobject_uevent_env
+[32m[    1.333505] [33mkobject[0m: 'ttyd6' (000000003bcfd494): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333525] [33mkobject[0m: 'ttyd6' (000000003bcfd494): kobject_uevent_env
+[32m[    1.333546] [33mkobject[0m: 'ttyd6' (000000003bcfd494): fill_kobj_path: path = '/devices/virtual/tty/ttyd6'
+[32m[    1.333585] [33mkobject[0m: 'ttyd7' (0000000013e59fa3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333608] [33mkobject[0m: 'ttyd7' (0000000013e59fa3): kobject_uevent_env
+[32m[    1.333625] [33mkobject[0m: 'ttyd7' (0000000013e59fa3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333644] [33mkobject[0m: 'ttyd7' (0000000013e59fa3): kobject_uevent_env
+[32m[    1.333665] [33mkobject[0m: 'ttyd7' (0000000013e59fa3): fill_kobj_path: path = '/devices/virtual/tty/ttyd7'
+[32m[    1.333711] [33mkobject[0m: 'ttyd8' (00000000b5ebaa9f): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333736] [33mkobject[0m: 'ttyd8' (00000000b5ebaa9f): kobject_uevent_env
+[32m[    1.333753] [33mkobject[0m: 'ttyd8' (00000000b5ebaa9f): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333773] [33mkobject[0m: 'ttyd8' (00000000b5ebaa9f): kobject_uevent_env
+[32m[    1.333795] [33mkobject[0m: 'ttyd8' (00000000b5ebaa9f): fill_kobj_path: path = '/devices/virtual/tty/ttyd8'
+[32m[    1.333833] [33mkobject[0m: 'ttyd9' (000000007d699ee0): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333856] [33mkobject[0m: 'ttyd9' (000000007d699ee0): kobject_uevent_env
+[32m[    1.333873] [33mkobject[0m: 'ttyd9' (000000007d699ee0): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.333892] [33mkobject[0m: 'ttyd9' (000000007d699ee0): kobject_uevent_env
+[32m[    1.333913] [33mkobject[0m: 'ttyd9' (000000007d699ee0): fill_kobj_path: path = '/devices/virtual/tty/ttyd9'
+[32m[    1.333951] [33mkobject[0m: 'ttyda' (00000000c656dee3): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.333991] [33mkobject[0m: 'ttyda' (00000000c656dee3): kobject_uevent_env
+[32m[    1.334008] [33mkobject[0m: 'ttyda' (00000000c656dee3): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334028] [33mkobject[0m: 'ttyda' (00000000c656dee3): kobject_uevent_env
+[32m[    1.334049] [33mkobject[0m: 'ttyda' (00000000c656dee3): fill_kobj_path: path = '/devices/virtual/tty/ttyda'
+[32m[    1.334088] [33mkobject[0m: 'ttydb' (0000000057f54769): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334111] [33mkobject[0m: 'ttydb' (0000000057f54769): kobject_uevent_env
+[32m[    1.334127] [33mkobject[0m: 'ttydb' (0000000057f54769): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334147] [33mkobject[0m: 'ttydb' (0000000057f54769): kobject_uevent_env
+[32m[    1.334170] [33mkobject[0m: 'ttydb' (0000000057f54769): fill_kobj_path: path = '/devices/virtual/tty/ttydb'
+[32m[    1.334209] [33mkobject[0m: 'ttydc' (00000000be06de6d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334232] [33mkobject[0m: 'ttydc' (00000000be06de6d): kobject_uevent_env
+[32m[    1.334249] [33mkobject[0m: 'ttydc' (00000000be06de6d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334269] [33mkobject[0m: 'ttydc' (00000000be06de6d): kobject_uevent_env
+[32m[    1.334290] [33mkobject[0m: 'ttydc' (00000000be06de6d): fill_kobj_path: path = '/devices/virtual/tty/ttydc'
+[32m[    1.334347] [33mkobject[0m: 'ttydd' (00000000351e22ac): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334374] [33mkobject[0m: 'ttydd' (00000000351e22ac): kobject_uevent_env
+[32m[    1.334392] [33mkobject[0m: 'ttydd' (00000000351e22ac): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334412] [33mkobject[0m: 'ttydd' (00000000351e22ac): kobject_uevent_env
+[32m[    1.334435] [33mkobject[0m: 'ttydd' (00000000351e22ac): fill_kobj_path: path = '/devices/virtual/tty/ttydd'
+[32m[    1.334474] [33mkobject[0m: 'ttyde' (000000006b7fa1a9): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334498] [33mkobject[0m: 'ttyde' (000000006b7fa1a9): kobject_uevent_env
+[32m[    1.334515] [33mkobject[0m: 'ttyde' (000000006b7fa1a9): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334534] [33mkobject[0m: 'ttyde' (000000006b7fa1a9): kobject_uevent_env
+[32m[    1.334556] [33mkobject[0m: 'ttyde' (000000006b7fa1a9): fill_kobj_path: path = '/devices/virtual/tty/ttyde'
+[32m[    1.334594] [33mkobject[0m: 'ttydf' (00000000521d3638): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334618] [33mkobject[0m: 'ttydf' (00000000521d3638): kobject_uevent_env
+[32m[    1.334634] [33mkobject[0m: 'ttydf' (00000000521d3638): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334654] [33mkobject[0m: 'ttydf' (00000000521d3638): kobject_uevent_env
+[32m[    1.334675] [33mkobject[0m: 'ttydf' (00000000521d3638): fill_kobj_path: path = '/devices/virtual/tty/ttydf'
+[32m[    1.334719] [33mkobject[0m: 'ttye0' (0000000021da96f2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334743] [33mkobject[0m: 'ttye0' (0000000021da96f2): kobject_uevent_env
+[32m[    1.334760] [33mkobject[0m: 'ttye0' (0000000021da96f2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334779] [33mkobject[0m: 'ttye0' (0000000021da96f2): kobject_uevent_env
+[32m[    1.334801] [33mkobject[0m: 'ttye0' (0000000021da96f2): fill_kobj_path: path = '/devices/virtual/tty/ttye0'
+[32m[    1.334839] [33mkobject[0m: 'ttye1' (000000006662c725): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334862] [33mkobject[0m: 'ttye1' (000000006662c725): kobject_uevent_env
+[32m[    1.334880] [33mkobject[0m: 'ttye1' (000000006662c725): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.334900] [33mkobject[0m: 'ttye1' (000000006662c725): kobject_uevent_env
+[32m[    1.334921] [33mkobject[0m: 'ttye1' (000000006662c725): fill_kobj_path: path = '/devices/virtual/tty/ttye1'
+[32m[    1.334970] [33mkobject[0m: 'ttye2' (0000000082da4703): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.334995] [33mkobject[0m: 'ttye2' (0000000082da4703): kobject_uevent_env
+[32m[    1.335012] [33mkobject[0m: 'ttye2' (0000000082da4703): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.335031] [33mkobject[0m: 'ttye2' (0000000082da4703): kobject_uevent_env
+[32m[    1.335053] [33mkobject[0m: 'ttye2' (0000000082da4703): fill_kobj_path: path = '/devices/virtual/tty/ttye2'
+[32m[    1.335092] [33mkobject[0m: 'ttye3' (00000000f2b131f7): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.335115] [33mkobject[0m: 'ttye3' (00000000f2b131f7): kobject_uevent_env
+[32m[    1.335132] [33mkobject[0m: 'ttye3' (00000000f2b131f7): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.335151] [33mkobject[0m: 'ttye3' (00000000f2b131f7): kobject_uevent_env
+[32m[    1.335173] [33mkobject[0m: 'ttye3' (00000000f2b131f7): fill_kobj_path: path = '/devices/virtual/tty/ttye3'
+[32m[    1.335210] [33mkobject[0m: 'ttye4' (0000000039661881): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.335234] [33mkobject[0m: 'ttye4' (0000000039661881): kobject_uevent_env
+[32m[    1.335252] [33mkobject[0m: 'ttye4' (0000000039661881): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.335272] [33mkobject[0m: 'ttye4' (0000000039661881): kobject_uevent_env
+[32m[    1.335294] [33mkobject[0m: 'ttye4' (0000000039661881): fill_kobj_path: path = '/devices/virtual/tty/ttye4'
+[32m[    1.351055] [33mkobject[0m: 'ttye5' (00000000c0eaf8a2): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.351133] [33mkobject[0m: 'ttye5' (00000000c0eaf8a2): kobject_uevent_env
+[32m[    1.351153] [33mkobject[0m: 'ttye5' (00000000c0eaf8a2): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.351179] [33mkobject[0m: 'ttye5' (00000000c0eaf8a2): kobject_uevent_env
+[32m[    1.351207] [33mkobject[0m: 'ttye5' (00000000c0eaf8a2): fill_kobj_path: path = '/devices/virtual/tty/ttye5'
+[32m[    1.351264] [33mkobject[0m: 'ttye6' (000000000a985165): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.351288] [33mkobject[0m: 'ttye6' (000000000a985165): kobject_uevent_env
+[32m[    1.351305] [33mkobject[0m: 'ttye6' (000000000a985165): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.351325] [33mkobject[0m: 'ttye6' (000000000a985165): kobject_uevent_env
+[32m[    1.351347] [33mkobject[0m: 'ttye6' (000000000a985165): fill_kobj_path: path = '/devices/virtual/tty/ttye6'
+[32m[    1.351386] [33mkobject[0m: 'ttye7' (00000000efbd52b8): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.351410] [33mkobject[0m: 'ttye7' (00000000efbd52b8): kobject_uevent_env
+[32m[    1.351426] [33mkobject[0m: 'ttye7' (00000000efbd52b8): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.351446] [33mkobject[0m: 'ttye7' (00000000efbd52b8): kobject_uevent_env
+[32m[    1.351467] [33mkobject[0m: 'ttye7' (00000000efbd52b8): fill_kobj_path: path = '/devices/virtual/tty/ttye7'
+[32m[    1.353287] [33mkobject[0m: 'ttye8' (00000000ce5ae108): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353320] [33mkobject[0m: 'ttye8' (00000000ce5ae108): kobject_uevent_env
+[32m[    1.353339] [33mkobject[0m: 'ttye8' (00000000ce5ae108): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353360] [33mkobject[0m: 'ttye8' (00000000ce5ae108): kobject_uevent_env
+[32m[    1.353384] [33mkobject[0m: 'ttye8' (00000000ce5ae108): fill_kobj_path: path = '/devices/virtual/tty/ttye8'
+[32m[    1.353426] [33mkobject[0m: 'ttye9' (000000008ca911b4): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353449] [33mkobject[0m: 'ttye9' (000000008ca911b4): kobject_uevent_env
+[32m[    1.353466] [33mkobject[0m: 'ttye9' (000000008ca911b4): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353486] [33mkobject[0m: 'ttye9' (000000008ca911b4): kobject_uevent_env
+[32m[    1.353508] [33mkobject[0m: 'ttye9' (000000008ca911b4): fill_kobj_path: path = '/devices/virtual/tty/ttye9'
+[32m[    1.353549] [33mkobject[0m: 'ttyea' (0000000077af29cd): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353573] [33mkobject[0m: 'ttyea' (0000000077af29cd): kobject_uevent_env
+[32m[    1.353590] [33mkobject[0m: 'ttyea' (0000000077af29cd): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353609] [33mkobject[0m: 'ttyea' (0000000077af29cd): kobject_uevent_env
+[32m[    1.353632] [33mkobject[0m: 'ttyea' (0000000077af29cd): fill_kobj_path: path = '/devices/virtual/tty/ttyea'
+[32m[    1.353671] [33mkobject[0m: 'ttyeb' (00000000e86264b6): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353694] [33mkobject[0m: 'ttyeb' (00000000e86264b6): kobject_uevent_env
+[32m[    1.353711] [33mkobject[0m: 'ttyeb' (00000000e86264b6): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353730] [33mkobject[0m: 'ttyeb' (00000000e86264b6): kobject_uevent_env
+[32m[    1.353751] [33mkobject[0m: 'ttyeb' (00000000e86264b6): fill_kobj_path: path = '/devices/virtual/tty/ttyeb'
+[32m[    1.353790] [33mkobject[0m: 'ttyec' (0000000078a77d3d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353813] [33mkobject[0m: 'ttyec' (0000000078a77d3d): kobject_uevent_env
+[32m[    1.353829] [33mkobject[0m: 'ttyec' (0000000078a77d3d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353849] [33mkobject[0m: 'ttyec' (0000000078a77d3d): kobject_uevent_env
+[32m[    1.353869] [33mkobject[0m: 'ttyec' (0000000078a77d3d): fill_kobj_path: path = '/devices/virtual/tty/ttyec'
+[32m[    1.353913] [33mkobject[0m: 'ttyed' (00000000b32a07b9): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.353937] [33mkobject[0m: 'ttyed' (00000000b32a07b9): kobject_uevent_env
+[32m[    1.353954] [33mkobject[0m: 'ttyed' (00000000b32a07b9): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.353988] [33mkobject[0m: 'ttyed' (00000000b32a07b9): kobject_uevent_env
+[32m[    1.354011] [33mkobject[0m: 'ttyed' (00000000b32a07b9): fill_kobj_path: path = '/devices/virtual/tty/ttyed'
+[32m[    1.354051] [33mkobject[0m: 'ttyee' (00000000a7d45a74): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.354075] [33mkobject[0m: 'ttyee' (00000000a7d45a74): kobject_uevent_env
+[32m[    1.354091] [33mkobject[0m: 'ttyee' (00000000a7d45a74): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.354111] [33mkobject[0m: 'ttyee' (00000000a7d45a74): kobject_uevent_env
+[32m[    1.354132] [33mkobject[0m: 'ttyee' (00000000a7d45a74): fill_kobj_path: path = '/devices/virtual/tty/ttyee'
+[32m[    1.354170] [33mkobject[0m: 'ttyef' (00000000088d39cb): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.354193] [33mkobject[0m: 'ttyef' (00000000088d39cb): kobject_uevent_env
+[32m[    1.354210] [33mkobject[0m: 'ttyef' (00000000088d39cb): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.354230] [33mkobject[0m: 'ttyef' (00000000088d39cb): kobject_uevent_env
+[32m[    1.354251] [33mkobject[0m: 'ttyef' (00000000088d39cb): fill_kobj_path: path = '/devices/virtual/tty/ttyef'
+[32m[    1.354613] [33mkobject[0m: 'ptmx' (0000000088b6f3ff): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.354646] [33mkobject[0m: 'ptmx' (0000000088b6f3ff): kobject_uevent_env
+[32m[    1.354671] [33mkobject[0m: 'ptmx' (0000000088b6f3ff): fill_kobj_path: path = '/devices/virtual/tty/ptmx'
+[32m[    1.354780] [33mSerial[0m: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[32m[    1.355142] [33mkobject[0m: 'serial8250' (000000005aaab560): kobject_add_internal: parent: 'platform', set: 'devices'
+[32m[    1.355183] [33mkobject[0m: 'serial8250' (000000005aaab560): kobject_uevent_env
+[32m[    1.355208] [33mkobject[0m: 'serial8250' (000000005aaab560): fill_kobj_path: path = '/devices/platform/serial8250'
+[32m[    1.355553] [33mkobject[0m: 'serial8250:0' (00000000e491e767): kobject_add_internal: parent: 'serial8250', set: 'devices'
+[32m[    1.355587] [33mkobject[0m: 'serial8250:0' (00000000e491e767): kobject_uevent_env
+[32m[    1.355612] [33mkobject[0m: 'serial8250:0' (00000000e491e767): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0'
+[32m[    1.355735] [33mkobject[0m: 'serial8250:0' (00000000e491e767): kobject_uevent_env
+[32m[    1.355762] [33mkobject[0m: 'serial8250:0' (00000000e491e767): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0'
+[32m[    1.356041] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_add_internal: parent: 'serial8250:0', set: 'devices'
+[32m[    1.356074] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_uevent_env
+[32m[    1.357946] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0'
+[32m[    1.358051] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_uevent_env
+[32m[    1.358080] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0'
+[32m[    1.358607] [33mkobject[0m: 'tty' (00000000ed9dfe2f): kobject_add_internal: parent: 'serial8250:0.0', set: '(null)'
+[32m[    1.358638] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.358664] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_uevent_env
+[32m[    1.358682] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.358711] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_uevent_env
+[32m[    1.358735] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0/tty/ttyS0'
+[32m[    1.358906] [33mkobject[0m: 'serial8250:0.1' (00000000ef8ddd12): kobject_add_internal: parent: 'serial8250:0', set: 'devices'
+[32m[    1.358936] [33mkobject[0m: 'serial8250:0.1' (00000000ef8ddd12): kobject_uevent_env
+[32m[    1.358976] [33mkobject[0m: 'serial8250:0.1' (00000000ef8ddd12): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.1'
+[32m[    1.359022] [33mkobject[0m: 'serial8250:0.1' (00000000ef8ddd12): kobject_uevent_env
+[32m[    1.359047] [33mkobject[0m: 'serial8250:0.1' (00000000ef8ddd12): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.1'
+[32m[    1.359124] [33mkobject[0m: 'tty' (00000000b3b2b07c): kobject_add_internal: parent: 'serial8250:0.1', set: '(null)'
+[32m[    1.359149] [33mkobject[0m: 'ttyS1' (00000000a9dfe3fe): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.359172] [33mkobject[0m: 'ttyS1' (00000000a9dfe3fe): kobject_uevent_env
+[32m[    1.359189] [33mkobject[0m: 'ttyS1' (00000000a9dfe3fe): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.359216] [33mkobject[0m: 'ttyS1' (00000000a9dfe3fe): kobject_uevent_env
+[32m[    1.359239] [33mkobject[0m: 'ttyS1' (00000000a9dfe3fe): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.1/tty/ttyS1'
+[32m[    1.359288] [33mkobject[0m: 'serial8250:0.2' (0000000073581b20): kobject_add_internal: parent: 'serial8250:0', set: 'devices'
+[32m[    1.359314] [33mkobject[0m: 'serial8250:0.2' (0000000073581b20): kobject_uevent_env
+[32m[    1.359336] [33mkobject[0m: 'serial8250:0.2' (0000000073581b20): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.2'
+[32m[    1.359376] [33mkobject[0m: 'serial8250:0.2' (0000000073581b20): kobject_uevent_env
+[32m[    1.359399] [33mkobject[0m: 'serial8250:0.2' (0000000073581b20): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.2'
+[32m[    1.359459] [33mkobject[0m: 'tty' (00000000ec130005): kobject_add_internal: parent: 'serial8250:0.2', set: '(null)'
+[32m[    1.359483] [33mkobject[0m: 'ttyS2' (00000000e4451a81): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.359506] [33mkobject[0m: 'ttyS2' (00000000e4451a81): kobject_uevent_env
+[32m[    1.359523] [33mkobject[0m: 'ttyS2' (00000000e4451a81): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.359548] [33mkobject[0m: 'ttyS2' (00000000e4451a81): kobject_uevent_env
+[32m[    1.359570] [33mkobject[0m: 'ttyS2' (00000000e4451a81): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.2/tty/ttyS2'
+[32m[    1.359616] [33mkobject[0m: 'serial8250:0.3' (00000000aa27b958): kobject_add_internal: parent: 'serial8250:0', set: 'devices'
+[32m[    1.359642] [33mkobject[0m: 'serial8250:0.3' (00000000aa27b958): kobject_uevent_env
+[32m[    1.359663] [33mkobject[0m: 'serial8250:0.3' (00000000aa27b958): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.3'
+[32m[    1.359703] [33mkobject[0m: 'serial8250:0.3' (00000000aa27b958): kobject_uevent_env
+[32m[    1.359726] [33mkobject[0m: 'serial8250:0.3' (00000000aa27b958): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.3'
+[32m[    1.359792] [33mkobject[0m: 'tty' (00000000c21f89c3): kobject_add_internal: parent: 'serial8250:0.3', set: '(null)'
+[32m[    1.359816] [33mkobject[0m: 'ttyS3' (0000000088b3f2ca): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.359839] [33mkobject[0m: 'ttyS3' (0000000088b3f2ca): kobject_uevent_env
+[32m[    1.359856] [33mkobject[0m: 'ttyS3' (0000000088b3f2ca): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.359881] [33mkobject[0m: 'ttyS3' (0000000088b3f2ca): kobject_uevent_env
+[32m[    1.359912] [33mkobject[0m: 'ttyS3' (0000000088b3f2ca): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.3/tty/ttyS3'
+[32m[    1.360005] [33mkobject[0m: 'serial8250' (000000007aa3158c): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.362001] [33mkobject[0m: 'serial8250' (000000005aaab560): kobject_uevent_env
+[32m[    1.362040] [33mkobject[0m: 'serial8250' (000000005aaab560): fill_kobj_path: path = '/devices/platform/serial8250'
+[32m[    1.362099] [33mkobject[0m: 'serial8250' (000000007aa3158c): kobject_uevent_env
+[32m[    1.362125] [33mkobject[0m: 'serial8250' (000000007aa3158c): fill_kobj_path: path = '/bus/platform/drivers/serial8250'
+[32m[    1.362205] [33mkobject[0m: 'of_serial' (000000001c0280f2): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.398274] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_uevent_env
+[32m[    1.398368] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0/tty/ttyS0'
+[32m[    1.398624] [33mkobject[0m: 'tty' (00000000ed9dfe2f): kobject_cleanup, parent 0000000000000000
+[32m[    1.398699] [33mkobject[0m: 'tty' (00000000ed9dfe2f): calling ktype release
+[32m[    1.398768] [33mkobject[0m: 'tty': free name
+[32m[    1.413301] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): kobject_cleanup, parent 0000000000000000
+[32m[    1.413379] [33mkobject[0m: 'ttyS0' (00000000bbef3c8d): calling ktype release
+[32m[    1.413483] [33mkobject[0m: 'ttyS0': free name
+[32m[    1.413668] [33mkobject[0m: '(null)' (00000000abdaf432): kobject_cleanup, parent 0000000000000000
+[32m[    1.413695] [33mkobject[0m: '(null)' (00000000abdaf432): calling ktype release
+[32m[    1.413926] [33mprintk[0m: console [ttyS0] disabled
+[32m[    1.414578] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_uevent_env
+[32m[    1.414624] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0'
+[32m[    1.414746] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_uevent_env
+[32m[    1.414775] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): fill_kobj_path: path = '/devices/platform/serial8250/serial8250:0/serial8250:0.0'
+[32m[    1.414916] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): kobject_cleanup, parent 0000000000000000
+[32m[    1.414943] [33mkobject[0m: 'serial8250:0.0' (000000008bf37d60): calling ktype release
+[32m[    1.415012] [33mkobject[0m: 'serial8250:0.0': free name
+[32m[    1.416715] [33mkobject[0m: '10000000.serial:0' (00000000f7964807): kobject_add_internal: parent: '10000000.serial', set: 'devices'
+[32m[    1.416762] [33mkobject[0m: '10000000.serial:0' (00000000f7964807): kobject_uevent_env
+[32m[    1.416790] [33mkobject[0m: '10000000.serial:0' (00000000f7964807): fill_kobj_path: path = '/devices/platform/soc/10000000.serial/10000000.serial:0'
+[32m[    1.417992] [33mkobject[0m: '10000000.serial:0' (00000000f7964807): kobject_uevent_env
+[32m[    1.418032] [33mkobject[0m: '10000000.serial:0' (00000000f7964807): fill_kobj_path: path = '/devices/platform/soc/10000000.serial/10000000.serial:0'
+[32m[    1.418134] [33mkobject[0m: '10000000.serial:0.0' (00000000a0b405ec): kobject_add_internal: parent: '10000000.serial:0', set: 'devices'
+[32m[    1.418165] [33mkobject[0m: '10000000.serial:0.0' (00000000a0b405ec): kobject_uevent_env
+[32m[    1.418191] [33mkobject[0m: '10000000.serial:0.0' (00000000a0b405ec): fill_kobj_path: path = '/devices/platform/soc/10000000.serial/10000000.serial:0/10000000.serial:0.0'
+[32m[    1.418253] [33mkobject[0m: '10000000.serial:0.0' (00000000a0b405ec): kobject_uevent_env
+[32m[    1.418279] [33mkobject[0m: '10000000.serial:0.0' (00000000a0b405ec): fill_kobj_path: path = '/devices/platform/soc/10000000.serial/10000000.serial:0/10000000.serial:0.0'
+[32m[    1.419336] [33m10000000.serial[0m: ttyS0 MMIO:0x0000000010000000 (irq = 12, base_baud = 230400) is a 16550A
+[32m[    1.446037] [33mprintk[0m: console [ttyS0] enabled
+[32m[    1.481332] [33mprintk[0m: legacy bootconsole [ns16550a0] disabled
+[32m[    1.499523] [33mkobject[0m: 'tty' (000000003dfd6b63): kobject_add_internal: parent: '10000000.serial:0.0', set: '(null)'
+[32m[    1.499644] [33mkobject[0m: 'ttyS0' (0000000011061521): kobject_add_internal: parent: 'tty', set: 'devices'
+[32m[    1.499674] [33mkobject[0m: 'ttyS0' (0000000011061521): kobject_uevent_env
+[32m[    1.499685] [33mkobject[0m: 'ttyS0' (0000000011061521): kobject_uevent_env: uevent_suppress caused the event to drop!
+[32m[    1.499719] [33mkobject[0m: 'ttyS0' (0000000011061521): kobject_uevent_env
+[32m[    1.499754] [33mkobject[0m: 'ttyS0' (0000000011061521): fill_kobj_path: path = '/devices/platform/soc/10000000.serial/10000000.serial:0/10000000.serial:0.0/tty/ttyS0'
+[32m[    1.500054] [33mkobject[0m: '10000000.serial' (00000000caba0963): kobject_uevent_env
+[32m[    1.503288] [33mkobject[0m: '10000000.serial' (00000000caba0963): fill_kobj_path: path = '/devices/platform/soc/10000000.serial'
+[32m[    1.503637] [33mkobject[0m: 'of_serial' (000000001c0280f2): kobject_uevent_env
+[32m[    1.503663] [33mkobject[0m: 'of_serial' (000000001c0280f2): fill_kobj_path: path = '/bus/platform/drivers/of_serial'
+[32m[    1.503753] [33mkobject[0m: 'tpm_tis_i2c' (00000000624aaddf): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.503776] [33mkobject[0m: 'tpm_tis_i2c' (00000000624aaddf): kobject_uevent_env
+[32m[    1.503797] [33mkobject[0m: 'tpm_tis_i2c' (00000000624aaddf): fill_kobj_path: path = '/bus/i2c/drivers/tpm_tis_i2c'
+[32m[    1.503857] [33mkobject[0m: 'st33zp24-i2c' (000000006acec8a3): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.503875] [33mkobject[0m: 'st33zp24-i2c' (000000006acec8a3): kobject_uevent_env
+[32m[    1.503895] [33mkobject[0m: 'st33zp24-i2c' (000000006acec8a3): fill_kobj_path: path = '/bus/i2c/drivers/st33zp24-i2c'
+[32m[    1.513644] [33mkobject[0m: 'isl29020' (00000000e52d3829): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.513750] [33mkobject[0m: 'isl29020' (00000000e52d3829): kobject_uevent_env
+[32m[    1.513799] [33mkobject[0m: 'isl29020' (00000000e52d3829): fill_kobj_path: path = '/bus/i2c/drivers/isl29020'
+[32m[    1.513885] [0mSilicon Labs C2 port support v. 0.51.0 - (C) 2007 Rodolfo Giometti
+[32m[    1.513976] [33mkobject[0m: 'c2port' (00000000c0f6c1f9): kobject_add_internal: parent: 'class', set: 'class'
+[32m[    1.513996] [33mkobject[0m: 'c2port' (00000000c0f6c1f9): kobject_uevent_env
+[32m[    1.514018] [33mkobject[0m: 'c2port' (00000000c0f6c1f9): fill_kobj_path: path = '/class/c2port'
+[32m[    1.514107] [33mkobject[0m: 'xilinx-sdfec' (00000000c72f2912): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514203] [33mkobject[0m: 'xilinx-sdfec' (00000000c72f2912): kobject_uevent_env
+[32m[    1.514226] [33mkobject[0m: 'xilinx-sdfec' (00000000c72f2912): fill_kobj_path: path = '/bus/platform/drivers/xilinx-sdfec'
+[32m[    1.514285] [33mkobject[0m: 'tps6594-esm' (000000001438cd65): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514325] [33mkobject[0m: 'tps6594-esm' (000000001438cd65): kobject_uevent_env
+[32m[    1.514346] [33mkobject[0m: 'tps6594-esm' (000000001438cd65): fill_kobj_path: path = '/bus/platform/drivers/tps6594-esm'
+[32m[    1.514399] [33mkobject[0m: 'tps6594-pfsm' (000000008091d259): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514438] [33mkobject[0m: 'tps6594-pfsm' (000000008091d259): kobject_uevent_env
+[32m[    1.514458] [33mkobject[0m: 'tps6594-pfsm' (000000008091d259): fill_kobj_path: path = '/bus/platform/drivers/tps6594-pfsm'
+[32m[    1.514509] [33mkobject[0m: 'sm501' (00000000d14a9204): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514582] [33mkobject[0m: 'sm501' (00000000d14a9204): kobject_uevent_env
+[32m[    1.514602] [33mkobject[0m: 'sm501' (00000000d14a9204): fill_kobj_path: path = '/bus/platform/drivers/sm501'
+[32m[    1.514702] [33mkobject[0m: 'lp873x' (00000000c1bdf439): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514739] [33mkobject[0m: 'lp873x' (00000000c1bdf439): kobject_uevent_env
+[32m[    1.514773] [33mkobject[0m: 'lp873x' (00000000c1bdf439): fill_kobj_path: path = '/bus/i2c/drivers/lp873x'
+[32m[    1.514845] [33mkobject[0m: 'tps65086' (000000009b0f97b1): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514865] [33mkobject[0m: 'tps65086' (000000009b0f97b1): kobject_uevent_env
+[32m[    1.514885] [33mkobject[0m: 'tps65086' (000000009b0f97b1): fill_kobj_path: path = '/bus/i2c/drivers/tps65086'
+[32m[    1.514937] [33mkobject[0m: 'tps65218' (00000000bf2ee412): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.514954] [33mkobject[0m: 'tps65218' (00000000bf2ee412): kobject_uevent_env
+[32m[    1.514989] [33mkobject[0m: 'tps65218' (00000000bf2ee412): fill_kobj_path: path = '/bus/i2c/drivers/tps65218'
+[32m[    1.515046] [33mkobject[0m: 'tps6594' (00000000e873c5d0): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515064] [33mkobject[0m: 'tps6594' (00000000e873c5d0): kobject_uevent_env
+[32m[    1.515084] [33mkobject[0m: 'tps6594' (00000000e873c5d0): fill_kobj_path: path = '/bus/i2c/drivers/tps6594'
+[32m[    1.515139] [33mkobject[0m: 'twl' (000000002a5a8a78): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515157] [33mkobject[0m: 'twl' (000000002a5a8a78): kobject_uevent_env
+[32m[    1.515177] [33mkobject[0m: 'twl' (000000002a5a8a78): fill_kobj_path: path = '/bus/i2c/drivers/twl'
+[32m[    1.515229] [33mkobject[0m: 'pf1550' (0000000087dc2559): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515247] [33mkobject[0m: 'pf1550' (0000000087dc2559): kobject_uevent_env
+[32m[    1.515266] [33mkobject[0m: 'pf1550' (0000000087dc2559): fill_kobj_path: path = '/bus/i2c/drivers/pf1550'
+[32m[    1.515316] [33mkobject[0m: 'max77705' (00000000e13cb443): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515336] [33mkobject[0m: 'max77705' (00000000e13cb443): kobject_uevent_env
+[32m[    1.515359] [33mkobject[0m: 'max77705' (00000000e13cb443): fill_kobj_path: path = '/bus/i2c/drivers/max77705'
+[32m[    1.515454] [33mkobject[0m: 'kempld' (000000004f30140a): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515496] [33mkobject[0m: 'kempld' (000000004f30140a): kobject_uevent_env
+[32m[    1.515516] [33mkobject[0m: 'kempld' (000000004f30140a): fill_kobj_path: path = '/bus/platform/drivers/kempld'
+[32m[    1.515581] [33mkobject[0m: 'rn5t618' (00000000ce10ad0f): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515598] [33mkobject[0m: 'rn5t618' (00000000ce10ad0f): kobject_uevent_env
+[32m[    1.515618] [33mkobject[0m: 'rn5t618' (00000000ce10ad0f): fill_kobj_path: path = '/bus/i2c/drivers/rn5t618'
+[32m[    1.515668] [33mkobject[0m: 'as3722' (000000001707645c): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515686] [33mkobject[0m: 'as3722' (000000001707645c): kobject_uevent_env
+[32m[    1.515705] [33mkobject[0m: 'as3722' (000000001707645c): fill_kobj_path: path = '/bus/i2c/drivers/as3722'
+[32m[    1.515760] [33mkobject[0m: 'menf21bmc' (00000000189eff88): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515778] [33mkobject[0m: 'menf21bmc' (00000000189eff88): kobject_uevent_env
+[32m[    1.515798] [33mkobject[0m: 'menf21bmc' (00000000189eff88): fill_kobj_path: path = '/bus/i2c/drivers/menf21bmc'
+[32m[    1.515853] [33mkobject[0m: 'pm8008' (0000000088f37a79): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.515870] [33mkobject[0m: 'pm8008' (0000000088f37a79): kobject_uevent_env
+[32m[    1.515900] [33mkobject[0m: 'pm8008' (0000000088f37a79): fill_kobj_path: path = '/bus/i2c/drivers/pm8008'
+[32m[    1.515974] [33mkobject[0m: 'simple-mfd-i2c' (00000000a833ae83): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.516007] [33mkobject[0m: 'simple-mfd-i2c' (00000000a833ae83): kobject_uevent_env
+[32m[    1.516028] [33mkobject[0m: 'simple-mfd-i2c' (00000000a833ae83): fill_kobj_path: path = '/bus/i2c/drivers/simple-mfd-i2c'
+[32m[    1.516710] [33mkobject[0m: 'atkbd' (00000000747991e7): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.516737] [33mkobject[0m: 'atkbd' (00000000747991e7): kobject_uevent_env
+[32m[    1.516761] [33mkobject[0m: 'atkbd' (00000000747991e7): fill_kobj_path: path = '/bus/serio/drivers/atkbd'
+[32m[    1.517258] [33mkobject[0m: 'psmouse' (0000000004fed924): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.517299] [33mkobject[0m: 'psmouse' (0000000004fed924): kobject_uevent_env
+[32m[    1.517338] [33mkobject[0m: 'psmouse' (0000000004fed924): fill_kobj_path: path = '/bus/serio/drivers/psmouse'
+[32m[    1.517457] [33mkobject[0m: 'rtc-ab-eoz9' (00000000256011cc): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.517496] [33mkobject[0m: 'rtc-ab-eoz9' (00000000256011cc): kobject_uevent_env
+[32m[    1.517527] [33mkobject[0m: 'rtc-ab-eoz9' (00000000256011cc): fill_kobj_path: path = '/bus/i2c/drivers/rtc-ab-eoz9'
+[32m[    1.517609] [33mkobject[0m: 'rtc-abx80x' (00000000baded0e4): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.517631] [33mkobject[0m: 'rtc-abx80x' (00000000baded0e4): kobject_uevent_env
+[32m[    1.517654] [33mkobject[0m: 'rtc-abx80x' (00000000baded0e4): fill_kobj_path: path = '/bus/i2c/drivers/rtc-abx80x'
+[32m[    1.517717] [33mkobject[0m: 'cdns-rtc' (000000003b6acc7d): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.517797] [33mkobject[0m: 'cdns-rtc' (000000003b6acc7d): kobject_uevent_env
+[32m[    1.517821] [33mkobject[0m: 'cdns-rtc' (000000003b6acc7d): fill_kobj_path: path = '/bus/platform/drivers/cdns-rtc'
+[32m[    1.517884] [33mkobject[0m: 'rtc-ds1553' (00000000077dcf69): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.517927] [33mkobject[0m: 'rtc-ds1553' (00000000077dcf69): kobject_uevent_env
+[32m[    1.517950] [33mkobject[0m: 'rtc-ds1553' (00000000077dcf69): fill_kobj_path: path = '/bus/platform/drivers/rtc-ds1553'
+[32m[    1.518042] [33mkobject[0m: 'rtc-ds1742' (000000000c890f35): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.518121] [33mkobject[0m: 'rtc-ds1742' (000000000c890f35): kobject_uevent_env
+[32m[    1.518146] [33mkobject[0m: 'rtc-ds1742' (000000000c890f35): fill_kobj_path: path = '/bus/platform/drivers/rtc-ds1742'
+[32m[    1.518217] [33mkobject[0m: 'rtc-isl12022' (000000007b5cf937): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.518240] [33mkobject[0m: 'rtc-isl12022' (000000007b5cf937): kobject_uevent_env
+[32m[    1.518263] [33mkobject[0m: 'rtc-isl12022' (000000007b5cf937): fill_kobj_path: path = '/bus/i2c/drivers/rtc-isl12022'
+[32m[    1.518321] [33mkobject[0m: 'rtc-pcf8563' (00000000cfab374c): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.518341] [33mkobject[0m: 'rtc-pcf8563' (00000000cfab374c): kobject_uevent_env
+[32m[    1.518361] [33mkobject[0m: 'rtc-pcf8563' (00000000cfab374c): fill_kobj_path: path = '/bus/i2c/drivers/rtc-pcf8563'
+[32m[    1.518463] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.518527] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): kobject_uevent_env
+[32m[    1.518553] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): fill_kobj_path: path = '/bus/platform/drivers/rtc-rp5c01'
+[32m[    1.518789] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): kobject_cleanup, parent 00000000f41775dc
+[32m[    1.518818] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): auto cleanup kobject_del
+[32m[    1.518842] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): auto cleanup 'remove' event
+[32m[    1.518859] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): kobject_uevent_env
+[32m[    1.518883] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): fill_kobj_path: path = '/bus/platform/drivers/rtc-rp5c01'
+[32m[    1.518924] [33mkobject[0m: 'rtc-rp5c01' (0000000024aa611d): calling ktype release
+[32m[    1.518953] [33mkobject[0m: 'rtc-rp5c01': free name
+[32m[    1.519046] [33mkobject[0m: 'rtc-rs5c372' (000000000bd46590): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519070] [33mkobject[0m: 'rtc-rs5c372' (000000000bd46590): kobject_uevent_env
+[32m[    1.519091] [33mkobject[0m: 'rtc-rs5c372' (000000000bd46590): fill_kobj_path: path = '/bus/i2c/drivers/rtc-rs5c372'
+[32m[    1.519156] [33mkobject[0m: 'rtc-rv8803' (0000000024aa611d): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519177] [33mkobject[0m: 'rtc-rv8803' (0000000024aa611d): kobject_uevent_env
+[32m[    1.519197] [33mkobject[0m: 'rtc-rv8803' (0000000024aa611d): fill_kobj_path: path = '/bus/i2c/drivers/rtc-rv8803'
+[32m[    1.519263] [33mkobject[0m: 'spacemit-p1-rtc' (00000000017a62d2): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519305] [33mkobject[0m: 'spacemit-p1-rtc' (00000000017a62d2): kobject_uevent_env
+[32m[    1.519327] [33mkobject[0m: 'spacemit-p1-rtc' (00000000017a62d2): fill_kobj_path: path = '/bus/platform/drivers/spacemit-p1-rtc'
+[32m[    1.519387] [33mkobject[0m: 'tps6594-rtc' (00000000e564e9b0): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519429] [33mkobject[0m: 'tps6594-rtc' (00000000e564e9b0): kobject_uevent_env
+[32m[    1.519451] [33mkobject[0m: 'tps6594-rtc' (00000000e564e9b0): fill_kobj_path: path = '/bus/platform/drivers/tps6594-rtc'
+[32m[    1.519507] [33mkobject[0m: 'wm831x-rtc' (00000000b703b618): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519549] [33mkobject[0m: 'wm831x-rtc' (00000000b703b618): kobject_uevent_env
+[32m[    1.519570] [33mkobject[0m: 'wm831x-rtc' (00000000b703b618): fill_kobj_path: path = '/bus/platform/drivers/wm831x-rtc'
+[32m[    1.519631] [33mkobject[0m: 'i2c-k1' (0000000068eeb4e3): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519711] [33mkobject[0m: 'i2c-k1' (0000000068eeb4e3): kobject_uevent_env
+[32m[    1.519734] [33mkobject[0m: 'i2c-k1' (0000000068eeb4e3): fill_kobj_path: path = '/bus/platform/drivers/i2c-k1'
+[32m[    1.519792] [33mkobject[0m: 'adi-i3c-master' (00000000cd277350): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519866] [33mkobject[0m: 'adi-i3c-master' (00000000cd277350): kobject_uevent_env
+[32m[    1.519889] [33mkobject[0m: 'adi-i3c-master' (00000000cd277350): fill_kobj_path: path = '/bus/platform/drivers/adi-i3c-master'
+[32m[    1.519946] [33mkobject[0m: 'ip5xxx-power' (0000000004d2b05c): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.519982] [33mkobject[0m: 'ip5xxx-power' (0000000004d2b05c): kobject_uevent_env
+[32m[    1.520004] [33mkobject[0m: 'ip5xxx-power' (0000000004d2b05c): fill_kobj_path: path = '/bus/i2c/drivers/ip5xxx-power'
+[32m[    1.520063] [33mkobject[0m: 'sbs-battery' (0000000042c68d8e): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.520083] [33mkobject[0m: 'sbs-battery' (0000000042c68d8e): kobject_uevent_env
+[32m[    1.529039] [33mkobject[0m: 'sbs-battery' (0000000042c68d8e): fill_kobj_path: path = '/bus/i2c/drivers/sbs-battery'
+[32m[    1.529179] [33mkobject[0m: 'rt5033-battery' (00000000482620de): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.529204] [33mkobject[0m: 'rt5033-battery' (00000000482620de): kobject_uevent_env
+[32m[    1.529226] [33mkobject[0m: 'rt5033-battery' (00000000482620de): fill_kobj_path: path = '/bus/i2c/drivers/rt5033-battery'
+[32m[    1.529296] [33mkobject[0m: 'max8971-charger' (0000000002d9614b): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.529316] [33mkobject[0m: 'max8971-charger' (0000000002d9614b): kobject_uevent_env
+[32m[    1.529338] [33mkobject[0m: 'max8971-charger' (0000000002d9614b): fill_kobj_path: path = '/bus/i2c/drivers/max8971-charger'
+[32m[    1.529406] [33mkobject[0m: 'bq24735-charger' (00000000f1a0fcfc): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.529426] [33mkobject[0m: 'bq24735-charger' (00000000f1a0fcfc): kobject_uevent_env
+[32m[    1.529446] [33mkobject[0m: 'bq24735-charger' (00000000f1a0fcfc): fill_kobj_path: path = '/bus/i2c/drivers/bq24735-charger'
+[32m[    1.529915] [33mkobject[0m: 'memstick' (000000000d5747ff): kobject_add_internal: parent: 'bus', set: 'bus'
+[32m[    1.529937] [33mkobject[0m: 'memstick' (000000000d5747ff): kobject_uevent_env
+[32m[    1.529978] [33mkobject[0m: 'memstick' (000000000d5747ff): fill_kobj_path: path = '/bus/memstick'
+[32m[    1.530018] [33mkobject[0m: 'devices' (000000006bdf9dee): kobject_add_internal: parent: 'memstick', set: '<NULL>'
+[32m[    1.530033] [33mkobject[0m: 'devices' (000000006bdf9dee): kobject_uevent_env
+[32m[    1.530043] [33mkobject[0m: 'devices' (000000006bdf9dee): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.530057] [33mkobject[0m: 'drivers' (00000000bf1038ad): kobject_add_internal: parent: 'memstick', set: '<NULL>'
+[32m[    1.530083] [33mkobject[0m: 'drivers' (00000000bf1038ad): kobject_uevent_env
+[32m[    1.530097] [33mkobject[0m: 'drivers' (00000000bf1038ad): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.530135] [33mkobject[0m: 'memstick_host' (0000000007d90c61): kobject_add_internal: parent: 'class', set: 'class'
+[32m[    1.530151] [33mkobject[0m: 'memstick_host' (0000000007d90c61): kobject_uevent_env
+[32m[    1.530172] [33mkobject[0m: 'memstick_host' (0000000007d90c61): fill_kobj_path: path = '/class/memstick_host'
+[32m[    1.530284] [33mkobject[0m: 'hid' (00000000eebaa9dd): kobject_add_internal: parent: 'bus', set: 'bus'
+[32m[    1.530302] [33mkobject[0m: 'hid' (00000000eebaa9dd): kobject_uevent_env
+[32m[    1.530322] [33mkobject[0m: 'hid' (00000000eebaa9dd): fill_kobj_path: path = '/bus/hid'
+[32m[    1.530350] [33mkobject[0m: 'devices' (000000006b0a1ce8): kobject_add_internal: parent: 'hid', set: '<NULL>'
+[32m[    1.530364] [33mkobject[0m: 'devices' (000000006b0a1ce8): kobject_uevent_env
+[32m[    1.530374] [33mkobject[0m: 'devices' (000000006b0a1ce8): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.530388] [33mkobject[0m: 'drivers' (0000000051b5f372): kobject_add_internal: parent: 'hid', set: '<NULL>'
+[32m[    1.530400] [33mkobject[0m: 'drivers' (0000000051b5f372): kobject_uevent_env
+[32m[    1.530410] [33mkobject[0m: 'drivers' (0000000051b5f372): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.530534] [33mkobject[0m: 'hid-generic' (0000000057ffe522): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.530557] [33mkobject[0m: 'hid-generic' (0000000057ffe522): kobject_uevent_env
+[32m[    1.530579] [33mkobject[0m: 'hid-generic' (0000000057ffe522): fill_kobj_path: path = '/bus/hid/drivers/hid-generic'
+[32m[    1.530697] [33mkobject[0m: 'ipack' (00000000681c7cdd): kobject_add_internal: parent: 'bus', set: 'bus'
+[32m[    1.530714] [33mkobject[0m: 'ipack' (00000000681c7cdd): kobject_uevent_env
+[32m[    1.530732] [33mkobject[0m: 'ipack' (00000000681c7cdd): fill_kobj_path: path = '/bus/ipack'
+[32m[    1.530772] [33mkobject[0m: 'devices' (000000007b120898): kobject_add_internal: parent: 'ipack', set: '<NULL>'
+[32m[    1.530804] [33mkobject[0m: 'devices' (000000007b120898): kobject_uevent_env
+[32m[    1.530828] [33mkobject[0m: 'devices' (000000007b120898): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.530858] [33mkobject[0m: 'drivers' (000000005f95b41b): kobject_add_internal: parent: 'ipack', set: '<NULL>'
+[32m[    1.530875] [33mkobject[0m: 'drivers' (000000005f95b41b): kobject_uevent_env
+[32m[    1.530885] [33mkobject[0m: 'drivers' (000000005f95b41b): kobject_uevent_env: filter function caused the event to drop!
+[32m[    1.531032] [33mkobject[0m: 'riscv-pmu-sbi' (000000004ec6c598): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.531084] [33mkobject[0m: 'riscv-pmu-sbi' (000000004ec6c598): kobject_uevent_env
+[32m[    1.531110] [33mkobject[0m: 'riscv-pmu-sbi' (000000004ec6c598): fill_kobj_path: path = '/bus/platform/drivers/riscv-pmu-sbi'
+[32m[    1.531189] [33mkobject[0m: 'riscv-pmu-sbi' (00000000aec0e686): kobject_add_internal: parent: 'platform', set: 'devices'
+[32m[    1.531217] [33mkobject[0m: 'riscv-pmu-sbi' (00000000aec0e686): kobject_uevent_env
+[32m[    1.531239] [33mkobject[0m: 'riscv-pmu-sbi' (00000000aec0e686): fill_kobj_path: path = '/devices/platform/riscv-pmu-sbi'
+[32m[    1.531405] [33mriscv-pmu-sbi[0m: SBI PMU extension is available
+[32m[    1.531944] [33mriscv-pmu-sbi[0m: 16 firmware and 18 hardware counters
+[32m[    1.532005] [33mriscv-pmu-sbi[0m: Perf sampling/filtering is not supported as sscof extension is not available
+[32m[    1.543415] [33mkobject[0m: 'cpu' (00000000d40673c7): kobject_add_internal: parent: 'riscv-pmu-sbi', set: 'devices'
+[32m[    1.543503] [33mkobject[0m: 'cpu' (00000000d40673c7): kobject_uevent_env
+[32m[    1.543556] [33mkobject[0m: 'cpu' (00000000d40673c7): fill_kobj_path: path = '/devices/platform/riscv-pmu-sbi/cpu'
+[32m[    1.545173] [33mkobject[0m: 'riscv-pmu-sbi' (00000000aec0e686): kobject_uevent_env
+[32m[    1.545233] [33mkobject[0m: 'riscv-pmu-sbi' (00000000aec0e686): fill_kobj_path: path = '/devices/platform/riscv-pmu-sbi'
+[32m[    1.545392] [33mkobject[0m: 'fixed-layout' (000000008810fcd9): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.545418] [33mkobject[0m: 'fixed-layout' (000000008810fcd9): kobject_uevent_env
+[32m[    1.545440] [33mkobject[0m: 'fixed-layout' (000000008810fcd9): fill_kobj_path: path = '/bus/nvmem-layout/drivers/fixed-layout'
+[32m[    1.545501] [33mkobject[0m: 'kontron-sl28vpd-layout' (00000000098f5ecb): kobject_add_internal: parent: 'drivers', set: 'drivers'
+[32m[    1.545520] [33mkobject[0m: 'kontron-sl28vpd-layout' (00000000098f5ecb): kobject_uevent_env
+[32m[    1.545539] [33mkobject[0m: 'kontron-sl28vpd-layout' (00000000098f5ecb): fill_kobj_path: path = '/bus/nvmem-layout/drivers/kontron-sl28vpd-layout'
+[32m[    1.545612] [0mstart plist test
+[32m[    1.549891] [0mend plist test
+[32m[    1.550918] [33mkobject[0m: 'cpu_dma_latency' (000000009f5ee8fa): kobject_add_internal: parent: 'misc', set: 'devices'
+[32m[    1.550949] [33mkobject[0m: 'cpu_dma_latency' (000000009f5ee8fa): kobject_uevent_env
+[32m[    1.550991] [33mkobject[0m: 'cpu_dma_latency' (000000009f5ee8fa): fill_kobj_path: path = '/devices/virtual/misc/cpu_dma_latency'
+[32m[    1.553420] [33mclk[0m: Disabling unused clocks
+[32m[    2.119703] [33mFreeing initrd memory[0m: 3760K
+[32m[    2.255991] [33mFreeing unused kernel image (initmem) memory[0m: 300K
+[32m[    2.256425] [0mKernel memory protection not selected by kernel config.
+[32m[    2.256588] [0mRun /init as init process
+[32m[    2.256615] [0mwith arguments:
+[32m[    2.256648] [0m/init
+[32m[    2.256680] [0mwith environment:
+[32m[    2.256723] [0mHOME=/
+[32m[    2.256747] [0mTERM=linux
+[0minfo: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+skip: /proc/version not readable (CONFIG_PROC_FS may be off)
+skip: /sys/kernel not present (CONFIG_SYSFS may be off)
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+skip: procfs not mounted — skipping check-proc
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+skip: sysfs not mounted — skipping check-sysfs
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+skip: dmesg not available
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+skip: /dev/zero not present
+ok: /dev/console exists
+skip: /dev/urandom and /dev/random not present
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+skip: procfs not mounted — skipping check-kernel
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+skip: /proc/interrupts not available (CONFIG_PROC_FS may be off)
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+skip: dmesg not available
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+skip: no network support (CONFIG_NET likely off)
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+skip: /dev/urandom not present (CONFIG_RANDOM may be off)
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child wait
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+skip: /proc/sys not present (CONFIG_PROC_SYSCTL may be off)
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+skip: /proc/self/maps not readable — skipping mmap checks
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+skip: SIGTERM: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGKILL: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGUSR1: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: /proc/self/status: SigBlk not available
+skip: /proc/self/status: SigIgn not available
+skip: /proc/self/status: SigCgt not available
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+skip: 1 MiB pipe test: no /dev/zero or /dev/urandom on this kernel
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+skip: /proc/uptime not available
+skip: clock epoch: RTC not initialized (epoch=7)
+skip: /proc/uptime advance check: not available
+ok: sleep 0: zero-duration nanosleep exits successfully
+skip: /proc/timer_list not available (CONFIG_POSIX_TIMERS may be disabled)
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+skip: /proc/loadavg not available
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+skip: /proc/self/status: voluntary_ctxt_switches not available
+skip: /proc/self/status: nonvoluntary_ctxt_switches not available
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+skip: /proc/sys/kernel/sem absent (CONFIG_SYSVIPC may be off)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+skip: /proc/net absent (CONFIG_NET or CONFIG_PROC_FS may be off)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+skip: bind mount: /proc/mounts not available
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+skip: proc-sys-vm: procfs absent or vm sysctl unavailable
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+skip: proc-self-extended: /proc/self/fd absent (procfs disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/mnt)
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+skip: CONFIG_CGROUP_NS=n (no /proc/self/ns/cgroup)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: /proc/cpuinfo not readable
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=riscv64)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+skip: perf_event_paranoid absent (CONFIG_PERF_EVENTS=n)
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 8 bytes
+ok: align: 64-bit pointer size
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+ok: write: byte written at 5 GiB offset
+ok: position: 5 GiB + 1 after write
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+ok: PR_SET_NO_NEW_PRIVS set
+skip: seccomp(SECCOMP_SET_MODE_FILTER) not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+ok: io_uring_setup: sq_entries=8 cq_entries=16
+ok: io_uring rings mapped
+ok: io_uring_enter submitted 1
+ok: CQE: NOP completed res=0 user_data=0x42
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+skip: timerfd_create failed
+skip: eventfd failed
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+skip: proc/sysfs not available — proc-based field checks skipped
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.9+ #51 SMP PREEMPT 2026-12-14T11:28:54Z riscv64
+       PAGESIZE: 4096
+    CLOCKSOURCE: n/a           USER: root uid=0
+           ASLR: n/a DMESG_RESTRICT: n/a  KPTR_RESTRICT: n/a          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+skip: CONFIG_SYSVIPC not available (/proc/sysvipc absent)
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+reboot: Power down
