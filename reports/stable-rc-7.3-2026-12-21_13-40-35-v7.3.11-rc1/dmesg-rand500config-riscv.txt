@@ -1,0 +1,777 @@
+
+OpenSBI v1.5
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : medeleg
+Platform HART Count       : 1
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 10000000Hz
+Platform Console Device   : uart8250
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : syscon-reboot
+Platform Shutdown Device  : syscon-poweroff
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 327 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 71 KB
+Firmware Heap Offset      : 0x49000
+Firmware Heap Size        : 35 KB (total), 2 KB (reserved), 11 KB (used), 21 KB (free)
+Firmware Scratch Size     : 4096 B (total), 416 B (used), 3680 B (free)
+Runtime SBI Version       : 2.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01          : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02          : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03          : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05          : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06          : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07          : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bfe00000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdch
+Boot HART ISA Extensions  : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 2 bits
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Info       : 16 (0x0007fff8)
+Boot HART Debug Triggers  : 2 triggers
+Boot HART MIDELEG         : 0x0000000000001666
+Boot HART MEDELEG         : 0x0000000000f0b509
+Linux version 7.3.11-rc1+ (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, Debian LLD 18.1.8) #53 PREEMPT 2026-12-21T13:40:35Z
+random: crng init done
+Machine model: riscv-virtio,qemu
+SBI specification v2.0 detected
+SBI implementation ID=0x1 Version=0x10005
+SBI TIME extension detected
+SBI IPI extension detected
+SBI RFENCE extension detected
+SBI SRST extension detected
+SBI DBCN extension detected
+earlycon: ns16550a0 MMIO:0x0000000010000000 (options '')
+printk: legacy bootconsole [ns16550a0] enabled
+[0mBOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[32m[    0.000000] [0mLinux version 7.3.11-rc1+ (mainuser@hetzner) (riscv64-linux-gnu-gcc (Debian 12.2.0-13) 12.2.0, Debian LLD 18.1.8) #53 PREEMPT 2026-12-21T13:40:35Z
+[32m[    0.000000] [33mrandom[0m: crng init done
+[32m[    0.000000] [33mMachine model[0m: riscv-virtio,qemu
+[32m[    0.000000] [0mSBI specification v2.0 detected
+[32m[    0.000000] [0mSBI implementation ID=0x1 Version=0x10005
+[32m[    0.000000] [0mSBI TIME extension detected
+[32m[    0.000000] [0mSBI IPI extension detected
+[32m[    0.000000] [0mSBI RFENCE extension detected
+[32m[    0.000000] [0mSBI SRST extension detected
+[32m[    0.000000] [0mSBI DBCN extension detected
+[32m[    0.000000] [33mearlycon[0m: ns16550a0 MMIO:0x0000000010000000 (options '')
+[32m[    0.000000] [33mprintk[0m: legacy bootconsole [ns16550a0] enabled
+[32m[    0.000000] [33mefi[0m: UEFI not found.
+[32m[    0.000000] [33mOF[0m: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[32m[    0.000000] [33mOF[0m: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+[32m[    0.000000] [33mriscv[0m: base ISA extensions acdfhim
+[32m[    0.000000] [33mriscv[0m: ELF capabilities acdfim
+[32m[    0.000000] [33mTicket spinlock[0m: enabled
+[32m[    0.000000] [0mZone ranges:
+[32m[    0.000000] [0mDMA32    [mem 0x0000000080000000-0x00000000bfffffff]
+[32m[    0.000000] [0mNormal   empty
+[32m[    0.000000] [0mMovable zone start for each node
+[32m[    0.000000] [0mEarly memory node ranges
+[32m[    0.000000] [33mnode   0[0m: [mem 0x0000000080000000-0x000000008005ffff]
+[32m[    0.000000] [33mnode   0[0m: [mem 0x0000000080060000-0x00000000bfffffff]
+[32m[    0.000000] [0mInitmem setup node 0 [mem 0x0000000080000000-0x00000000bfffffff]
+[32m[    0.000000] [33mpcpu-alloc[0m: s0 r0 d32768 u32768 alloc=1*32768
+[32m[    0.000000] [33mpcpu-alloc[0m: [0] 0 
+[32m[    0.000000] [33mKernel command line[0m: console=ttyS0 earlycon panic=5 quiet
+[32m[    0.000000] [33mprintk[0m: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[32m[    0.000000] [33mDentry cache hash table entries[0m: 131072 (order: 8, 1048576 bytes, linear)
+[32m[    0.000000] [33mInode-cache hash table entries[0m: 65536 (order: 7, 524288 bytes, linear)
+[32m[    0.000000] [33mBuilt 1 zonelists, mobility grouping on.  Total pages[0m: 262144
+[32m[    0.000000] [33mmem auto-init[0m: stack:all(zero), heap alloc:off, heap free:off
+[32m[    0.000000] [33mSLUB[0m: HWalign=64, Order=0-1, MinObjects=0, CPUs=1, Nodes=1
+[32m[    0.000000] [33mRCU Tasks[0m: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[32m[    0.000000] [33mNR_IRQS[0m: 64, nr_irqs: 64, preallocated irqs: 0
+[32m[    0.000000] [33mriscv-intc[0m: 64 local interrupts mapped
+[32m[    0.000000] [33mclocksource[0m: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[32m[    0.000000] [33mclocksource[0m: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[32m[    0.000097] [33msched_clock[0m: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
+[32m[    0.000909] [33mriscv-timer[0m: Timer interrupt in S-mode is available via sstc extension
+[32m[    0.010062] [33mConsole[0m: colour dummy device 80x25
+[32m[    0.013734] [33mLock dependency validator[0m: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[32m[    0.013786] [33m... MAX_LOCKDEP_SUBCLASSES[0m:  8
+[32m[    0.013824] [33m... MAX_LOCK_DEPTH[0m:          48
+[32m[    0.013858] [33m... MAX_LOCKDEP_KEYS[0m:        8192
+[32m[    0.013892] [33m... CLASSHASH_SIZE[0m:          4096
+[32m[    0.013925] [33m... MAX_LOCKDEP_ENTRIES[0m:     32768
+[32m[    0.013975] [33m... MAX_LOCKDEP_CHAINS[0m:      65536
+[32m[    0.014010] [33m... CHAINHASH_SIZE[0m:          32768
+[32m[    0.014042] [33mmemory used by lock dependency info[0m: 3701 kB
+[32m[    0.014078] [33mper task-struct memory footprint[0m: 1920 bytes
+[32m[    0.015325] [0mCalibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
+[32m[    0.015486] [33mpid_max[0m: default: 32768 minimum: 301
+[32m[    0.018669] [33mVFS[0m: Disk quotas dquot_6.6.0
+[32m[    0.018912] [33mVFS[0m: Dquot-cache hash table entries: 512 (4096 bytes)
+[32m[    0.019877] [33mMount-cache hash table entries[0m: 2048 (order: 2, 16384 bytes, linear)
+[32m[    0.019997] [33mMountpoint-cache hash table entries[0m: 2048 (order: 2, 16384 bytes, linear)
+[32m[    0.027740] [33mVFS[0m: Finished mounting rootfs on nullfs
+[32m[    0.056327] [0mASID allocator using 16 bits (65536 entries)
+[32m[    0.059905] [33mdyndbg[0m: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[32m[    0.060199] [0mEFI services will not be available.
+[32m[    0.065433] [33mMemory[0m: 1015240K/1048576K available (2380K kernel code, 1501K rwdata, 1628K rodata, 313K init, 3993K bss, 31984K reserved, 0K cma-reserved)
+[32m[    0.073840] [0mRunning postponed tracer tests:
+[32m[    0.074494] [33mTesting tracer nop[0m: PASSED
+[32m[    0.075346] [33mpinctrl core[0m: initialized pinctrl subsystem
+[32m[    0.075471] [33mpinctrl core[0m: failed to create debugfs directory
+[32m[    0.081967] [33mDMA[0m: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[32m[    0.139918] [0mCould not create 'lock_event_counts' debugfs entries
+[32m[    0.140402] [33mclocksource[0m: Switched to clocksource riscv_clocksource
+[32m[    0.201024] [33mcpu0[0m: scalar unaligned word access speed is 6.86x byte access speed (fast)
+[32m[    0.224732] [33mworkingset[0m: timestamp_bits=62 (anon: 57) max_order=18 bucket_order=0 (anon: 0)
+[32m[    0.246308] [0mUnpacking initramfs...
+[32m[    0.250314] [33mriscv-plic[0m: plic@c000000: mapped 96 interrupts with 1 handlers for 2 contexts.
+[32m[    0.411018] [33mSerial[0m: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[32m[    0.426748] [33mserial8250 serial8250[0m: no of_node; not parsing pinctrl DT
+[32m[    0.443696] [33mprintk[0m: console [ttyS0] disabled
+[32m[    0.458633] [33m10000000.serial[0m: ttyS0 MMIO:0x0000000010000000 (irq = 1, base_baud = 230400) is a 16550A
+[32m[    0.465391] [33mprintk[0m: console [ttyS0] enabled
+[32m[    0.466299] [33mprintk[0m: legacy bootconsole [ns16550a0] disabled
+[32m[    0.500358] [0mRunning tests on trace events:
+[32m[    0.500643] [33mTesting event initcall_finish[0m: OK
+[32m[    0.518043] [33mTesting event initcall_start[0m: OK
+[32m[    0.529210] [33mTesting event initcall_level[0m: OK
+[32m[    0.541357] [33mTesting event sbi_return[0m: OK
+[32m[    0.554498] [33mTesting event sbi_call[0m: OK
+[32m[    0.565198] [33mTesting event page_fault_kernel[0m: OK
+[32m[    0.581044] [33mTesting event page_fault_user[0m: OK
+[32m[    0.593121] [33mTesting event task_prctl_unknown[0m: OK
+[32m[    0.609076] [33mTesting event task_rename[0m: OK
+[32m[    0.621211] [33mTesting event task_newtask[0m: OK
+[32m[    0.633086] [33mTesting event cpuhp_exit[0m: OK
+[32m[    0.649097] [33mTesting event cpuhp_multi_enter[0m: OK
+[32m[    0.665042] [33mTesting event cpuhp_enter[0m: OK
+[32m[    0.677304] [33mTesting event tasklet_exit[0m: OK
+[32m[    0.693027] [33mTesting event tasklet_entry[0m: OK
+[32m[    0.705303] [33mTesting event softirq_raise[0m: OK
+[32m[    0.721211] [33mTesting event softirq_exit[0m: OK
+[32m[    0.733286] [33mTesting event softirq_entry[0m: OK
+[32m[    0.749196] [33mTesting event irq_handler_exit[0m: 
+[32m[    0.759251] [33mFreeing initrd memory[0m: 3760K
+[32m[    0.761757] [0mOK
+[32m[    0.761819] [33mTesting event irq_handler_entry[0m: OK
+[32m[    0.773208] [33mTesting event signal_deliver[0m: OK
+[32m[    0.785256] [33mTesting event signal_generate[0m: OK
+[32m[    0.797256] [33mTesting event workqueue_execute_end[0m: OK
+[32m[    0.809444] [33mTesting event workqueue_execute_start[0m: OK
+[32m[    0.821303] [33mTesting event workqueue_activate_work[0m: OK
+[32m[    0.833198] [33mTesting event workqueue_queue_work[0m: OK
+[32m[    0.845372] [33mTesting event notifier_run[0m: OK
+[32m[    0.857350] [33mTesting event notifier_unregister[0m: OK
+[32m[    0.869473] [33mTesting event notifier_register[0m: OK
+[32m[    0.881261] [33mTesting event ipi_send_cpumask[0m: OK
+[32m[    0.893679] [33mTesting event ipi_send_cpu[0m: OK
+[32m[    0.905239] [33mTesting event sched_wake_idle_without_ipi[0m: OK
+[32m[    0.917392] [33mTesting event sched_process_hang[0m: OK
+[32m[    0.929209] [33mTesting event sched_pi_setprio[0m: OK
+[32m[    0.941518] [33mTesting event sched_stat_runtime[0m: OK
+[32m[    0.953704] [33mTesting event sched_prepare_exec[0m: OK
+[32m[    0.965342] [33mTesting event sched_process_exec[0m: OK
+[32m[    0.977446] [33mTesting event sched_process_fork[0m: OK
+[32m[    0.989256] [33mTesting event sched_process_wait[0m: OK
+[32m[    1.001174] [33mTesting event sched_wait_task[0m: OK
+[32m[    1.013277] [33mTesting event sched_process_exit[0m: OK
+[32m[    1.026363] [33mTesting event sched_process_free[0m: OK
+[32m[    1.037467] [33mTesting event sched_migrate_task[0m: OK
+[32m[    1.049122] [33mTesting event sched_switch[0m: OK
+[32m[    1.064599] [33mTesting event sched_wakeup_new[0m: OK
+[32m[    1.080721] [33mTesting event sched_wakeup[0m: OK
+[32m[    1.096626] [33mTesting event sched_waking[0m: OK
+[32m[    1.109012] [33mTesting event sched_kthread_work_execute_end[0m: OK
+[32m[    1.121761] [33mTesting event sched_kthread_work_execute_start[0m: OK
+[32m[    1.133201] [33mTesting event sched_kthread_work_queue_work[0m: OK
+[32m[    1.145642] [33mTesting event sched_kthread_stop_ret[0m: OK
+[32m[    1.157419] [33mTesting event sched_kthread_stop[0m: OK
+[32m[    1.170241] [33mTesting event contended_release[0m: OK
+[32m[    1.181054] [33mTesting event contention_end[0m: OK
+[32m[    1.193724] [33mTesting event contention_begin[0m: OK
+[32m[    1.205239] [33mTesting event lock_release[0m: OK
+[32m[    1.217862] [33mTesting event lock_acquire[0m: OK
+[32m[    1.229683] [33mTesting event console[0m: OK
+[32m[    1.241127] [33mTesting event irq_matrix_free[0m: OK
+[32m[    1.253284] [33mTesting event irq_matrix_alloc[0m: OK
+[32m[    1.265186] [33mTesting event irq_matrix_assign[0m: OK
+[32m[    1.276923] [33mTesting event irq_matrix_alloc_managed[0m: OK
+[32m[    1.289038] [33mTesting event irq_matrix_remove_managed[0m: OK
+[32m[    1.301269] [33mTesting event irq_matrix_reserve_managed[0m: OK
+[32m[    1.313293] [33mTesting event irq_matrix_assign_system[0m: OK
+[32m[    1.325061] [33mTesting event irq_matrix_remove_reserved[0m: OK
+[32m[    1.337255] [33mTesting event irq_matrix_reserve[0m: OK
+[32m[    1.349158] [33mTesting event irq_matrix_offline[0m: OK
+[32m[    1.361170] [33mTesting event irq_matrix_online[0m: OK
+[32m[    1.373160] [33mTesting event rcu_utilization[0m: OK
+[32m[    1.385378] [33mTesting event dma_sync_sg_for_device[0m: OK
+[32m[    1.397329] [33mTesting event dma_sync_sg_for_cpu[0m: OK
+[32m[    1.409177] [33mTesting event dma_sync_single_for_device[0m: OK
+[32m[    1.421431] [33mTesting event dma_sync_single_for_cpu[0m: OK
+[32m[    1.433401] [33mTesting event dma_unmap_sg[0m: OK
+[32m[    1.445520] [33mTesting event dma_map_sg_err[0m: OK
+[32m[    1.457314] [33mTesting event dma_map_sg[0m: OK
+[32m[    1.469518] [33mTesting event dma_free_sgt[0m: OK
+[32m[    1.481480] [33mTesting event dma_free_pages[0m: OK
+[32m[    1.493805] [33mTesting event dma_free[0m: OK
+[32m[    1.505420] [33mTesting event dma_alloc_sgt[0m: OK
+[32m[    1.517438] [33mTesting event dma_alloc_sgt_err[0m: OK
+[32m[    1.529213] [33mTesting event dma_alloc_pages[0m: OK
+[32m[    1.541238] [33mTesting event dma_alloc[0m: OK
+[32m[    1.553088] [33mTesting event dma_unmap_phys[0m: OK
+[32m[    1.565135] [33mTesting event dma_map_phys[0m: OK
+[32m[    1.577324] [33mTesting event swiotlb_bounced[0m: OK
+[32m[    1.589267] [33mTesting event sys_exit[0m: OK
+[32m[    1.601444] [33mTesting event sys_enter[0m: OK
+[32m[    1.613233] [33mTesting event itimer_expire[0m: OK
+[32m[    1.625311] [33mTesting event itimer_state[0m: OK
+[32m[    1.637293] [33mTesting event hrtimer_rearm[0m: OK
+[32m[    1.649534] [33mTesting event hrtimer_cancel[0m: OK
+[32m[    1.661271] [33mTesting event hrtimer_expire_exit[0m: OK
+[32m[    1.673369] [33mTesting event hrtimer_start_expired[0m: OK
+[32m[    1.685183] [33mTesting event hrtimer_expire_entry[0m: OK
+[32m[    1.697375] [33mTesting event hrtimer_start[0m: OK
+[32m[    1.709275] [33mTesting event hrtimer_setup[0m: OK
+[32m[    1.721387] [33mTesting event timer_base_idle[0m: OK
+[32m[    1.733488] [33mTesting event timer_cancel[0m: OK
+[32m[    1.745840] [33mTesting event timer_expire_exit[0m: OK
+[32m[    1.757396] [33mTesting event timer_expire_entry[0m: OK
+[32m[    1.769602] [33mTesting event timer_start[0m: OK
+[32m[    1.781540] [33mTesting event timer_init[0m: OK
+[32m[    1.793163] [33mTesting event alarmtimer_cancel[0m: OK
+[32m[    1.805164] [33mTesting event alarmtimer_start[0m: OK
+[32m[    1.817336] [33mTesting event alarmtimer_fired[0m: OK
+[32m[    1.829126] [33mTesting event ftrace_test_filter[0m: OK
+[32m[    1.841353] [33mTesting event error_report_end[0m: OK
+[32m[    1.853754] [33mTesting event dev_pm_qos_remove_request[0m: OK
+[32m[    1.866220] [33mTesting event dev_pm_qos_update_request[0m: OK
+[32m[    1.877816] [33mTesting event dev_pm_qos_add_request[0m: OK
+[32m[    1.889490] [33mTesting event pm_qos_update_flags[0m: OK
+[32m[    1.901347] [33mTesting event pm_qos_update_target[0m: OK
+[32m[    1.913519] [33mTesting event pm_qos_remove_request[0m: OK
+[32m[    1.925716] [33mTesting event pm_qos_update_request[0m: OK
+[32m[    1.937854] [33mTesting event pm_qos_add_request[0m: OK
+[32m[    1.949193] [33mTesting event wakeup_source_deactivate[0m: OK
+[32m[    1.961310] [33mTesting event wakeup_source_activate[0m: OK
+[32m[    1.973322] [33mTesting event suspend_resume[0m: OK
+[32m[    1.985383] [33mTesting event cpu_frequency_limits[0m: OK
+[32m[    1.997041] [33mTesting event cpu_frequency[0m: OK
+[32m[    2.009204] [33mTesting event pstate_sample[0m: OK
+[32m[    2.021435] [33mTesting event cpu_idle_miss[0m: OK
+[32m[    2.033349] [33mTesting event cpu_idle[0m: OK
+[32m[    2.045342] [33mTesting event rpm_status[0m: OK
+[32m[    2.057335] [33mTesting event rpm_return_int[0m: OK
+[32m[    2.069224] [33mTesting event rpm_usage[0m: OK
+[32m[    2.081233] [33mTesting event rpm_idle[0m: OK
+[32m[    2.093163] [33mTesting event rpm_resume[0m: OK
+[32m[    2.105205] [33mTesting event rpm_suspend[0m: OK
+[32m[    2.117406] [33mTesting event user_exit[0m: OK
+[32m[    2.129334] [33mTesting event user_enter[0m: OK
+[32m[    2.141647] [33mTesting event file_check_and_advance_wb_err[0m: OK
+[32m[    2.153782] [33mTesting event filemap_set_wb_err[0m: OK
+[32m[    2.165564] [33mTesting event mm_filemap_fault[0m: OK
+[32m[    2.177135] [33mTesting event mm_filemap_map_pages[0m: OK
+[32m[    2.189247] [33mTesting event mm_filemap_get_pages[0m: OK
+[32m[    2.201303] [33mTesting event mm_filemap_add_to_page_cache[0m: OK
+[32m[    2.213268] [33mTesting event mm_filemap_delete_from_page_cache[0m: OK
+[32m[    2.225435] [33mTesting event skip_task_reaping[0m: OK
+[32m[    2.237434] [33mTesting event finish_task_reaping[0m: OK
+[32m[    2.249469] [33mTesting event start_task_reaping[0m: OK
+[32m[    2.261656] [33mTesting event wake_reaper[0m: OK
+[32m[    2.274269] [33mTesting event mark_victim[0m: OK
+[32m[    2.285838] [33mTesting event reclaim_retry_zone[0m: OK
+[32m[    2.297219] [33mTesting event oom_score_adj_update[0m: OK
+[32m[    2.308975] [33mTesting event page_cache_async_ra[0m: OK
+[32m[    2.321335] [33mTesting event page_cache_sync_ra[0m: OK
+[32m[    2.333197] [33mTesting event page_cache_ra_order[0m: OK
+[32m[    2.345121] [33mTesting event page_cache_ra_unbounded[0m: OK
+[32m[    2.357088] [33mTesting event mm_lru_activate[0m: OK
+[32m[    2.369027] [33mTesting event mm_lru_insertion[0m: OK
+[32m[    2.380886] [33mTesting event mm_vmscan_kswapd_clear_hopeless[0m: OK
+[32m[    2.393167] [33mTesting event mm_vmscan_kswapd_reclaim_fail[0m: OK
+[32m[    2.405339] [33mTesting event mm_vmscan_throttled[0m: OK
+[32m[    2.417318] [33mTesting event mm_vmscan_node_reclaim_end[0m: OK
+[32m[    2.429226] [33mTesting event mm_vmscan_node_reclaim_begin[0m: OK
+[32m[    2.441313] [33mTesting event mm_vmscan_lru_shrink_active[0m: OK
+[32m[    2.453187] [33mTesting event mm_vmscan_lru_shrink_inactive[0m: OK
+[32m[    2.465334] [33mTesting event mm_vmscan_reclaim_pages[0m: OK
+[32m[    2.478115] [33mTesting event mm_vmscan_write_folio[0m: OK
+[32m[    2.489860] [33mTesting event mm_vmscan_lru_isolate[0m: OK
+[32m[    2.501676] [33mTesting event mm_shrink_slab_end[0m: OK
+[32m[    2.514078] [33mTesting event mm_shrink_slab_start[0m: OK
+[32m[    2.525869] [33mTesting event mm_vmscan_direct_reclaim_end[0m: OK
+[32m[    2.538080] [33mTesting event mm_vmscan_direct_reclaim_begin[0m: OK
+[32m[    2.549869] [33mTesting event mm_vmscan_wakeup_kswapd[0m: OK
+[32m[    2.562039] [33mTesting event mm_vmscan_balance_pgdat_end[0m: OK
+[32m[    2.573801] [33mTesting event mm_vmscan_balance_pgdat_begin[0m: OK
+[32m[    2.585661] [33mTesting event mm_vmscan_kswapd_wake[0m: OK
+[32m[    2.598044] [33mTesting event mm_vmscan_kswapd_sleep[0m: OK
+[32m[    2.609772] [33mTesting event percpu_destroy_chunk[0m: OK
+[32m[    2.621766] [33mTesting event percpu_create_chunk[0m: OK
+[32m[    2.634159] [33mTesting event percpu_alloc_percpu_fail[0m: OK
+[32m[    2.645542] [33mTesting event percpu_free_percpu[0m: OK
+[32m[    2.658424] [33mTesting event percpu_alloc_percpu[0m: OK
+[32m[    2.669330] [33mTesting event rss_stat[0m: OK
+[32m[    2.681129] [33mTesting event mm_calculate_totalreserve_pages[0m: OK
+[32m[    2.693111] [33mTesting event mm_setup_per_zone_lowmem_reserve[0m: OK
+[32m[    2.705097] [33mTesting event mm_setup_per_zone_wmarks[0m: OK
+[32m[    2.717446] [33mTesting event mm_page_alloc_extfrag[0m: OK
+[32m[    2.729201] [33mTesting event mm_page_pcpu_drain[0m: OK
+[32m[    2.741210] [33mTesting event mm_page_alloc_zone_locked[0m: OK
+[32m[    2.753254] [33mTesting event mm_page_alloc[0m: OK
+[32m[    2.765134] [33mTesting event mm_page_free_batched[0m: OK
+[32m[    2.777036] [33mTesting event mm_page_free[0m: OK
+[32m[    2.789437] [33mTesting event kmem_cache_free[0m: OK
+[32m[    2.802168] [33mTesting event kfree[0m: OK
+[32m[    2.813265] [33mTesting event kmalloc[0m: OK
+[32m[    2.825261] [33mTesting event kmem_cache_alloc[0m: OK
+[32m[    2.837619] [33mTesting event mmap_lock_acquire_returned[0m: OK
+[32m[    2.849184] [33mTesting event mmap_lock_released[0m: OK
+[32m[    2.861231] [33mTesting event mmap_lock_start_locking[0m: OK
+[32m[    2.873331] [33mTesting event exit_mmap[0m: OK
+[32m[    2.885228] [33mTesting event vm_unmapped_area[0m: OK
+[32m[    2.897044] [33mTesting event remove_migration_pte[0m: OK
+[32m[    2.909249] [33mTesting event set_migration_pte[0m: OK
+[32m[    2.921085] [33mTesting event mm_migrate_pages_start[0m: OK
+[32m[    2.932996] [33mTesting event mm_migrate_pages[0m: OK
+[32m[    2.945194] [33mTesting event free_vmap_area_noflush[0m: OK
+[32m[    2.957037] [33mTesting event purge_vmap_area_lazy[0m: OK
+[32m[    2.968991] [33mTesting event alloc_vmap_area[0m: OK
+[32m[    2.980964] [33mTesting event fill_mg_cmtime[0m: OK
+[32m[    2.992972] [33mTesting event ctime_ns_xchg[0m: OK
+[32m[    3.004920] [33mTesting event ctime_xchg_skip[0m: OK
+[32m[    3.016897] [33mTesting event inode_set_ctime_to_ts[0m: OK
+[32m[    3.029015] [33mTesting event sb_clear_inode_writeback[0m: OK
+[32m[    3.040997] [33mTesting event sb_mark_inode_writeback[0m: OK
+[32m[    3.053312] [33mTesting event writeback_dirty_inode_enqueue[0m: OK
+[32m[    3.065179] [33mTesting event writeback_lazytime[0m: OK
+[32m[    3.077717] [33mTesting event writeback_single_inode[0m: OK
+[32m[    3.089609] [33mTesting event writeback_single_inode_start[0m: OK
+[32m[    3.101231] [33mTesting event writeback_sb_inodes_requeue[0m: OK
+[32m[    3.113700] [33mTesting event balance_dirty_pages[0m: OK
+[32m[    3.125067] [33mTesting event bdi_dirty_ratelimit[0m: OK
+[32m[    3.137170] [33mTesting event global_dirty_state[0m: OK
+[32m[    3.149114] [33mTesting event writeback_queue_io[0m: OK
+[32m[    3.161589] [33mTesting event wbc_writepage[0m: OK
+[32m[    3.173522] [33mTesting event writeback_bdi_register[0m: OK
+[32m[    3.185418] [33mTesting event writeback_wake_background[0m: OK
+[32m[    3.197296] [33mTesting event writeback_pages_written[0m: OK
+[32m[    3.209289] [33mTesting event writeback_wait[0m: OK
+[32m[    3.221031] [33mTesting event writeback_written[0m: OK
+[32m[    3.232860] [33mTesting event writeback_start[0m: OK
+[32m[    3.245295] [33mTesting event writeback_exec[0m: OK
+[32m[    3.256923] [33mTesting event writeback_queue[0m: OK
+[32m[    3.268977] [33mTesting event writeback_write_inode[0m: OK
+[32m[    3.281091] [33mTesting event writeback_write_inode_start[0m: OK
+[32m[    3.293045] [33mTesting event writeback_dirty_inode[0m: OK
+[32m[    3.305257] [33mTesting event writeback_dirty_inode_start[0m: OK
+[32m[    3.317070] [33mTesting event writeback_mark_inode_dirty[0m: OK
+[32m[    3.329038] [33mTesting event folio_wait_writeback[0m: OK
+[32m[    3.341040] [33mTesting event writeback_dirty_folio[0m: OK
+[32m[    3.353474] [33mTesting event fsnotify[0m: OK
+[32m[    3.364962] [33mTesting event cap_capable[0m: OK
+[32m[    3.377274] [33mTesting event gpio_value[0m: OK
+[32m[    3.389131] [33mTesting event gpio_direction[0m: OK
+[32m[    3.401029] [33mTesting event pwm_get[0m: OK
+[32m[    3.413003] [33mTesting event pwm_apply[0m: OK
+[32m[    3.425813] [33mTesting event pwm_write_waveform[0m: OK
+[32m[    3.437420] [33mTesting event pwm_read_waveform[0m: OK
+[32m[    3.449341] [33mTesting event pwm_round_waveform_fromhw[0m: OK
+[32m[    3.461353] [33mTesting event pwm_round_waveform_tohw[0m: OK
+[32m[    3.473508] [33mTesting event pcie_ltssm_state_transition[0m: OK
+[32m[    3.485630] [33mTesting event pcie_link_event[0m: OK
+[32m[    3.497765] [33mTesting event pci_hp_event[0m: OK
+[32m[    3.509637] [33mTesting event clk_rate_request_done[0m: OK
+[32m[    3.521577] [33mTesting event clk_rate_request_start[0m: OK
+[32m[    3.533682] [33mTesting event clk_set_duty_cycle_complete[0m: OK
+[32m[    3.545403] [33mTesting event clk_set_duty_cycle[0m: OK
+[32m[    3.557276] [33mTesting event clk_set_phase_complete[0m: OK
+[32m[    3.569267] [33mTesting event clk_set_phase[0m: OK
+[32m[    3.581208] [33mTesting event clk_set_parent_complete[0m: OK
+[32m[    3.593297] [33mTesting event clk_set_parent[0m: OK
+[32m[    3.605482] [33mTesting event clk_set_rate_range[0m: OK
+[32m[    3.617312] [33mTesting event clk_set_max_rate[0m: OK
+[32m[    3.629804] [33mTesting event clk_set_min_rate[0m: OK
+[32m[    3.641236] [33mTesting event clk_set_rate_complete[0m: OK
+[32m[    3.653101] [33mTesting event clk_set_rate[0m: OK
+[32m[    3.665308] [33mTesting event clk_unprepare_complete[0m: OK
+[32m[    3.677372] [33mTesting event clk_unprepare[0m: OK
+[32m[    3.689188] [33mTesting event clk_prepare_complete[0m: OK
+[32m[    3.701304] [33mTesting event clk_prepare[0m: OK
+[32m[    3.713602] [33mTesting event clk_disable_complete[0m: OK
+[32m[    3.725492] [33mTesting event clk_disable[0m: OK
+[32m[    3.737170] [33mTesting event clk_enable_complete[0m: OK
+[32m[    3.749201] [33mTesting event clk_enable[0m: OK
+[32m[    3.761710] [33mTesting event regcache_drop_region[0m: OK
+[32m[    3.773744] [33mTesting event regmap_async_complete_done[0m: OK
+[32m[    3.785722] [33mTesting event regmap_async_complete_start[0m: OK
+[32m[    3.797630] [33mTesting event regmap_async_io_complete[0m: OK
+[32m[    3.809414] [33mTesting event regmap_async_write_start[0m: OK
+[32m[    3.821655] [33mTesting event regmap_cache_bypass[0m: OK
+[32m[    3.833778] [33mTesting event regmap_cache_only[0m: OK
+[32m[    3.845929] [33mTesting event regcache_sync[0m: OK
+[32m[    3.857672] [33mTesting event regmap_hw_write_done[0m: OK
+[32m[    3.869434] [33mTesting event regmap_hw_write_start[0m: OK
+[32m[    3.881268] [33mTesting event regmap_hw_read_done[0m: OK
+[32m[    3.893356] [33mTesting event regmap_hw_read_start[0m: OK
+[32m[    3.905119] [33mTesting event regmap_bulk_read[0m: OK
+[32m[    3.917082] [33mTesting event regmap_bulk_write[0m: OK
+[32m[    3.929172] [33mTesting event regmap_reg_read_cache[0m: OK
+[32m[    3.941219] [33mTesting event regmap_reg_read[0m: OK
+[32m[    3.953577] [33mTesting event regmap_reg_write[0m: OK
+[32m[    3.965418] [33mTesting event hw_pressure_update[0m: OK
+[32m[    3.977620] [33mTesting event devres_log[0m: OK
+[32m[    3.989467] [33mTesting event dma_buf_get[0m: OK
+[32m[    4.001338] [33mTesting event dma_buf_fd[0m: OK
+[32m[    4.012980] [33mTesting event dma_buf_detach[0m: OK
+[32m[    4.025104] [33mTesting event dma_buf_dynamic_attach[0m: OK
+[32m[    4.037334] [33mTesting event dma_buf_put[0m: OK
+[32m[    4.049271] [33mTesting event dma_buf_mmap[0m: OK
+[32m[    4.061443] [33mTesting event dma_buf_mmap_internal[0m: OK
+[32m[    4.073202] [33mTesting event dma_buf_export[0m: OK
+[32m[    4.085384] [33mTesting event dma_fence_wait_end[0m: OK
+[32m[    4.097082] [33mTesting event dma_fence_wait_start[0m: OK
+[32m[    4.109187] [33mTesting event dma_fence_signaled[0m: OK
+[32m[    4.121566] [33mTesting event dma_fence_enable_signal[0m: OK
+[32m[    4.133313] [33mTesting event dma_fence_destroy[0m: OK
+[32m[    4.145652] [33mTesting event dma_fence_init[0m: OK
+[32m[    4.157420] [33mTesting event dma_fence_emit[0m: OK
+[32m[    4.169411] [33mTesting event sync_timeline[0m: OK
+[32m[    4.181705] [33mTesting event i2c_result[0m: OK
+[32m[    4.193319] [33mTesting event i2c_reply[0m: OK
+[32m[    4.205533] [33mTesting event i2c_read[0m: OK
+[32m[    4.217467] [33mTesting event i2c_write[0m: OK
+[32m[    4.229359] [33mTesting event smbus_result[0m: OK
+[32m[    4.241056] [33mTesting event smbus_reply[0m: OK
+[32m[    4.253110] [33mTesting event smbus_read[0m: OK
+[32m[    4.265007] [33mTesting event smbus_write[0m: OK
+[32m[    4.277134] [33mTesting event siox_get_data[0m: OK
+[32m[    4.289176] [33mTesting event siox_set_data[0m: OK
+[32m[    4.301075] [33mTesting event ma_write[0m: OK
+[32m[    4.312951] [33mTesting event ma_read[0m: OK
+[32m[    4.324989] [33mTesting event ma_op[0m: OK
+[32m[    4.337003] [0mRunning tests on trace event systems:
+[32m[    4.337083] [33mTesting event system maple_tree[0m: OK
+[32m[    4.349245] [33mTesting event system siox[0m: OK
+[32m[    4.361214] [33mTesting event system smbus[0m: OK
+[32m[    4.373075] [33mTesting event system i2c[0m: OK
+[32m[    4.385297] [33mTesting event system sync_trace[0m: OK
+[32m[    4.404105] [33mTesting event system dma_fence[0m: OK
+[32m[    4.413095] [33mTesting event system dma_buf[0m: OK
+[32m[    4.425289] [33mTesting event system dev[0m: OK
+[32m[    4.437108] [33mTesting event system hw_pressure[0m: OK
+[32m[    4.449093] [33mTesting event system regmap[0m: OK
+[32m[    4.461626] [33mTesting event system clk[0m: OK
+[32m[    4.473278] [33mTesting event system pci[0m: OK
+[32m[    4.485385] [33mTesting event system pci_controller[0m: OK
+[32m[    4.497244] [33mTesting event system pwm[0m: OK
+[32m[    4.509380] [33mTesting event system gpio[0m: OK
+[32m[    4.521487] [33mTesting event system capability[0m: OK
+[32m[    4.533385] [33mTesting event system fsnotify[0m: OK
+[32m[    4.545493] [33mTesting event system writeback[0m: OK
+[32m[    4.558134] [33mTesting event system timestamp[0m: OK
+[32m[    4.569893] [33mTesting event system vmalloc[0m: OK
+[32m[    4.581708] [33mTesting event system migrate[0m: OK
+[32m[    4.593513] [33mTesting event system mmap[0m: OK
+[32m[    4.605320] [33mTesting event system mmap_lock[0m: OK
+[32m[    4.617430] [33mTesting event system kmem[0m: OK
+[32m[    4.629637] [33mTesting event system percpu[0m: OK
+[32m[    4.641448] [33mTesting event system vmscan[0m: OK
+[32m[    4.653660] [33mTesting event system pagemap[0m: OK
+[32m[    4.665980] [33mTesting event system readahead[0m: OK
+[32m[    4.677532] [33mTesting event system oom[0m: OK
+[32m[    4.689700] [33mTesting event system filemap[0m: OK
+[32m[    4.701386] [33mTesting event system context_tracking[0m: OK
+[32m[    4.713302] [33mTesting event system rpm[0m: OK
+[32m[    4.725358] [33mTesting event system power[0m: OK
+[32m[    4.737359] [33mTesting event system error_report[0m: OK
+[32m[    4.749620] [33mTesting event system test[0m: OK
+[32m[    4.761715] [33mTesting event system alarmtimer[0m: OK
+[32m[    4.773349] [33mTesting event system timer[0m: OK
+[32m[    4.786248] [33mTesting event system raw_syscalls[0m: OK
+[32m[    4.797599] [33mTesting event system swiotlb[0m: OK
+[32m[    4.809694] [33mTesting event system dma[0m: OK
+[32m[    4.821576] [33mTesting event system rcu[0m: OK
+[32m[    4.833121] [33mTesting event system irq_matrix[0m: OK
+[32m[    4.845247] [33mTesting event system printk[0m: OK
+[32m[    4.857569] [33mTesting event system lock[0m: OK
+[32m[    4.875354] [33mTesting event system sched[0m: OK
+[32m[    4.886081] [33mTesting event system ipi[0m: OK
+[32m[    4.897757] [33mTesting event system notifier[0m: OK
+[32m[    4.909292] [33mTesting event system workqueue[0m: OK
+[32m[    4.921340] [33mTesting event system signal[0m: OK
+[32m[    4.933181] [33mTesting event system irq[0m: OK
+[32m[    4.945448] [33mTesting event system cpuhp[0m: OK
+[32m[    4.957365] [33mTesting event system task[0m: OK
+[32m[    4.969256] [33mTesting event system exceptions[0m: OK
+[32m[    4.981321] [33mTesting event system riscv[0m: OK
+[32m[    4.993445] [33mTesting event system syscalls[0m: OK
+[32m[    5.012811] [33mTesting event system initcall[0m: OK
+[32m[    5.025321] [0mRunning tests on all trace events:
+[32m[    5.025357] [33mTesting all events[0m: OK
+[32m[    5.091536] [33mTesting ftrace filter[0m: OK
+[32m[    5.107671] [33mclk[0m: Disabling unused clocks
+[32m[    5.108024] [33mPM[0m: genpd: Disabling unused power domains
+[32m[    5.148522] [33mFreeing unused kernel image (initmem) memory[0m: 308K
+[32m[    5.148641] [0mKernel memory protection not selected by kernel config.
+[32m[    5.148700] [0mRun /init as init process
+[32m[    5.148721] [0mwith arguments:
+[32m[    5.148743] [0m/init
+[32m[    5.148769] [0mwith environment:
+[32m[    5.148789] [0mHOME=/
+[32m[    5.148809] [0mTERM=linux
+[0minfo: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+skip: /proc/version not readable (CONFIG_PROC_FS may be off)
+skip: /sys/kernel not present (CONFIG_SYSFS may be off)
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+skip: procfs not mounted — skipping check-proc
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+skip: sysfs not mounted — skipping check-sysfs
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+skip: dmesg not available
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+skip: /dev/zero not present
+ok: /dev/console exists
+skip: /dev/urandom and /dev/random not present
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+skip: procfs not mounted — skipping check-kernel
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+skip: /proc/interrupts not available (CONFIG_PROC_FS may be off)
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+skip: dmesg not available
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+skip: no network support (CONFIG_NET likely off)
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+skip: /dev/urandom not present (CONFIG_RANDOM may be off)
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child wait
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+skip: /proc/sys not present (CONFIG_PROC_SYSCTL may be off)
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+skip: /proc/self/maps not readable — skipping mmap checks
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+skip: SIGTERM: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGKILL: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: SIGUSR1: busyloop skipped on riscv64 (fork OOMs QEMU TCG guest)
+skip: /proc/self/status: SigBlk not available
+skip: /proc/self/status: SigIgn not available
+skip: /proc/self/status: SigCgt not available
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+skip: 1 MiB pipe test: no /dev/zero or /dev/urandom on this kernel
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+skip: /proc/uptime not available
+skip: clock epoch: RTC not initialized (epoch=6)
+skip: /proc/uptime advance check: not available
+ok: sleep 0: zero-duration nanosleep exits successfully
+skip: /proc/timer_list not available (CONFIG_POSIX_TIMERS may be disabled)
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+skip: /proc/loadavg not available
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+skip: /proc/self/status: voluntary_ctxt_switches not available
+skip: /proc/self/status: nonvoluntary_ctxt_switches not available
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+skip: /proc/sys/kernel/sem absent (CONFIG_SYSVIPC may be off)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+skip: /proc/net absent (CONFIG_NET or CONFIG_PROC_FS may be off)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+skip: bind mount: /proc/mounts not available
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+skip: proc-sys-vm: procfs absent or vm sysctl unavailable
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+skip: proc-self-extended: /proc/self/fd absent (procfs disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/mnt)
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+skip: CONFIG_CGROUP_NS=n (no /proc/self/ns/cgroup)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: /proc/cpuinfo not readable
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=riscv64)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+skip: perf_event_paranoid absent (CONFIG_PERF_EVENTS=n)
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 8 bytes
+ok: align: 64-bit pointer size
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+ok: write: byte written at 5 GiB offset
+ok: position: 5 GiB + 1 after write
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+skip: prctl(PR_GET_SECCOMP) failed — seccomp not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+skip: io_uring_setup not available
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+ok: timerfd: expired at least once
+skip: eventfd failed
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+skip: proc/sysfs not available — proc-based field checks skipped
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.11-rc1+ #53 PREEMPT 2026-12-21T13:40:35Z riscv64
+       PAGESIZE: 4096
+    CLOCKSOURCE: n/a           USER: root uid=0
+           ASLR: n/a DMESG_RESTRICT: n/a  KPTR_RESTRICT: n/a          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+skip: CONFIG_SYSVIPC not available (/proc/sysvipc absent)
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+reboot: Restarting system
