@@ -1,0 +1,61 @@
+.config:12241:warning: override: reassigning to symbol PRINTK
+.config:12245:warning: override: reassigning to symbol TTY
+.config:12248:warning: override: reassigning to symbol BLK_DEV_INITRD
+.config:12249:warning: override: reassigning to symbol RD_GZIP
+.config:12252:warning: override: reassigning to symbol BINFMT_ELF
+.config:12253:warning: override: reassigning to symbol BINFMT_SCRIPT
+.config:12256:warning: override: reassigning to symbol TMPFS
+.config:12259:warning: override: reassigning to symbol KUNIT
+.config:12275:warning: override: reassigning to symbol OF_UNITTEST
+.config:12280:warning: override: reassigning to symbol WATCHDOG
+.config:12281:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:12282:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:12292:warning: override: reassigning to symbol NAMESPACES
+.config:12293:warning: override: reassigning to symbol UTS_NS
+.config:12294:warning: override: reassigning to symbol IPC_NS
+.config:12295:warning: override: reassigning to symbol PID_NS
+.config:12296:warning: override: reassigning to symbol NET_NS
+.config:12297:warning: override: reassigning to symbol USER_NS
+.config:12298:warning: override: reassigning to symbol TIME_NS
+.config:12301:warning: override: reassigning to symbol CGROUPS
+.config:12305:warning: override: reassigning to symbol PROC_FS
+.config:12306:warning: override: reassigning to symbol NET
+.config:12307:warning: override: reassigning to symbol INET
+.config:12308:warning: override: reassigning to symbol TMPFS
+.config:12309:warning: override: reassigning to symbol SYSVIPC
+.config:12310:warning: override: reassigning to symbol FUTEX
+.config:12312:warning: override: reassigning to symbol SERIAL_AMBA_PL011
+.config:12313:warning: override: reassigning to symbol SERIAL_AMBA_PL011_CONSOLE
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image

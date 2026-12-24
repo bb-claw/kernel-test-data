@@ -1,0 +1,573 @@
+Linux version 7.3.11-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #38 PREEMPT 2026-12-21T13:40:35Z
+x86/CPU: Model not found in latest microcode list
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+earlycon: uart8250 I/O:0x3f8 (options '')
+printk: legacy bootconsole [uart8250] enabled
+
+Start testing bitmap vs IDA vs Maple Tree region allocation
+memory: bitmap is exact; IDA and Maple Tree are lower bounds
+Type      alloc (ns)     free (ns)   regions  capacity  memory (B)
+Bitmap    8642841019       3375684     60453   1000000      125000
+Maple      832584775     845853583     60453   1000000      737068
+IDA       1771224775    1137824312     60453   1000000      130200
+Bitmap      85643259        416829      6115    100000       12500
+Maple       62063760      67452813      6115    100000       74796
+IDA        156081847     103013464      6115    100000       13488
+Bitmap       1198858         51015       586     10000        1252
+Maple        5215709       5393982       586     10000        7212
+IDA         15341898      11091271       586     10000        1624
+Bitmap         31349          7704        64      1000         128
+Maple         466231        630717        64      1000        1068
+IDA          1900599       1812174        64      1000         172
+Bitmap          8236          3166        16       100          16
+Maple         222145         85810        16       100         300
+IDA           143418         95939        16       100         172
+Bitmap          3647          1783        10        10           4
+Maple          34534         52448        10        10         300
+IDA            16761         71694        10        10          44
+toshiba: not a supported Toshiba laptop
+telclk_interrupt = 0xf non-mcpbl0010 hw.
+dummy-irq: no IRQ given.  Use irq=N
+[0mBOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[32m[    0.000000] [0mLinux version 7.3.11-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #38 PREEMPT 2026-12-21T13:40:35Z
+[32m[    0.000000] [33mx86/CPU[0m: Model not found in latest microcode list
+[32m[    0.000000] [0mBIOS-provided physical RAM map:
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [gap 0x00000000000a0000-0x00000000000effff]
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+[32m[    0.000000] [33mBIOS-e820[0m: [gap 0x0000000020000000-0x00000000fffbffff]
+[32m[    0.000000] [33mBIOS-e820[0m: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[32m[    0.000000] [33mearlycon[0m: uart8250 I/O:0x3f8 (options '')
+[32m[    0.000000] [33mprintk[0m: legacy bootconsole [uart8250] enabled
+[32m[    0.000000] [33mNotice[0m: NX (Execute Disable) protection missing in CPU!
+[32m[    0.000000] [33mDMI[0m: SMBIOS 2.8 present.
+[32m[    0.000000] [33mDMI[0m: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2~bpo12+1 04/01/2014
+[32m[    0.000000] [33mDMI[0m: Memory slots populated: 1/1
+[32m[    0.000000] [33mtsc[0m: Fast TSC calibration using PIT
+[32m[    0.000000] [33mtsc[0m: Detected 2445.425 MHz processor
+[32m[    0.009872] [33me820[0m: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[32m[    0.010343] [33me820[0m: remove [mem 0x000a0000-0x000fffff] System RAM
+[32m[    0.010652] [0mlast_pfn = 0x1ffe0 max_arch_pfn = 0x100000
+[32m[    0.010715] [33mx86/PAT[0m: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+[32m[    0.010905] [33mx86/PAT[0m: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[32m[    0.011927] [33minitial memory mapped[0m: [mem 0x00000000-0x01bfffff]
+[32m[    0.014853] [33mRAMDISK[0m: [mem 0x1fb65000-0x1ffdffff]
+[32m[    0.015250] [0m511MB LOWMEM available.
+[32m[    0.015285] [33mmapped low ram[0m: 0 - 1ffe0000
+[32m[    0.015311] [33mlow ram[0m: 0 - 1ffe0000
+[32m[    0.016349] [0m[gap 0x20000000-0xfffbffff] available for PCI devices
+[32m[    0.016736] [33mclocksource[0m: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[32m[    0.017270] [0mZone ranges:
+[32m[    0.017310] [0mNormal   [mem 0x0000000000001000-0x000000001ffdffff]
+[32m[    0.017434] [0mMovable zone start for each node
+[32m[    0.017481] [0mEarly memory node ranges
+[32m[    0.017545] [33mnode   0[0m: [mem 0x0000000000001000-0x000000000009efff]
+[32m[    0.017611] [33mnode   0[0m: [mem 0x0000000000100000-0x000000001ffdffff]
+[32m[    0.017744] [0mInitmem setup node 0 [mem 0x0000000000001000-0x000000001ffdffff]
+[32m[    0.033034] [33mOn node 0, zone Normal[0m: 1 pages in unavailable ranges
+[32m[    0.043531] [33mOn node 0, zone Normal[0m: 97 pages in unavailable ranges
+[32m[    0.043726] [33mOn node 0, zone Normal[0m: 32 pages in unavailable ranges
+[32m[    0.045054] [33mpcpu-alloc[0m: s0 r0 d32768 u32768 alloc=1*32768
+[32m[    0.045246] [33mpcpu-alloc[0m: [0] 0 
+[32m[    0.046501] [33mKernel command line[0m: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+[32m[    0.048324] [33mprintk[0m: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[32m[    0.049597] [33mDentry cache hash table entries[0m: 65536 (order: 6, 262144 bytes, linear)
+[32m[    0.050275] [33mInode-cache hash table entries[0m: 32768 (order: 5, 131072 bytes, linear)
+[32m[    0.052327] [33mBuilt 1 zonelists, mobility grouping on.  Total pages[0m: 130942
+[32m[    0.052735] [33mmem auto-init[0m: stack:all(zero), heap alloc:off, heap free:off
+[32m[    0.067668] [0mChecking if this processor honours the WP bit even in supervisor mode...Ok.
+[32m[    0.073284] [33mSLUB[0m: HWalign=32, Order=0-1, MinObjects=0, CPUs=1, Nodes=1
+[32m[    0.084164] [33mNR_IRQS[0m: 16, nr_irqs: 16, preallocated irqs: 16
+[32m[    0.092519] [33mclocksource[0m: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[32m[    0.101120] [33mConsole[0m: colour VGA+ 80x25
+[32m[    0.104475] [33mprintk[0m: console [ttyS0] enabled
+[32m[    0.105372] [33mprintk[0m: legacy bootconsole [uart8250] disabled
+[32m[    0.105802] [33mLock dependency validator[0m: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[32m[    0.106290] [33m... MAX_LOCKDEP_SUBCLASSES[0m:  8
+[32m[    0.106316] [33m... MAX_LOCK_DEPTH[0m:          48
+[32m[    0.106337] [33m... MAX_LOCKDEP_KEYS[0m:        8192
+[32m[    0.106355] [33m... CLASSHASH_SIZE[0m:          4096
+[32m[    0.106375] [33m... MAX_LOCKDEP_ENTRIES[0m:     32768
+[32m[    0.106394] [33m... MAX_LOCKDEP_CHAINS[0m:      65536
+[32m[    0.106413] [33m... CHAINHASH_SIZE[0m:          32768
+[32m[    0.106431] [33mmemory used by lock dependency info[0m: 1925 kB
+[32m[    0.106450] [33mper task-struct memory footprint[0m: 1344 bytes
+[32m[    0.110746] [33mclocksource[0m: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd71eca6, max_idle_ns: 440795324395 ns
+[32m[    0.111535] [0mCalibrating delay loop (skipped), value calculated using timer frequency.. 4890.85 BogoMIPS (lpj=9781700)
+[32m[    0.117261] [33mLast level iTLB entries[0m: 4KB 0, 2MB 0, 4MB 0
+[32m[    0.117317] [33mLast level dTLB entries[0m: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[32m[    0.117680] [33mCPU[0m: Intel QEMU Virtual CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+[32m[    0.117949] [33mmitigations[0m: Enabled attack vectors: SMT mitigations: off
+[32m[    0.118102] [33mSpeculative Store Bypass[0m: Vulnerable
+[32m[    0.118276] [33mSpectre V2 [0m: Vulnerable
+[32m[    0.118350] [33mITS[0m: Vulnerable
+[32m[    0.118404] [33mMDS[0m: Vulnerable
+[32m[    0.118494] [33mSpectre V1 [0m: Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[32m[    0.118668] [33mL1TF[0m: Kernel not compiled for PAE. No mitigation for L1TF
+[32m[    0.123795] [33mx86/fpu[0m: x87 FPU will use FXSAVE
+[32m[    0.136260] [33mpid_max[0m: default: 32768 minimum: 301
+[32m[    0.149680] [33mMount-cache hash table entries[0m: 1024 (order: 0, 4096 bytes, linear)
+[32m[    0.149935] [33mMountpoint-cache hash table entries[0m: 1024 (order: 0, 4096 bytes, linear)
+[32m[    0.159025] [33mVFS[0m: Finished mounting rootfs on nullfs
+[32m[    0.196370] [33mPerformance Events[0m: PMU not available due to virtualization, using software events only.
+[32m[    0.199860] [33msignal[0m: max sigframe size: 1440
+[32m[    0.209991] [33mMemory[0m: 505964K/523768K available (2972K kernel code, 745K rwdata, 1228K rodata, 468K init, 2196K bss, 17416K reserved, 0K cma-reserved)
+[32m[    0.221738] [33mfutex hash table entries[0m: 256 (12288 bytes on 1 NUMA nodes, total 12 KiB, linear).
+[32m[    0.225426] [33mNET[0m: Registered PF_NETLINK/PF_ROUTE protocol family
+[32m[    0.233506] [33mclocksource[0m: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[32m[    0.237451] [33mPCI[0m: PCI BIOS revision 2.10 entry at 0xfd1ff, last bus=0
+[32m[    0.237625] [33mPCI[0m: Using configuration type 1 for base access
+[32m[    0.242206] [33miommu[0m: Default domain type: Translated
+[32m[    0.242395] [33miommu[0m: DMA domain TLB invalidation policy: lazy mode
+[32m[    0.246947] [0mFPGA manager framework
+[32m[    0.260219] [33mPCI[0m: Probing PCI hardware
+[32m[    0.260360] [33mPCI[0m: root bus 00: using default resources
+[32m[    0.260540] [33mPCI[0m: Probing PCI hardware (bus 00)
+[32m[    0.261460] [0mPCI host bridge to bus 0000:00
+[32m[    0.261830] [33mpci_bus 0000:00[0m: root bus resource [io  0x0000-0xffff]
+[32m[    0.262487] [33mpci_bus 0000:00[0m: root bus resource [mem 0x00000000-0xffffffff]
+[32m[    0.262596] [33mpci_bus 0000:00[0m: No busn resource found for root bus, will use [bus 00-ff]
+[32m[    0.264410] [33mpci 0000:00:00.0[0m: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[32m[    0.268871] [33mpci 0000:00:01.0[0m: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[32m[    0.269228] [33mpci 0000:00:01.1[0m: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[32m[    0.269906] [33mpci 0000:00:01.1[0m: BAR 4 [io  0xc040-0xc04f]
+[32m[    0.270003] [33mpci 0000:00:01.1[0m: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[32m[    0.270039] [33mpci 0000:00:01.1[0m: BAR 1 [io  0x03f6]: legacy IDE quirk
+[32m[    0.270085] [33mpci 0000:00:01.1[0m: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[32m[    0.270115] [33mpci 0000:00:01.1[0m: BAR 3 [io  0x0376]: legacy IDE quirk
+[32m[    0.270514] [33mpci 0000:00:01.3[0m: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[32m[    0.271017] [33mpci 0000:00:01.3[0m: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[32m[    0.271066] [33mpci 0000:00:01.3[0m: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[32m[    0.271747] [33mpci 0000:00:02.0[0m: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[32m[    0.272401] [33mpci 0000:00:02.0[0m: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[32m[    0.272467] [33mpci 0000:00:02.0[0m: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+[32m[    0.272487] [33mpci 0000:00:02.0[0m: ROM [mem 0xfebe0000-0xfebeffff pref]
+[32m[    0.272802] [33mpci 0000:00:02.0[0m: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[32m[    0.273097] [33mpci 0000:00:03.0[0m: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[32m[    0.273810] [33mpci 0000:00:03.0[0m: BAR 0 [mem 0xfebc0000-0xfebdffff]
+[32m[    0.273842] [33mpci 0000:00:03.0[0m: BAR 1 [io  0xc000-0xc03f]
+[32m[    0.273862] [33mpci 0000:00:03.0[0m: ROM [mem 0xfeb80000-0xfebbffff pref]
+[32m[    0.274478] [33mpci_bus 0000:00[0m: busn_res: [bus 00-ff] end is updated to 00
+[32m[    0.276876] [33mpci 0000:00:01.0[0m: PIIX/ICH IRQ router [8086:7000]
+[32m[    0.277128] [33mPCI[0m: pci_cache_line_size set to 32 bytes
+[32m[    0.277873] [33me820[0m: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+[32m[    0.278133] [33me820[0m: register RAM buffer resource [mem 0x1ffe0000-0x1fffffff]
+[32m[    0.280173] [33mpci 0000:00:02.0[0m: vgaarb: setting as boot VGA device
+[32m[    0.280261] [33mpci 0000:00:02.0[0m: vgaarb: bridge control possible
+[32m[    0.280329] [33mpci 0000:00:02.0[0m: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[32m[    0.280375] [33mvgaarb[0m: loaded
+[32m[    0.282122] [33mclocksource[0m: Switched to clocksource tsc-early
+[32m[    0.295407] [33mNET[0m: Registered PF_INET protocol family
+[32m[    0.297896] [33mIP idents hash table entries[0m: 8192 (order: 4, 65536 bytes, linear)
+[32m[    0.303836] [33mtcp_listen_portaddr_hash hash table entries[0m: 256 (order: 2, 10240 bytes, linear)
+[32m[    0.304344] [33mTCP established hash table entries[0m: 4096 (order: 2, 16384 bytes, linear)
+[32m[    0.304724] [33mTCP bind hash table entries[0m: 4096 (order: 7, 327680 bytes, linear)
+[32m[    0.306933] [33mTCP[0m: Hash tables configured (established 4096 bind 4096)
+[32m[    0.308876] [33mUDP hash table entries[0m: 256 (order: 4, 38912 bytes, linear)
+[32m[    0.311930] [33mpci_bus 0000:00[0m: resource 4 [io  0x0000-0xffff]
+[32m[    0.311977] [33mpci_bus 0000:00[0m: resource 5 [mem 0x00000000-0xffffffff]
+[32m[    0.312308] [33mpci 0000:00:01.0[0m: PIIX3: Enabling Passive Release
+[32m[    0.312533] [33mpci 0000:00:00.0[0m: Limiting direct PCI/PCI transfers
+[32m[    0.312633] [33mpci 0000:00:01.0[0m: Activating ISA DMA hang workarounds
+[32m[    0.312834] [33mPCI[0m: CLS 0 bytes, default 32
+[32m[    0.314843] [33mplatform rtc_cmos[0m: registered fallback platform RTC device
+[32m[    0.322861] [33mclocksource[0m: wdtest-ktime: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[32m[    0.323124] [33mclocksource_wdtest[0m: Test: State 0 percpu 0
+[32m[    0.323203] [33mclocksource[0m: wdtest-ktime: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[32m[    0.323577] [33mworkingset[0m: timestamp_bits=30 (anon: 25) max_order=17 bucket_order=0 (anon: 0)
+[32m[    0.331783] [0mUnpacking initramfs...
+[32m[    0.395980] [33mtest_hexdump[0m: all 1184 tests passed
+[32m[    0.396623] [31m
+Start testing bitmap vs IDA vs Maple Tree region allocation
+[32m[    0.396651] [33mmemory[31m: bitmap is exact; IDA and Maple Tree are lower bounds
+[32m[    0.396664] [31mType      alloc (ns)     free (ns)   regions  capacity  memory (B)
+[32m[    1.321549] [33mclocksource[0m: tsc: mask: 0xffffffffffffffff max_cycles: 0x233fd71eca6, max_idle_ns: 440795324395 ns
+[32m[    1.321868] [33mclocksource[0m: Switched to clocksource tsc
+[32m[    1.326421] [33mFreeing initrd memory[0m: 4588K
+[32m[   26.908745] [31mBitmap    8642841019       3375684     60453   1000000      125000
+[32m[   28.587452] [31mMaple      832584775     845853583     60453   1000000      737068
+[32m[   31.496774] [31mIDA       1771224775    1137824312     60453   1000000      130200
+[32m[   33.357810] [31mBitmap      85643259        416829      6115    100000       12500
+[32m[   33.487392] [31mMaple       62063760      67452813      6115    100000       74796
+[32m[   33.746550] [31mIDA        156081847     103013464      6115    100000       13488
+[32m[   33.943273] [31mBitmap       1198858         51015       586     10000        1252
+[32m[   33.953942] [31mMaple        5215709       5393982       586     10000        7212
+[32m[   33.980416] [31mIDA         15341898      11091271       586     10000        1624
+[32m[   33.998374] [31mBitmap         31349          7704        64      1000         128
+[32m[   33.999647] [31mMaple         466231        630717        64      1000        1068
+[32m[   34.003390] [31mIDA          1900599       1812174        64      1000         172
+[32m[   34.005176] [31mBitmap          8236          3166        16       100          16
+[32m[   34.005507] [31mMaple         222145         85810        16       100         300
+[32m[   34.005777] [31mIDA           143418         95939        16       100         172
+[32m[   34.005981] [31mBitmap          3647          1783        10        10           4
+[32m[   34.006084] [31mMaple          34534         52448        10        10         300
+[32m[   34.006189] [31mIDA            16761         71694        10        10          44
+[32m[   34.006216] [0mRegion allocation benchmark complete
+[32m[   34.008288] [0m
+TEST STARTING
+
+[32m[   39.415826] [33mmaple_tree[0m: 3853579 of 3853579 tests passed
+[32m[   39.415906] [33mtest_free_pages[0m: Testing with GFP_KERNEL
+[32m[   51.686066] [33mtest_free_pages[0m: Testing with GFP_KERNEL | __GFP_COMP
+[32m[   58.728413] [33mtest_free_pages[0m: Test completed
+[32m[   58.770546] [33mSerial[0m: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[32m[   58.778260] [33mserial8250[0m: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[32m[   58.782778] [33mtoshiba[31m: not a supported Toshiba laptop
+[32m[   58.784532] [31mtelclk_interrupt = 0xf non-mcpbl0010 hw.
+[32m[   58.786152] [33mdummy-irq[31m: no IRQ given.  Use irq=N
+[32m[   58.788692] [33mVFIO - User Level meta-driver version[0m: 0.3
+[32m[   58.793257] [33mserio[0m: i8042 KBD port at 0x60,0x64 irq 1
+[32m[   58.793530] [33mserio[0m: i8042 AUX port at 0x60,0x64 irq 12
+[32m[   58.795206] [33mcomedi[0m: version 0.7.76 - http://www.comedi.org
+[32m[   58.800520] [33minput[0m: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[32m[   58.806924] [33mgpib_common[0m: GPIB core driver
+[32m[   58.810464] [33mNET[0m: Registered PF_INET6 protocol family
+[32m[   58.820689] [0mSegment Routing with IPv6
+[32m[   58.821029] [0mIn-situ OAM (IOAM) with IPv6
+[32m[   58.821519] [33msit[0m: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[32m[   58.826770] [33msched_clock[0m: Marking stable (58808438001, 15205053)->(58822466487, 1176567)
+[32m[   58.828607] [33mclk[0m: Disabling unused clocks
+[32m[   59.122733] [33mFreeing unused kernel image (initmem) memory[0m: 468K
+[32m[   59.123283] [33mWrite protecting kernel text and read-only data[0m: 4204k
+[32m[   59.123803] [0mRun /init as init process
+[32m[   59.123823] [0mwith arguments:
+[32m[   59.123859] [0m/init
+[32m[   59.123884] [0mwith environment:
+[32m[   59.123905] [0mHOME=/
+[32m[   59.123938] [0mTERM=linux
+[32m[   59.297805] [33minput[0m: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[0minfo: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+ok: /proc/version contains Linux
+skip: /sys/kernel not present (CONFIG_SYSFS may be off)
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+ok: /proc/version
+ok: /proc/cpuinfo has processor entry
+ok: /proc/meminfo MemTotal=511408kB
+ok: /proc/uptime=59s
+ok: /proc/cmdline has console=
+ok: /proc/filesystems readable
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+skip: sysfs not mounted — skipping check-sysfs
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+skip: dmesg not available
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+skip: /dev/zero not present
+ok: /dev/console exists
+skip: /dev/urandom and /dev/random not present
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+ok: osrelease=7.3.11-rc1+
+ok: ostype=Linux
+ok: pid_max=32768
+ok: panic_timeout=5
+ok: hostname=(none)
+info: entropy_avail=194 bits
+ok: arch=i686
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+ok: /proc/interrupts readable with interrupt entries
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+skip: dmesg not available
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+ok: loopback interface up
+ok: loopback has 127.0.0.1
+ok: ping 127.0.0.1
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+skip: /dev/urandom not present (CONFIG_RANDOM may be off)
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child wait
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+ok: kernel.pid_max = 32768
+ok: kernel.hostname = (none)
+ok: kernel.hostname write/read/restore
+ok: kernel.panic = 5
+ok: vm.swappiness = 60
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+ok: VMA table has 10 entries
+ok: [stack] VMA present
+ok: anonymous VMAs present
+ok: parent VMA table stable after fork/exec (10 entries)
+ok: /proc/meminfo: MemTotal present
+ok: /proc/meminfo: AnonPages present
+ok: /proc/meminfo: PageTables present
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+ok: SIGTERM (-TERM) terminates background process
+ok: SIGKILL (-KILL) terminates background process
+ok: SIGUSR1 (-USR1) terminates background process
+ok: /proc/self/status: SigBlk present
+ok: /proc/self/status: SigIgn present
+ok: /proc/self/status: SigCgt present
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+skip: 1 MiB pipe test: no /dev/zero or /dev/urandom on this kernel
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+ok: /proc/uptime readable: 349.02s
+ok: clock epoch sane: 1797882383 (2026-12-21T19:46:23Z)
+skip: /proc/uptime advance check: sleep not functional on this build
+skip: sleep 0: sleep not functional on this build
+ok: /proc/timer_list: hrtimer infrastructure present
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+ok: /proc/loadavg readable: 2.00 1.38 0.63 2/75 203
+ok: /proc/loadavg format valid (load1 load5 load15 running/total lastpid)
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+ok: /proc/self/status: voluntary_ctxt_switches = 0
+ok: /proc/self/status: nonvoluntary_ctxt_switches = 0
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+ok: /proc/sys/kernel/sem present (SysV IPC + futex path active)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+ok: /proc/net/dev: readable with interface table header
+ok: /proc/net/sockstat: readable with socket counters
+ok: /proc/net/protocols: readable
+ok: /proc/net/if_inet6: present (IPv6 enabled)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+ok: bind mount: entry present in /proc/mounts
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+ok: overcommit_memory=0 (valid: 0/1/2)
+ok: swappiness=60 (valid: 0–200)
+ok: dirty_ratio=20 (valid: 1–100)
+ok: dirty_background_ratio=10 (valid: 1–100)
+ok: /proc/buddyinfo: Node line present
+ok: /proc/zoneinfo: Node 0 present
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+ok: /proc/self/fd/0 exists
+ok: /proc/self/fd/1 exists
+ok: /proc/self/fd/2 exists
+ok: /proc/self/fd: 11 descriptors open (>= 3)
+ok: /proc/self/fdinfo/1: pos field present
+ok: /proc/self/fdinfo/1: flags field present
+ok: /proc/self/limits: Max open files line present
+ok: /proc/self/limits: Max processes line present
+skip: /proc/self/io: absent (CONFIG_TASK_IO_ACCOUNTING disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+ok: mount: nsfs /proc/self/ns/mnt: mnt:[4026531832]
+ok: mount: MS_MOVE works in new mount ns
+ok: mount: mknod allowed on user-ns-mounted tmpfs (SB_I_NODEV ok)
+ok: mount: shared->slave->private propagation tree ok (propagate_mnt no crash)
+ok: mount: pivot_root succeeds in new mount ns
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+ok: cgroup: nsfs /proc/self/ns/cgroup: cgroup:[4026531835]
+skip: cgroup: /sys/fs/cgroup not present
+ok: cgroup: ns inode + /sys/fs/cgroup accessible in new cgroup ns
+ok: cgroup: release-agent write denied from user ns (CVE-2022-0492 ok)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: not riscv (arch=i686)
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=i686)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+ok: perf_event_paranoid readable
+skip: starfive-starlink-pmu absent (QEMU or non-VF2 board)
+ok: perf_event_open: TASK_CLOCK count=2995334 ns
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 4 bytes
+ok: align: 32-bit pointer size (i386)
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+skip: tmpfs too small for 5 GiB sparse file
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+skip: prctl(PR_GET_SECCOMP) failed — seccomp not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+skip: io_uring_setup not available
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+skip: timerfd_create failed
+ok: eventfd: write/read 7
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+ok: INIT present
+ok: UPTIME present
+ok: LOADAVG present
+ok: MEMORY present
+ok: KERNELMEM present
+ok: HUGEPAGES present
+ok: SWAP present
+ok: CPU present
+ok: FLAGS present
+ok: CLOCKSOURCE present
+ok: FS present
+skip: LSM: securityfs absent or CONFIG_SECURITYFS=n
+ok: ASLR present
+ok: DMESG_RESTRICT present
+ok: KPTR_RESTRICT present
+ok: ENTROPY present
+ok: TAINTED present
+ok: CMDLINE present
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.11-rc1+ #38 PREEMPT 2026-12-21T13:40:35Z i686
+           INIT: init
+         UPTIME: 0h 0m 59s
+        LOADAVG: 1.20 0.34 0.12 1/24 31
+         MEMORY: total=511408 free=497504 avail=493244 kB
+      KERNELMEM: slab=2008 sunreclaim=2008 kstack=192 kB
+      HUGEPAGES: total=0 size=0
+           SWAP: total=0 used=0 kB
+       PAGESIZE: 4096
+            CPU: QEMU Virtual CPU version 2.5+  cores=1
+          FLAGS: n/a
+    CLOCKSOURCE: n/a             FS: count=10 cgroup2=1 btrfs=0 ext4=0
+           USER: root uid=0
+           ASLR: 2
+ DMESG_RESTRICT: 0
+  KPTR_RESTRICT: 0
+        ENTROPY: 178
+        TAINTED: 0
+          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+        CMDLINE: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+ok: shmget: shared memory segment created
+ok: shmat: segment attached
+ok: shm write/read: boundary bytes verified
+ok: shmdt: segment detached
+ok: shmctl IPC_RMID: segment removed
+ok: semget: semaphore set created
+skip: semop ENOSYS: CONFIG_POSIX_TIMERS absent (i386 musl/semtimedop routing)
+ok: msgget: message queue created
+ok: msgsnd: message sent
+ok: msgrcv: message received and verified
+ok: msgctl IPC_RMID: queue removed
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+reboot: Restarting system
