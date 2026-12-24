@@ -1,11 +1,11 @@
-Subject: [REPORT] Linux v7.4-rc5 boot test: PASS on i386
+Subject: [REPORT] Linux v7.4-rc5 boot test: PASS on x86_64
 build and booted: PASS
 Label:            mainline
 Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 Commit:           fe6ff8d5d675c01793b9f051d16055dd4aa75244
 Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:           lld
-Tested ARCH:      i386
+Tested ARCH:      x86_64
 
 Tested-by: Benjamin Boortz <bennib@mailbox.org>
 
@@ -18,26 +18,29 @@ Commit:     fe6ff8d5d675c01793b9f051d16055dd4aa75244
 Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:     lld
 Started:    2026-12-24T09:06:00Z
-Duration:   2m51s
+Duration:   5m10s
 Result:     PASS
 
 Config           Arch     Build    Boot         Tests          Started   Dur      Notes
 ------           ----     -----    ----         -----          -------   ---      -----
-defconfig        i386     PASS     PASS         52/52          09:08:15  36s      
+defconfig        x86_64   PASS     PASS         52/52          09:06:54  26s      
+rand500config    x86_64   PASS     PASS         52/52          09:10:56  14s      
 
 Config fingerprints (sha256):
   Config           Arch     SHA256                                                           Verified   File
   ------           ----     ------                                                           --------   ----
-  defconfig        i386     5f355045e27c1058c569da5b9cd91015a347596de95b4b86abae59e4e03c26d2 OK         kconfig-defconfig-i386.config
+  defconfig        x86_64   ae417890bf4a0e1ee766b4f1ac0a6e6c04f8d4c6308e29bf1ddd6cff86d5c64e OK         kconfig-defconfig-x86_64.config
+  rand500config    x86_64   54956eb28c0e7f14ea294e3f381a91772270dd847159bf8d4545a9a6b35c1f49 OK         kconfig-rand500config-x86_64.config
 
 Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.4-2026-12-24_10-06-00-v7.4-rc5/
 
 ══ Build Performance ══════════════════════════════════════════════
-  Build wall time : 5m01s
-  Test  wall time : 0m36s
+  Build wall time : 1m22s
+  Test  wall time : 0m14s
+  ccache hit rate : 12%  (123 hits / 956 total)
 
   Per-combo build times:
-    defconfig-i386                       301s
+    rand500config-x86_64                 82s
 
   Per-combo test times:
-    defconfig-i386                       36s
+    rand500config-x86_64                 14s
