@@ -1,0 +1,1458 @@
+Linux version 7.3.11-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #58 PREEMPT 2026-12-25T09:12:12Z
+x86/CPU: Model not found in latest microcode list
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+earlycon: uart8250 I/O:0x3f8 (options '')
+printk: legacy bootconsole [uart8250] enabled
+BOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+Linux version 7.3.11-rc1+ (mainuser@hetzner) (gcc-12 (Debian 12.2.0-14+deb12u1) 12.2.0, Debian LLD 18.1.8) #58 PREEMPT 2026-12-25T09:12:12Z
+x86/CPU: Model not found in latest microcode list
+BIOS-provided physical RAM map:
+BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+BIOS-e820: [mem 0x0000000000100000-0x000000001ffdffff]  System RAM
+BIOS-e820: [mem 0x000000001ffe0000-0x000000001fffffff]  device reserved
+BIOS-e820: [gap 0x0000000020000000-0x00000000fffbffff]
+BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+earlycon: uart8250 I/O:0x3f8 (options '')
+printk: legacy bootconsole [uart8250] enabled
+Notice: NX (Execute Disable) protection missing in CPU!
+DMI: SMBIOS 2.8 present.
+DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2~bpo12+1 04/01/2014
+DMI: Memory slots populated: 1/1
+tsc: Fast TSC calibration using PIT
+tsc: Detected 2445.424 MHz processor
+e820: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+e820: remove [mem 0x000a0000-0x000fffff] System RAM
+last_pfn = 0x1ffe0 max_arch_pfn = 0x100000
+x86/PAT: PAT support disabled because CONFIG_X86_PAT is disabled in the kernel.
+x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+initial memory mapped: [mem 0x00000000-0x017fffff]
+RAMDISK: [mem 0x1fb27000-0x1ffdffff]
+511MB LOWMEM available.
+  mapped low ram: 0 - 1ffe0000
+  low ram: 0 - 1ffe0000
+[gap 0x20000000-0xfffbffff] available for PCI devices
+clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+Zone ranges:
+  Normal   [mem 0x0000000000001000-0x000000001ffdffff]
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000000001000-0x000000000009efff]
+  node   0: [mem 0x0000000000100000-0x000000001ffdffff]
+Initmem setup node 0 [mem 0x0000000000001000-0x000000001ffdffff]
+On node 0, zone Normal: 1 pages in unavailable ranges
+On node 0, zone Normal: 97 pages in unavailable ranges
+On node 0, zone Normal: 32 pages in unavailable ranges
+pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+pcpu-alloc: [0] 0 
+Kernel command line: console=ttyS0 earlycon=uart8250,io,0x3f8 panic=5 quiet
+printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+Built 1 zonelists, mobility grouping on.  Total pages: 130942
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+Checking if this processor honours the WP bit even in supervisor mode...Ok.
+SLUB: HWalign=32, Order=0-1, MinObjects=0, CPUs=1, Nodes=1
+NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Console: colour VGA+ 80x25
+printk: console [ttyS0] enabled
+printk: legacy bootconsole [uart8250] disabled
+------------------------
+| Locking API testsuite:
+----------------------------------------------------------------------------
+                                 | spin |wlock |rlock |mutex | wsem | rsem |rtmutex
+  --------------------------------------------------------------------------
+                     A-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+                 A-B-B-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+             A-B-B-C-C-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+             A-B-C-A-B-C deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+         A-B-B-C-C-D-D-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+         A-B-C-D-B-D-D-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+         A-B-C-D-B-C-D-A deadlock:failed|failed|  ok  |failed|failed|failed|failed|
+                    double unlock:failed|failed|failed|failed|failed|failed|  ok  |
+                  initialize held:failed|failed|failed|failed|failed|failed|failed|
+  --------------------------------------------------------------------------
+              recursive read-lock:             |  ok  |             |failed|
+           recursive read-lock #2:             |  ok  |             |failed|
+            mixed read-write-lock:             |failed|             |failed|
+            mixed write-read-lock:             |failed|             |failed|
+  mixed read-lock/lock-write ABBA:             |failed|             |failed|
+   mixed read-lock/lock-read ABBA:             |  ok  |             |failed|
+ mixed write-lock/lock-write ABBA:             |failed|             |failed|
+  chain cached mixed R-L/L-W ABBA:             |failed|
+         rlock W1R2/W2R3/W3R1/123:             |failed|
+         rlock W1R2/W2R3/W3R1/132:             |failed|
+         rlock W1R2/W2R3/W3R1/213:             |failed|
+         rlock W1R2/W2R3/W3R1/231:             |failed|
+         rlock W1R2/W2R3/W3R1/312:             |failed|
+         rlock W1R2/W2R3/W3R1/321:             |failed|
+         rlock W1W2/R2R3/W3R1/123:             |failed|
+         rlock W1W2/R2R3/W3R1/132:             |failed|
+         rlock W1W2/R2R3/W3R1/213:             |failed|
+         rlock W1W2/R2R3/W3R1/231:             |failed|
+         rlock W1W2/R2R3/W3R1/312:             |failed|
+         rlock W1W2/R2R3/W3R1/321:             |failed|
+         rlock W1W2/R2R3/R3W1/123:             |  ok  |
+         rlock W1W2/R2R3/R3W1/132:             |  ok  |
+         rlock W1W2/R2R3/R3W1/213:             |  ok  |
+         rlock W1W2/R2R3/R3W1/231:             |  ok  |
+         rlock W1W2/R2R3/R3W1/312:             |  ok  |
+         rlock W1W2/R2R3/R3W1/321:             |  ok  |
+         rlock W1R2/R2R3/W3W1/123:             |  ok  |
+         rlock W1R2/R2R3/W3W1/132:             |  ok  |
+         rlock W1R2/R2R3/W3W1/213:             |  ok  |
+         rlock W1R2/R2R3/W3W1/231:             |  ok  |
+         rlock W1R2/R2R3/W3W1/312:             |  ok  |
+         rlock W1R2/R2R3/W3W1/321:             |  ok  |
+  --------------------------------------------------------------------------
+     hard-irqs-on + irq-safe-A/12:failed|failed|  ok  |
+     soft-irqs-on + irq-safe-A/12:failed|failed|  ok  |
+     hard-irqs-on + irq-safe-A/21:failed|failed|  ok  |
+     soft-irqs-on + irq-safe-A/21:failed|failed|  ok  |
+       sirq-safe-A => hirqs-on/12:failed|failed|  ok  |
+       sirq-safe-A => hirqs-on/21:failed|failed|  ok  |
+         hard-safe-A + irqs-on/12:failed|failed|  ok  |
+         soft-safe-A + irqs-on/12:failed|failed|  ok  |
+         hard-safe-A + irqs-on/21:failed|failed|  ok  |
+         soft-safe-A + irqs-on/21:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/123:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/123:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/132:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/132:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/213:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/213:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/231:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/231:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/312:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/312:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #1/321:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #1/321:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/123:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/123:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/132:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/132:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/213:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/213:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/231:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/231:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/312:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/312:failed|failed|  ok  |
+    hard-safe-A + unsafe-B #2/321:failed|failed|  ok  |
+    soft-safe-A + unsafe-B #2/321:failed|failed|  ok  |
+      hard-irq lock-inversion/123:failed|failed|  ok  |
+      soft-irq lock-inversion/123:failed|failed|  ok  |
+      hard-irq lock-inversion/132:failed|failed|  ok  |
+      soft-irq lock-inversion/132:failed|failed|  ok  |
+      hard-irq lock-inversion/213:failed|failed|  ok  |
+      soft-irq lock-inversion/213:failed|failed|  ok  |
+      hard-irq lock-inversion/231:failed|failed|  ok  |
+      soft-irq lock-inversion/231:failed|failed|  ok  |
+      hard-irq lock-inversion/312:failed|failed|  ok  |
+      soft-irq lock-inversion/312:failed|failed|  ok  |
+      hard-irq lock-inversion/321:failed|failed|  ok  |
+      soft-irq lock-inversion/321:failed|failed|  ok  |
+      hard-irq read-recursion/123:      |failed|  ok  |
+      soft-irq read-recursion/123:      |failed|  ok  |
+      hard-irq read-recursion/132:      |failed|  ok  |
+      soft-irq read-recursion/132:      |failed|  ok  |
+      hard-irq read-recursion/213:      |failed|  ok  |
+      soft-irq read-recursion/213:      |failed|  ok  |
+      hard-irq read-recursion/231:      |failed|  ok  |
+      soft-irq read-recursion/231:      |failed|  ok  |
+      hard-irq read-recursion/312:      |failed|  ok  |
+      soft-irq read-recursion/312:      |failed|  ok  |
+      hard-irq read-recursion/321:      |failed|  ok  |
+      soft-irq read-recursion/321:      |failed|  ok  |
+   hard-irq read-recursion #2/123:      |failed|  ok  |
+   soft-irq read-recursion #2/123:      |failed|  ok  |
+   hard-irq read-recursion #2/132:      |failed|  ok  |
+   soft-irq read-recursion #2/132:      |failed|  ok  |
+   hard-irq read-recursion #2/213:      |failed|  ok  |
+   soft-irq read-recursion #2/213:      |failed|  ok  |
+   hard-irq read-recursion #2/231:      |failed|  ok  |
+   soft-irq read-recursion #2/231:      |failed|  ok  |
+   hard-irq read-recursion #2/312:      |failed|  ok  |
+   soft-irq read-recursion #2/312:      |failed|  ok  |
+   hard-irq read-recursion #2/321:      |failed|  ok  |
+   soft-irq read-recursion #2/321:      |failed|  ok  |
+   hard-irq read-recursion #3/123:      |failed|  ok  |
+   soft-irq read-recursion #3/123:      |failed|  ok  |
+   hard-irq read-recursion #3/132:      |failed|  ok  |
+   soft-irq read-recursion #3/132:      |failed|  ok  |
+   hard-irq read-recursion #3/213:      |failed|  ok  |
+   soft-irq read-recursion #3/213:      |failed|  ok  |
+   hard-irq read-recursion #3/231:      |failed|  ok  |
+   soft-irq read-recursion #3/231:      |failed|  ok  |
+   hard-irq read-recursion #3/312:      |failed|  ok  |
+   soft-irq read-recursion #3/312:      |failed|  ok  |
+   hard-irq read-recursion #3/321:      |failed|  ok  |
+   soft-irq read-recursion #3/321:      |failed|  ok  |
+  --------------------------------------------------------------------------
+  | Wound/wait tests |
+  ---------------------
+                  ww api failures:  ok  |  ok  |failed|
+               ww contexts mixing:failed|failed|
+             finishing ww context:failed|failed|failed|failed|
+               locking mismatches:failed|failed|failed|
+                 EDEADLK handling:  ok  |  ok  |failed|failed|failed|failed|failed|failed|failed|failed|
+           spinlock nest unlocked:failed|
+               spinlock nest test:  ok  |
+  -----------------------------------------------------
+                                 |block | try  |context|
+  -----------------------------------------------------
+                          context:failed|  ok  |  ok  |
+                              try:failed|  ok  |failed|
+                            block:failed|  ok  |failed|
+                         spinlock:failed|  ok  |failed|
+  --------------------
+  | fs_reclaim tests |
+  --------------------
+                  correct nesting:  ok  |
+                    wrong nesting:failed|
+                protected nesting:  ok  |
+  --------------------------------------------------------------------------
+  | local_lock tests |
+  ---------------------
+          local_lock inversion  2:  ok  |
+          local_lock inversion 3A:  ok  |
+          local_lock inversion 3B:failed|
+      hardirq_unsafe_softirq_safe:failed|
+  --------------------------------------------------------------------------
+  | lockdep_set_subclass() name test|
+  -----------------------------------
+    compare name before and after:  ok  |
+--------------------------------------------------------
+236 out of 356 testcases failed, as expected. |
+----------------------------------------------------
+clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x233fd5e8294, max_idle_ns: 440795237246 ns
+Calibrating delay loop (skipped), value calculated using timer frequency.. 4890.84 BogoMIPS (lpj=9781696)
+Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+CPU: Intel QEMU Virtual CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+mitigations: Enabled attack vectors: SMT mitigations: off
+Speculative Store Bypass: Vulnerable
+Spectre V2 : Vulnerable
+ITS: Vulnerable
+MDS: Vulnerable
+Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+x86/fpu: x87 FPU will use FXSAVE
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+VFS: Finished mounting rootfs on nullfs
+Performance Events: PMU not available due to virtualization, using software events only.
+signal: max sigframe size: 1440
+Memory: 509236K/523768K available (2197K kernel code, 659K rwdata, 620K rodata, 360K init, 332K bss, 14216K reserved, 0K cma-reserved)
+device: 'faux': device_add
+bus: 'faux': registered
+bus: 'faux': add driver faux_driver
+device: 'platform': device_add
+bus: 'platform': registered
+bus: 'cpu': registered
+device: 'cpu': device_add
+device: 'cpu0': device_add
+bus: 'cpu': add device cpu0
+bus: 'container': registered
+device: 'container': device_add
+DMA-API: preallocated 65554 debug entries
+DMA-API: debugging enabled by kernel config
+futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+bus: 'soc': registered
+device class 'bdi': registering
+device class 'pci_bus': registering
+bus: 'pci': registered
+device class 'backlight': registering
+device class 'tty': registering
+device class 'vtconsole': registering
+device: 'vtcon0': device_add
+device class 'iommu': registering
+device class 'devlink': registering
+clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+bus: 'serial-base': registered
+bus: 'serial-base': add driver ctrl
+bus: 'serial-base': add driver port
+device class 'dmi': registering
+device: 'id': device_add
+PCI: PCI BIOS revision 2.10 entry at 0xfd1ff, last bus=0
+PCI: Using configuration type 1 for base access
+device class 'misc': registering
+iommu: Default domain type: Translated
+iommu: DMA domain TLB invalidation policy: lazy mode
+device class 'dma_heap': registering
+bus: 'cxl': registered
+bus: 'cxl': add driver cxl_port
+bus: 'serio': registered
+device class 'input': registering
+device class 'hwmon': registering
+device class 'devfreq': registering
+bus: 'siox': registered
+PCI: Probing PCI hardware
+PCI: root bus 00: using default resources
+PCI: Probing PCI hardware (bus 00)
+device: 'pci0000:00': device_add
+device: '0000:00': device_add
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+pci_bus 0000:00: scanning bus
+pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+device: '0000:00:00.0': device_add
+bus: 'pci': add device 0000:00:00.0
+pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+device: '0000:00:01.0': device_add
+bus: 'pci': add device 0000:00:01.0
+pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]
+pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+device: '0000:00:01.1': device_add
+bus: 'pci': add device 0000:00:01.1
+pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+pci 0000:00:01.3: bridge window [io  0x0600-0x063f]: claiming
+pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+pci 0000:00:01.3: bridge window [io  0x0700-0x070f]: claiming
+pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+device: '0000:00:01.3': device_add
+bus: 'pci': add device 0000:00:01.3
+pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+pci 0000:00:02.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+pci 0000:00:02.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+device: '0000:00:02.0': device_add
+bus: 'pci': add device 0000:00:02.0
+pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]
+pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+device: '0000:00:03.0': device_add
+bus: 'pci': add device 0000:00:03.0
+pci_bus 0000:00: fixups for bus
+pci_bus 0000:00: bus scan returning with max=00
+pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+pci 0000:00:00.0: save config 0x00: 0x12378086
+pci 0000:00:00.0: save config 0x04: 0x00000103
+pci 0000:00:00.0: save config 0x08: 0x06000002
+pci 0000:00:00.0: save config 0x0c: 0x00000000
+pci 0000:00:00.0: save config 0x10: 0x00000000
+pci 0000:00:00.0: save config 0x14: 0x00000000
+pci 0000:00:00.0: save config 0x18: 0x00000000
+pci 0000:00:00.0: save config 0x1c: 0x00000000
+pci 0000:00:00.0: save config 0x20: 0x00000000
+pci 0000:00:00.0: save config 0x24: 0x00000000
+pci 0000:00:00.0: save config 0x28: 0x00000000
+pci 0000:00:00.0: save config 0x2c: 0x11001af4
+pci 0000:00:00.0: save config 0x30: 0x00000000
+pci 0000:00:00.0: save config 0x34: 0x00000000
+pci 0000:00:00.0: save config 0x38: 0x00000000
+pci 0000:00:00.0: save config 0x3c: 0x00000000
+pci 0000:00:01.0: save config 0x00: 0x70008086
+pci 0000:00:01.0: save config 0x04: 0x02000103
+pci 0000:00:01.0: save config 0x08: 0x06010000
+pci 0000:00:01.0: save config 0x0c: 0x00800000
+pci 0000:00:01.0: save config 0x10: 0x00000000
+pci 0000:00:01.0: save config 0x14: 0x00000000
+pci 0000:00:01.0: save config 0x18: 0x00000000
+pci 0000:00:01.0: save config 0x1c: 0x00000000
+pci 0000:00:01.0: save config 0x20: 0x00000000
+pci 0000:00:01.0: save config 0x24: 0x00000000
+pci 0000:00:01.0: save config 0x28: 0x00000000
+pci 0000:00:01.0: save config 0x2c: 0x11001af4
+pci 0000:00:01.0: save config 0x30: 0x00000000
+pci 0000:00:01.0: save config 0x34: 0x00000000
+pci 0000:00:01.0: save config 0x38: 0x00000000
+pci 0000:00:01.0: save config 0x3c: 0x00000000
+pci 0000:00:01.1: save config 0x00: 0x70108086
+pci 0000:00:01.1: save config 0x04: 0x02800103
+pci 0000:00:01.1: save config 0x08: 0x01018000
+pci 0000:00:01.1: save config 0x0c: 0x00000000
+pci 0000:00:01.1: save config 0x10: 0x00000000
+pci 0000:00:01.1: save config 0x14: 0x00000000
+pci 0000:00:01.1: save config 0x18: 0x00000000
+pci 0000:00:01.1: save config 0x1c: 0x00000000
+pci 0000:00:01.1: save config 0x20: 0x0000c041
+pci 0000:00:01.1: save config 0x24: 0x00000000
+pci 0000:00:01.1: save config 0x28: 0x00000000
+pci 0000:00:01.1: save config 0x2c: 0x11001af4
+pci 0000:00:01.1: save config 0x30: 0x00000000
+pci 0000:00:01.1: save config 0x34: 0x00000000
+pci 0000:00:01.1: save config 0x38: 0x00000000
+pci 0000:00:01.1: save config 0x3c: 0x00000000
+pci 0000:00:01.3: save config 0x00: 0x71138086
+pci 0000:00:01.3: save config 0x04: 0x02800103
+pci 0000:00:01.3: save config 0x08: 0x06800003
+pci 0000:00:01.3: save config 0x0c: 0x00000000
+pci 0000:00:01.3: save config 0x10: 0x00000000
+pci 0000:00:01.3: save config 0x14: 0x00000000
+pci 0000:00:01.3: save config 0x18: 0x00000000
+pci 0000:00:01.3: save config 0x1c: 0x00000000
+pci 0000:00:01.3: save config 0x20: 0x00000000
+pci 0000:00:01.3: save config 0x24: 0x00000000
+pci 0000:00:01.3: save config 0x28: 0x00000000
+pci 0000:00:01.3: save config 0x2c: 0x11001af4
+pci 0000:00:01.3: save config 0x30: 0x00000000
+pci 0000:00:01.3: save config 0x34: 0x00000000
+pci 0000:00:01.3: save config 0x38: 0x00000000
+pci 0000:00:01.3: save config 0x3c: 0x00000109
+pci 0000:00:02.0: save config 0x00: 0x11111234
+pci 0000:00:02.0: save config 0x04: 0x00000103
+pci 0000:00:02.0: save config 0x08: 0x03000002
+pci 0000:00:02.0: save config 0x0c: 0x00000000
+pci 0000:00:02.0: save config 0x10: 0xfd000008
+pci 0000:00:02.0: save config 0x14: 0x00000000
+pci 0000:00:02.0: save config 0x18: 0xfebf0000
+pci 0000:00:02.0: save config 0x1c: 0x00000000
+pci 0000:00:02.0: save config 0x20: 0x00000000
+pci 0000:00:02.0: save config 0x24: 0x00000000
+pci 0000:00:02.0: save config 0x28: 0x00000000
+pci 0000:00:02.0: save config 0x2c: 0x11001af4
+pci 0000:00:02.0: save config 0x30: 0xfebe0000
+pci 0000:00:02.0: save config 0x34: 0x00000000
+pci 0000:00:02.0: save config 0x38: 0x00000000
+pci 0000:00:02.0: save config 0x3c: 0x00000000
+pci 0000:00:03.0: save config 0x00: 0x100e8086
+pci 0000:00:03.0: save config 0x04: 0x00000103
+pci 0000:00:03.0: save config 0x08: 0x02000003
+pci 0000:00:03.0: save config 0x0c: 0x00000000
+pci 0000:00:03.0: save config 0x10: 0xfebc0000
+pci 0000:00:03.0: save config 0x14: 0x0000c001
+pci 0000:00:03.0: save config 0x18: 0x00000000
+pci 0000:00:03.0: save config 0x1c: 0x00000000
+pci 0000:00:03.0: save config 0x20: 0x00000000
+pci 0000:00:03.0: save config 0x24: 0x00000000
+pci 0000:00:03.0: save config 0x28: 0x00000000
+pci 0000:00:03.0: save config 0x2c: 0x11001af4
+pci 0000:00:03.0: save config 0x30: 0xfeb80000
+pci 0000:00:03.0: save config 0x34: 0x00000000
+pci 0000:00:03.0: save config 0x38: 0x00000000
+pci 0000:00:03.0: save config 0x3c: 0x0000010b
+pci 0000:00:01.0: PIIX/ICH IRQ router [8086:7000]
+PCI: pci_cache_line_size set to 32 bytes
+pci 0000:00:01.1: BAR 0: reserving [io  0x01f0-0x01f7 flags 0x110] (d=0, p=0)
+pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: claiming
+pci 0000:00:01.1: BAR 1: reserving [io  0x03f6 flags 0x110] (d=0, p=0)
+pci 0000:00:01.1: BAR 1 [io  0x03f6]: claiming
+pci 0000:00:01.1: BAR 2: reserving [io  0x0170-0x0177 flags 0x110] (d=0, p=0)
+pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: claiming
+pci 0000:00:01.1: BAR 3: reserving [io  0x0376 flags 0x110] (d=0, p=0)
+pci 0000:00:01.1: BAR 3 [io  0x0376]: claiming
+pci 0000:00:01.1: BAR 4: reserving [io  0xc040-0xc04f flags 0x40101] (d=0, p=0)
+pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]: claiming
+pci 0000:00:02.0: BAR 0: reserving [mem 0xfd000000-0xfdffffff flags 0x42208] (d=0, p=0)
+pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]: claiming
+pci 0000:00:02.0: BAR 2: reserving [mem 0xfebf0000-0xfebf0fff flags 0x40200] (d=0, p=0)
+pci 0000:00:02.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]: claiming
+pci 0000:00:03.0: BAR 0: reserving [mem 0xfebc0000-0xfebdffff flags 0x40200] (d=0, p=0)
+pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]: claiming
+pci 0000:00:03.0: BAR 1: reserving [io  0xc000-0xc03f flags 0x40101] (d=0, p=0)
+pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]: claiming
+e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+e820: register RAM buffer resource [mem 0x1ffe0000-0x1fffffff]
+device: 'vga_arbiter': device_add
+pci 0000:00:02.0: vgaarb: setting as boot VGA device
+pci 0000:00:02.0: vgaarb: bridge control possible
+pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+vgaarb: loaded
+clocksource: Switched to clocksource tsc-early
+device class 'mem': registering
+device: 'null': device_add
+device: 'zero': device_add
+device: 'full': device_add
+device: 'random': device_add
+device: 'urandom': device_add
+device: 'kmsg': device_add
+device: 'tty': device_add
+device: 'console': device_add
+device: 'tty0': device_add
+device class 'vc': registering
+device: 'vcs': device_add
+device: 'vcsu': device_add
+device: 'vcsa': device_add
+device: 'vcs1': device_add
+device: 'vcsu1': device_add
+device: 'vcsa1': device_add
+device: 'tty1': device_add
+device: 'tty2': device_add
+device: 'tty3': device_add
+device: 'tty4': device_add
+device: 'tty5': device_add
+device: 'tty6': device_add
+device: 'tty7': device_add
+device: 'tty8': device_add
+device: 'tty9': device_add
+device: 'tty10': device_add
+device: 'tty11': device_add
+device: 'tty12': device_add
+device: 'tty13': device_add
+device: 'tty14': device_add
+device: 'tty15': device_add
+device: 'tty16': device_add
+device: 'tty17': device_add
+device: 'tty18': device_add
+device: 'tty19': device_add
+device: 'tty20': device_add
+device: 'tty21': device_add
+device: 'tty22': device_add
+device: 'tty23': device_add
+device: 'tty24': device_add
+device: 'tty25': device_add
+device: 'tty26': device_add
+device: 'tty27': device_add
+device: 'tty28': device_add
+device: 'tty29': device_add
+device: 'tty30': device_add
+device: 'tty31': device_add
+device: 'tty32': device_add
+device: 'tty33': device_add
+device: 'tty34': device_add
+device: 'tty35': device_add
+device: 'tty36': device_add
+device: 'tty37': device_add
+device: 'tty38': device_add
+device: 'tty39': device_add
+device: 'tty40': device_add
+device: 'tty41': device_add
+device: 'tty42': device_add
+device: 'tty43': device_add
+device: 'tty44': device_add
+device: 'tty45': device_add
+device: 'tty46': device_add
+device: 'tty47': device_add
+device: 'tty48': device_add
+device: 'tty49': device_add
+device: 'tty50': device_add
+device: 'tty51': device_add
+device: 'tty52': device_add
+device: 'tty53': device_add
+device: 'tty54': device_add
+device: 'tty55': device_add
+device: 'tty56': device_add
+device: 'tty57': device_add
+device: 'tty58': device_add
+device: 'tty59': device_add
+device: 'tty60': device_add
+device: 'tty61': device_add
+device: 'tty62': device_add
+device: 'tty63': device_add
+device class 'firmware': registering
+bus: 'ssb': registered
+device class 'powercap': registering
+bus: 'mcb': registered
+pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]: claiming
+pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+pci 0000:00:01.0: PIIX3: Enabling Passive Release
+pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+pci 0000:00:01.0: Activating ISA DMA hang workarounds
+PCI: CLS 0 bytes, default 32
+Registering platform device 'rtc_cmos'. Parent at platform
+device: 'rtc_cmos': device_add
+bus: 'platform': add device rtc_cmos
+platform rtc_cmos: registered fallback platform RTC device
+bus: 'platform': add driver alarmtimer
+bus: 'event_source': registered
+device: 'breakpoint': device_add
+bus: 'event_source': add device breakpoint
+device: 'software': device_add
+bus: 'event_source': add device software
+workingset: timestamp_bits=30 (anon: 25) max_order=17 bucket_order=0 (anon: 0)
+bus: 'platform': add driver madera-irq
+bus: 'platform': add driver madera-pinctrl
+device class 'switchtec': registering
+bus: 'pci': add driver switchtec
+switchtec: loaded.
+bus: 'platform': add driver qcom,wled
+device: 'ptyp0': device_add
+device: 'ptyp1': device_add
+device: 'ptyp2': device_add
+device: 'ptyp3': device_add
+device: 'ptyp4': device_add
+device: 'ptyp5': device_add
+device: 'ptyp6': device_add
+device: 'ptyp7': device_add
+device: 'ptyp8': device_add
+device: 'ptyp9': device_add
+device: 'ptypa': device_add
+device: 'ptypb': device_add
+device: 'ptypc': device_add
+device: 'ptypd': device_add
+device: 'ptype': device_add
+device: 'ptypf': device_add
+device: 'ptyq0': device_add
+device: 'ptyq1': device_add
+device: 'ptyq2': device_add
+device: 'ptyq3': device_add
+device: 'ptyq4': device_add
+device: 'ptyq5': device_add
+device: 'ptyq6': device_add
+device: 'ptyq7': device_add
+device: 'ptyq8': device_add
+device: 'ptyq9': device_add
+device: 'ptyqa': device_add
+device: 'ptyqb': device_add
+device: 'ptyqc': device_add
+device: 'ptyqd': device_add
+device: 'ptyqe': device_add
+device: 'ptyqf': device_add
+device: 'ptyr0': device_add
+device: 'ptyr1': device_add
+device: 'ptyr2': device_add
+device: 'ptyr3': device_add
+device: 'ptyr4': device_add
+device: 'ptyr5': device_add
+device: 'ptyr6': device_add
+device: 'ptyr7': device_add
+device: 'ptyr8': device_add
+device: 'ptyr9': device_add
+device: 'ptyra': device_add
+device: 'ptyrb': device_add
+device: 'ptyrc': device_add
+device: 'ptyrd': device_add
+device: 'ptyre': device_add
+device: 'ptyrf': device_add
+device: 'ptys0': device_add
+device: 'ptys1': device_add
+device: 'ptys2': device_add
+device: 'ptys3': device_add
+device: 'ptys4': device_add
+device: 'ptys5': device_add
+device: 'ptys6': device_add
+device: 'ptys7': device_add
+device: 'ptys8': device_add
+device: 'ptys9': device_add
+device: 'ptysa': device_add
+device: 'ptysb': device_add
+device: 'ptysc': device_add
+device: 'ptysd': device_add
+device: 'ptyse': device_add
+device: 'ptysf': device_add
+device: 'ptyt0': device_add
+device: 'ptyt1': device_add
+device: 'ptyt2': device_add
+device: 'ptyt3': device_add
+device: 'ptyt4': device_add
+device: 'ptyt5': device_add
+device: 'ptyt6': device_add
+device: 'ptyt7': device_add
+device: 'ptyt8': device_add
+device: 'ptyt9': device_add
+device: 'ptyta': device_add
+device: 'ptytb': device_add
+device: 'ptytc': device_add
+device: 'ptytd': device_add
+device: 'ptyte': device_add
+device: 'ptytf': device_add
+device: 'ptyu0': device_add
+device: 'ptyu1': device_add
+device: 'ptyu2': device_add
+device: 'ptyu3': device_add
+device: 'ptyu4': device_add
+device: 'ptyu5': device_add
+device: 'ptyu6': device_add
+device: 'ptyu7': device_add
+device: 'ptyu8': device_add
+device: 'ptyu9': device_add
+device: 'ptyua': device_add
+device: 'ptyub': device_add
+device: 'ptyuc': device_add
+device: 'ptyud': device_add
+device: 'ptyue': device_add
+device: 'ptyuf': device_add
+device: 'ptyv0': device_add
+device: 'ptyv1': device_add
+device: 'ptyv2': device_add
+device: 'ptyv3': device_add
+device: 'ptyv4': device_add
+device: 'ptyv5': device_add
+device: 'ptyv6': device_add
+device: 'ptyv7': device_add
+device: 'ptyv8': device_add
+device: 'ptyv9': device_add
+device: 'ptyva': device_add
+device: 'ptyvb': device_add
+device: 'ptyvc': device_add
+device: 'ptyvd': device_add
+device: 'ptyve': device_add
+device: 'ptyvf': device_add
+device: 'ptyw0': device_add
+device: 'ptyw1': device_add
+device: 'ptyw2': device_add
+device: 'ptyw3': device_add
+device: 'ptyw4': device_add
+device: 'ptyw5': device_add
+device: 'ptyw6': device_add
+device: 'ptyw7': device_add
+device: 'ptyw8': device_add
+device: 'ptyw9': device_add
+device: 'ptywa': device_add
+device: 'ptywb': device_add
+device: 'ptywc': device_add
+device: 'ptywd': device_add
+device: 'ptywe': device_add
+device: 'ptywf': device_add
+device: 'ptyx0': device_add
+device: 'ptyx1': device_add
+device: 'ptyx2': device_add
+device: 'ptyx3': device_add
+device: 'ptyx4': device_add
+device: 'ptyx5': device_add
+device: 'ptyx6': device_add
+device: 'ptyx7': device_add
+device: 'ptyx8': device_add
+device: 'ptyx9': device_add
+device: 'ptyxa': device_add
+device: 'ptyxb': device_add
+Unpacking initramfs...
+device: 'ptyxc': device_add
+device: 'ptyxd': device_add
+device: 'ptyxe': device_add
+device: 'ptyxf': device_add
+device: 'ptyy0': device_add
+device: 'ptyy1': device_add
+device: 'ptyy2': device_add
+device: 'ptyy3': device_add
+device: 'ptyy4': device_add
+device: 'ptyy5': device_add
+device: 'ptyy6': device_add
+device: 'ptyy7': device_add
+device: 'ptyy8': device_add
+device: 'ptyy9': device_add
+device: 'ptyya': device_add
+device: 'ptyyb': device_add
+device: 'ptyyc': device_add
+device: 'ptyyd': device_add
+device: 'ptyye': device_add
+device: 'ptyyf': device_add
+device: 'ptyz0': device_add
+device: 'ptyz1': device_add
+device: 'ptyz2': device_add
+device: 'ptyz3': device_add
+device: 'ptyz4': device_add
+device: 'ptyz5': device_add
+device: 'ptyz6': device_add
+device: 'ptyz7': device_add
+device: 'ptyz8': device_add
+device: 'ptyz9': device_add
+device: 'ptyza': device_add
+device: 'ptyzb': device_add
+device: 'ptyzc': device_add
+device: 'ptyzd': device_add
+device: 'ptyze': device_add
+device: 'ptyzf': device_add
+device: 'ptya0': device_add
+device: 'ptya1': device_add
+device: 'ptya2': device_add
+device: 'ptya3': device_add
+device: 'ptya4': device_add
+device: 'ptya5': device_add
+device: 'ptya6': device_add
+device: 'ptya7': device_add
+device: 'ptya8': device_add
+device: 'ptya9': device_add
+device: 'ptyaa': device_add
+device: 'ptyab': device_add
+device: 'ptyac': device_add
+device: 'ptyad': device_add
+device: 'ptyae': device_add
+device: 'ptyaf': device_add
+device: 'ptyb0': device_add
+device: 'ptyb1': device_add
+device: 'ptyb2': device_add
+device: 'ptyb3': device_add
+device: 'ptyb4': device_add
+device: 'ptyb5': device_add
+device: 'ptyb6': device_add
+device: 'ptyb7': device_add
+device: 'ptyb8': device_add
+device: 'ptyb9': device_add
+device: 'ptyba': device_add
+device: 'ptybb': device_add
+device: 'ptybc': device_add
+device: 'ptybd': device_add
+device: 'ptybe': device_add
+device: 'ptybf': device_add
+device: 'ptyc0': device_add
+device: 'ptyc1': device_add
+device: 'ptyc2': device_add
+device: 'ptyc3': device_add
+device: 'ptyc4': device_add
+device: 'ptyc5': device_add
+device: 'ptyc6': device_add
+device: 'ptyc7': device_add
+device: 'ptyc8': device_add
+device: 'ptyc9': device_add
+device: 'ptyca': device_add
+device: 'ptycb': device_add
+device: 'ptycc': device_add
+device: 'ptycd': device_add
+device: 'ptyce': device_add
+device: 'ptycf': device_add
+device: 'ptyd0': device_add
+device: 'ptyd1': device_add
+device: 'ptyd2': device_add
+device: 'ptyd3': device_add
+device: 'ptyd4': device_add
+device: 'ptyd5': device_add
+device: 'ptyd6': device_add
+device: 'ptyd7': device_add
+device: 'ptyd8': device_add
+device: 'ptyd9': device_add
+device: 'ptyda': device_add
+device: 'ptydb': device_add
+device: 'ptydc': device_add
+device: 'ptydd': device_add
+device: 'ptyde': device_add
+device: 'ptydf': device_add
+device: 'ptye0': device_add
+device: 'ptye1': device_add
+device: 'ptye2': device_add
+device: 'ptye3': device_add
+device: 'ptye4': device_add
+device: 'ptye5': device_add
+device: 'ptye6': device_add
+device: 'ptye7': device_add
+device: 'ptye8': device_add
+device: 'ptye9': device_add
+device: 'ptyea': device_add
+device: 'ptyeb': device_add
+device: 'ptyec': device_add
+device: 'ptyed': device_add
+device: 'ptyee': device_add
+device: 'ptyef': device_add
+device: 'ttyp0': device_add
+device: 'ttyp1': device_add
+device: 'ttyp2': device_add
+device: 'ttyp3': device_add
+device: 'ttyp4': device_add
+device: 'ttyp5': device_add
+device: 'ttyp6': device_add
+device: 'ttyp7': device_add
+device: 'ttyp8': device_add
+device: 'ttyp9': device_add
+device: 'ttypa': device_add
+device: 'ttypb': device_add
+device: 'ttypc': device_add
+device: 'ttypd': device_add
+device: 'ttype': device_add
+device: 'ttypf': device_add
+device: 'ttyq0': device_add
+device: 'ttyq1': device_add
+device: 'ttyq2': device_add
+device: 'ttyq3': device_add
+device: 'ttyq4': device_add
+device: 'ttyq5': device_add
+device: 'ttyq6': device_add
+device: 'ttyq7': device_add
+device: 'ttyq8': device_add
+device: 'ttyq9': device_add
+device: 'ttyqa': device_add
+device: 'ttyqb': device_add
+device: 'ttyqc': device_add
+device: 'ttyqd': device_add
+device: 'ttyqe': device_add
+device: 'ttyqf': device_add
+device: 'ttyr0': device_add
+device: 'ttyr1': device_add
+device: 'ttyr2': device_add
+device: 'ttyr3': device_add
+device: 'ttyr4': device_add
+device: 'ttyr5': device_add
+device: 'ttyr6': device_add
+device: 'ttyr7': device_add
+device: 'ttyr8': device_add
+device: 'ttyr9': device_add
+device: 'ttyra': device_add
+device: 'ttyrb': device_add
+device: 'ttyrc': device_add
+device: 'ttyrd': device_add
+device: 'ttyre': device_add
+device: 'ttyrf': device_add
+device: 'ttys0': device_add
+device: 'ttys1': device_add
+device: 'ttys2': device_add
+device: 'ttys3': device_add
+device: 'ttys4': device_add
+device: 'ttys5': device_add
+device: 'ttys6': device_add
+device: 'ttys7': device_add
+device: 'ttys8': device_add
+device: 'ttys9': device_add
+device: 'ttysa': device_add
+device: 'ttysb': device_add
+device: 'ttysc': device_add
+device: 'ttysd': device_add
+device: 'ttyse': device_add
+device: 'ttysf': device_add
+device: 'ttyt0': device_add
+device: 'ttyt1': device_add
+device: 'ttyt2': device_add
+device: 'ttyt3': device_add
+device: 'ttyt4': device_add
+device: 'ttyt5': device_add
+device: 'ttyt6': device_add
+device: 'ttyt7': device_add
+device: 'ttyt8': device_add
+device: 'ttyt9': device_add
+device: 'ttyta': device_add
+device: 'ttytb': device_add
+device: 'ttytc': device_add
+device: 'ttytd': device_add
+device: 'ttyte': device_add
+device: 'ttytf': device_add
+device: 'ttyu0': device_add
+device: 'ttyu1': device_add
+device: 'ttyu2': device_add
+device: 'ttyu3': device_add
+device: 'ttyu4': device_add
+device: 'ttyu5': device_add
+device: 'ttyu6': device_add
+device: 'ttyu7': device_add
+device: 'ttyu8': device_add
+device: 'ttyu9': device_add
+device: 'ttyua': device_add
+device: 'ttyub': device_add
+device: 'ttyuc': device_add
+device: 'ttyud': device_add
+device: 'ttyue': device_add
+device: 'ttyuf': device_add
+device: 'ttyv0': device_add
+device: 'ttyv1': device_add
+device: 'ttyv2': device_add
+device: 'ttyv3': device_add
+device: 'ttyv4': device_add
+device: 'ttyv5': device_add
+device: 'ttyv6': device_add
+device: 'ttyv7': device_add
+device: 'ttyv8': device_add
+device: 'ttyv9': device_add
+device: 'ttyva': device_add
+device: 'ttyvb': device_add
+device: 'ttyvc': device_add
+device: 'ttyvd': device_add
+device: 'ttyve': device_add
+device: 'ttyvf': device_add
+device: 'ttyw0': device_add
+device: 'ttyw1': device_add
+device: 'ttyw2': device_add
+device: 'ttyw3': device_add
+device: 'ttyw4': device_add
+device: 'ttyw5': device_add
+device: 'ttyw6': device_add
+device: 'ttyw7': device_add
+device: 'ttyw8': device_add
+device: 'ttyw9': device_add
+device: 'ttywa': device_add
+device: 'ttywb': device_add
+device: 'ttywc': device_add
+device: 'ttywd': device_add
+device: 'ttywe': device_add
+device: 'ttywf': device_add
+device: 'ttyx0': device_add
+device: 'ttyx1': device_add
+device: 'ttyx2': device_add
+device: 'ttyx3': device_add
+device: 'ttyx4': device_add
+device: 'ttyx5': device_add
+device: 'ttyx6': device_add
+device: 'ttyx7': device_add
+device: 'ttyx8': device_add
+device: 'ttyx9': device_add
+device: 'ttyxa': device_add
+device: 'ttyxb': device_add
+device: 'ttyxc': device_add
+device: 'ttyxd': device_add
+device: 'ttyxe': device_add
+device: 'ttyxf': device_add
+device: 'ttyy0': device_add
+device: 'ttyy1': device_add
+device: 'ttyy2': device_add
+device: 'ttyy3': device_add
+device: 'ttyy4': device_add
+device: 'ttyy5': device_add
+device: 'ttyy6': device_add
+device: 'ttyy7': device_add
+device: 'ttyy8': device_add
+device: 'ttyy9': device_add
+device: 'ttyya': device_add
+device: 'ttyyb': device_add
+device: 'ttyyc': device_add
+device: 'ttyyd': device_add
+device: 'ttyye': device_add
+device: 'ttyyf': device_add
+device: 'ttyz0': device_add
+device: 'ttyz1': device_add
+device: 'ttyz2': device_add
+device: 'ttyz3': device_add
+device: 'ttyz4': device_add
+device: 'ttyz5': device_add
+device: 'ttyz6': device_add
+device: 'ttyz7': device_add
+device: 'ttyz8': device_add
+device: 'ttyz9': device_add
+device: 'ttyza': device_add
+device: 'ttyzb': device_add
+device: 'ttyzc': device_add
+device: 'ttyzd': device_add
+device: 'ttyze': device_add
+device: 'ttyzf': device_add
+device: 'ttya0': device_add
+device: 'ttya1': device_add
+device: 'ttya2': device_add
+device: 'ttya3': device_add
+device: 'ttya4': device_add
+device: 'ttya5': device_add
+device: 'ttya6': device_add
+device: 'ttya7': device_add
+device: 'ttya8': device_add
+device: 'ttya9': device_add
+device: 'ttyaa': device_add
+device: 'ttyab': device_add
+device: 'ttyac': device_add
+device: 'ttyad': device_add
+device: 'ttyae': device_add
+device: 'ttyaf': device_add
+device: 'ttyb0': device_add
+device: 'ttyb1': device_add
+device: 'ttyb2': device_add
+device: 'ttyb3': device_add
+device: 'ttyb4': device_add
+device: 'ttyb5': device_add
+device: 'ttyb6': device_add
+device: 'ttyb7': device_add
+device: 'ttyb8': device_add
+device: 'ttyb9': device_add
+device: 'ttyba': device_add
+device: 'ttybb': device_add
+device: 'ttybc': device_add
+device: 'ttybd': device_add
+device: 'ttybe': device_add
+device: 'ttybf': device_add
+device: 'ttyc0': device_add
+device: 'ttyc1': device_add
+device: 'ttyc2': device_add
+device: 'ttyc3': device_add
+device: 'ttyc4': device_add
+device: 'ttyc5': device_add
+device: 'ttyc6': device_add
+device: 'ttyc7': device_add
+device: 'ttyc8': device_add
+device: 'ttyc9': device_add
+device: 'ttyca': device_add
+device: 'ttycb': device_add
+device: 'ttycc': device_add
+device: 'ttycd': device_add
+device: 'ttyce': device_add
+device: 'ttycf': device_add
+device: 'ttyd0': device_add
+device: 'ttyd1': device_add
+device: 'ttyd2': device_add
+device: 'ttyd3': device_add
+device: 'ttyd4': device_add
+device: 'ttyd5': device_add
+device: 'ttyd6': device_add
+device: 'ttyd7': device_add
+device: 'ttyd8': device_add
+device: 'ttyd9': device_add
+device: 'ttyda': device_add
+device: 'ttydb': device_add
+device: 'ttydc': device_add
+device: 'ttydd': device_add
+device: 'ttyde': device_add
+device: 'ttydf': device_add
+device: 'ttye0': device_add
+device: 'ttye1': device_add
+device: 'ttye2': device_add
+device: 'ttye3': device_add
+device: 'ttye4': device_add
+device: 'ttye5': device_add
+device: 'ttye6': device_add
+device: 'ttye7': device_add
+device: 'ttye8': device_add
+device: 'ttye9': device_add
+device: 'ttyea': device_add
+device: 'ttyeb': device_add
+device: 'ttyec': device_add
+device: 'ttyed': device_add
+device: 'ttyee': device_add
+device: 'ttyef': device_add
+device: 'ptmx': device_add
+Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+Registering platform device 'serial8250'. Parent at platform
+device: 'serial8250': device_add
+bus: 'platform': add device serial8250
+device: 'serial8250:0': device_add
+bus: 'serial-base': add device serial8250:0
+serial-base serial8250:0: bus: 'serial-base': __driver_probe_device: matched device with driver ctrl
+serial-base serial8250:0: bus: 'serial-base': really_probe: probing driver ctrl with device
+ctrl serial8250:0: driver: 'ctrl': driver_bound: bound to device
+ctrl serial8250:0: bus: 'serial-base': really_probe: bound device to driver ctrl
+device: 'serial8250:0.0': device_add
+bus: 'serial-base': add device serial8250:0.0
+serial-base serial8250:0.0: bus: 'serial-base': __driver_probe_device: matched device with driver port
+serial-base serial8250:0.0: bus: 'serial-base': really_probe: probing driver port with device
+port serial8250:0.0: driver: 'port': driver_bound: bound to device
+port serial8250:0.0: bus: 'serial-base': really_probe: bound device to driver port
+serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+device: 'ttyS0': device_add
+device: 'serial8250:0.1': device_add
+bus: 'serial-base': add device serial8250:0.1
+serial-base serial8250:0.1: bus: 'serial-base': __driver_probe_device: matched device with driver port
+serial-base serial8250:0.1: bus: 'serial-base': really_probe: probing driver port with device
+port serial8250:0.1: driver: 'port': driver_bound: bound to device
+port serial8250:0.1: bus: 'serial-base': really_probe: bound device to driver port
+device: 'ttyS1': device_add
+device: 'serial8250:0.2': device_add
+bus: 'serial-base': add device serial8250:0.2
+serial-base serial8250:0.2: bus: 'serial-base': __driver_probe_device: matched device with driver port
+serial-base serial8250:0.2: bus: 'serial-base': really_probe: probing driver port with device
+port serial8250:0.2: driver: 'port': driver_bound: bound to device
+port serial8250:0.2: bus: 'serial-base': really_probe: bound device to driver port
+device: 'ttyS2': device_add
+device: 'serial8250:0.3': device_add
+bus: 'serial-base': add device serial8250:0.3
+serial-base serial8250:0.3: bus: 'serial-base': __driver_probe_device: matched device with driver port
+serial-base serial8250:0.3: bus: 'serial-base': really_probe: probing driver port with device
+port serial8250:0.3: driver: 'port': driver_bound: bound to device
+port serial8250:0.3: bus: 'serial-base': really_probe: bound device to driver port
+device: 'ttyS3': device_add
+bus: 'platform': add driver serial8250
+platform serial8250: bus: 'platform': __driver_probe_device: matched device with driver serial8250
+platform serial8250: bus: 'platform': really_probe: probing driver serial8250 with device
+serial8250 serial8250: no default pinctrl state
+serial8250 serial8250: driver: 'serial8250': driver_bound: bound to device
+serial8250 serial8250: bus: 'platform': really_probe: bound device to driver serial8250
+bus: 'pci': add driver exar_serial
+bus: 'pci': add driver 8250_lpss
+bus: 'pci': add driver 8250_mid
+bus: 'pci': add driver 8250_mxpcie
+bus: 'platform': add driver ni16550
+bus: 'pci': add driver serial
+bus: 'pci': add driver 8250_pericom
+bus: 'platform': add driver altera_uart
+bus: 'platform': add driver fsl-linflexuart
+bus: 'pci': add driver jsm
+bus: 'pci': add driver rp2
+device: 'ttynull': device_add
+device: 'cache': device_add
+device: 'index0': device_add
+device: 'index1': device_add
+device: 'index2': device_add
+device: 'index3': device_add
+bus: 'pci': add driver cb710
+bus: 'pci': add driver pch_phub
+device class 'mei': registering
+bus: 'mei': registered
+bus: 'pci': add driver mei_me
+bus: 'pci': add driver alcor_pci
+bus: 'platform': add driver xilinx-sdfec
+bus: 'cxl': add driver cxl_mem
+bus: 'pci': add driver cxl_pci
+device class 'uio': registering
+device: 'vfio': device_add
+device class 'vfio': registering
+device class 'vfio-dev': registering
+VFIO - User Level meta-driver version: 0.3
+bus: 'platform': add driver i8042
+Registering platform device 'i8042'. Parent at platform
+device: 'i8042': device_add
+bus: 'platform': add device i8042
+platform i8042: bus: 'platform': __driver_probe_device: matched device with driver i8042
+platform i8042: bus: 'platform': really_probe: probing driver i8042 with device
+i8042 i8042: no default pinctrl state
+serio: i8042 KBD port at 0x60,0x64 irq 1
+device: 'serio0': device_add
+bus: 'serio': add device serio0
+serio: i8042 AUX port at 0x60,0x64 irq 12
+i8042 i8042: driver: 'i8042': driver_bound: bound to device
+i8042 i8042: bus: 'platform': really_probe: bound device to driver i8042
+bus: 'serio': add driver serio_raw
+bus: 'serio': add driver atkbd
+bus: 'serio': add driver psmouse
+bus: 'pci': add driver k10temp
+device: 'serio1': device_add
+bus: 'serio': add device serio1
+serio serio1: bus: 'serio': __driver_probe_device: matched device with driver atkbd
+serio serio1: bus: 'serio': really_probe: probing driver atkbd with device
+atkbd serio1: no default pinctrl state
+atkbd serio1: probe with driver atkbd rejects match -19
+serio serio1: bus: 'serio': __driver_probe_device: matched device with driver psmouse
+serio serio1: bus: 'serio': really_probe: probing driver psmouse with device
+psmouse serio1: no default pinctrl state
+bus: 'memstick': registered
+device class 'memstick_host': registering
+bus: 'hid': registered
+bus: 'hid': add driver hid-generic
+bus: 'cxl': add driver cxl_pmu
+sched_clock: Marking stable (356272188, 31738741)->(388611902, -600973)
+device: 'input1': device_add
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input1
+psmouse serio1: driver: 'psmouse': driver_bound: bound to device
+psmouse serio1: bus: 'serio': really_probe: bound device to driver psmouse
+serio serio0: bus: 'serio': __driver_probe_device: matched device with driver atkbd
+serio serio0: bus: 'serio': really_probe: probing driver atkbd with device
+atkbd serio0: no default pinctrl state
+device: 'input2': device_add
+input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+atkbd serio0: driver: 'atkbd': driver_bound: bound to device
+atkbd serio0: bus: 'serio': really_probe: bound device to driver atkbd
+Freeing initrd memory: 4836K
+Freeing unused kernel image (initmem) memory: 360K
+Write protecting kernel text and read-only data: 2820k
+rodata_test: all tests were successful
+Run /init as init process
+  with arguments:
+    /init
+  with environment:
+    HOME=/
+    TERM=linux
+mount (23) used greatest stack depth: 6876 bytes left
+info: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+skip: /proc/version not readable (CONFIG_PROC_FS may be off)
+skip: /sys/kernel not present (CONFIG_SYSFS may be off)
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+skip: procfs not mounted — skipping check-proc
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+skip: sysfs not mounted — skipping check-sysfs
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+ok: no kernel BUG
+ok: no kernel Oops
+ok: no kernel WARNINGs
+ok: kernel version: 7.3.11-rc1+
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+skip: /dev/zero not present
+ok: /dev/console exists
+skip: /dev/urandom and /dev/random not present
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+skip: procfs not mounted — skipping check-kernel
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+skip: /proc/interrupts not available (CONFIG_PROC_FS may be off)
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+skip: /proc/slabinfo not available (CONFIG_SLUB_DEBUG or slab proc support may be off)
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+ok: clocksource active: clocksource: Switched to clocksource tsc
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+skip: no network support (CONFIG_NET likely off)
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+skip: /tmp not mounted as tmpfs (CONFIG_TMPFS may be off)
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+skip: /dev/urandom not present (CONFIG_RANDOM may be off)
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child exit status
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+skip: /proc/sys not present (CONFIG_PROC_SYSCTL may be off)
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+skip: /proc/self/maps not readable — skipping mmap checks
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+ok: SIGTERM terminates background process (status 143)
+ok: SIGKILL terminates background process (status 137)
+ok: SIGUSR1 terminates background process (status 138)
+skip: /proc/self/status: SigBlk not available
+skip: /proc/self/status: SigIgn not available
+skip: /proc/self/status: SigCgt not available
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+skip: 1 MiB pipe test: no /dev/zero or /dev/urandom on this kernel
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+skip: /proc/uptime not available
+ok: clock epoch sane: 1798193150 (2026-12-25T10:05:50Z)
+skip: /proc/uptime advance check: not available
+ok: sleep 0: zero-duration nanosleep exits successfully
+skip: /proc/timer_list not available (CONFIG_POSIX_TIMERS may be disabled)
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+skip: /proc/loadavg not available
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+skip: /proc/self/status: voluntary_ctxt_switches not available
+skip: /proc/self/status: nonvoluntary_ctxt_switches not available
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+skip: inotify not available (CONFIG_INOTIFY_USER may be off or /proc not mounted)
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+skip: /proc/sys/kernel/sem absent (CONFIG_SYSVIPC may be off)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+skip: /proc/net absent (CONFIG_NET or CONFIG_PROC_FS may be off)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+skip: bind mount: /proc/mounts not available
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroups: /sys/fs/cgroup not mounted (CONFIG_CGROUPS may be off)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+skip: proc-sys-vm: procfs absent or vm sysctl unavailable
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+skip: proc-self-extended: /proc/self/fd absent (procfs disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+skip: CONFIG_PID_NS=n (no /proc/self/ns/pid)
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/mnt)
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+skip: CONFIG_NET_NS=n (no /proc/self/ns/net)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+skip: CONFIG_USER_NS=n (no /proc/self/ns/user)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+skip: CONFIG_CGROUP_NS=n (no /proc/self/ns/cgroup)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+skip: CONFIG_TIME_NS=n (no /proc/self/ns/time)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+skip: CONFIG_NAMESPACES=n (no /proc/self/ns/uts)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+skip: not riscv (arch=i686)
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=i686)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: watchdog not enabled for this config (no /tests/watchdog-enabled)
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+skip: perf_event_paranoid absent (CONFIG_PERF_EVENTS=n)
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 4 bytes
+ok: align: 32-bit pointer size (i386)
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+skip: tmpfs too small for 5 GiB sparse file
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+skip: prctl(PR_GET_SECCOMP) failed — seccomp not available
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+skip: io_uring_setup not available
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+skip: timerfd_create failed
+skip: eventfd failed
+skip: signalfd failed
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+skip: AF_UNIX not supported
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+skip: proc/sysfs not available — proc-based field checks skipped
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.11-rc1+ #58 PREEMPT 2026-12-25T09:12:12Z i686
+       PAGESIZE: 4096
+    CLOCKSOURCE: n/a           USER: root uid=0
+           ASLR: n/a DMESG_RESTRICT: n/a  KPTR_RESTRICT: n/a          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+skip: CONFIG_BPF_SYSCALL not available
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+skip: CONFIG_SYSVIPC not available (/proc/sysvipc absent)
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+reboot: Restarting system
