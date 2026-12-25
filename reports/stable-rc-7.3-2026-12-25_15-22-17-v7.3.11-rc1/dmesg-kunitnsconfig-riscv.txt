@@ -1,0 +1,1093 @@
+
+OpenSBI v1.8.1
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 321 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 65 KB
+Firmware Heap Offset        : 0x47000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1464 B (used), 2632 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,srst,pmu,dbcn,fwft,legacy,dbtr,sse
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000080040000-0x000000008005ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x0000000080000000-0x000000008003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region04            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x00000000bfe00000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f4b509
+[    1.134504] OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134603] OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134707] OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+[    1.135612] OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+[    1.135717] OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135799] OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.141692] OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+[    1.141791] OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+[    1.142738] OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+[    1.166597] platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+[    1.177907] ### dt-test ### FAIL of_unittest_lifecycle():3798 One or more lifecycle tests skipped
+BOOT_OK: kernel reached init
+kernel-test: starting 52 tests
+> TEST RUN: 001_print-dmesg
+info: >>> dmesg >>>
+[    0.000000] Booting Linux on hartid 0
+[    0.000000] Linux version 7.3.11-rc1-gf81e55b84457 (benni@bb-82jq) (riscv64-linux-gnu-gcc (GCC) 16.2.1 20260810, LLD 23.1.7) #2 SMP PREEMPT 2026-12-25T14:22:17Z
+[    0.000000] random: crng init done
+[    0.000000] Machine model: riscv-virtio,qemu
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10008
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] SBI DBCN extension detected
+[    0.000000] SBI FWFT extension detected
+[    0.000000] efi: UEFI not found.
+[    0.000000] earlycon: ns16550a0 MMIO:0x0000000010000000 (options '')
+[    0.000000] printk: legacy bootconsole [ns16550a0] enabled
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[    0.000000] OF: reserved mem: 0x0000000080040000..0x000000008005ffff (128 KiB) nomap non-reusable mmode_resv0@80040000
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acdfhim
+[    0.000000] riscv: ELF capabilities acdfim
+[    0.000000] Queued spinlock using Ziccrse: enabled
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000080000000-0x00000000bfffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008005ffff]
+[    0.000000]   node   0: [mem 0x0000000080060000-0x00000000bfffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000bfffffff]
+[    0.000000] percpu: Embedded 31 pages/cpu s89304 r8192 d29480 u126976
+[    0.000000] pcpu-alloc: s89304 r8192 d29480 u126976 alloc=31*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: console=ttyS0 earlycon panic=5 quiet
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 1MB
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x00000000bdd00000-0x00000000bde00000] (1MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 262144
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns
+[    0.000065] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns
+[    0.000184] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.007957] Console: colour dummy device 80x25
+[    0.009776] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)
+[    0.009911] pid_max: default: 32768 minimum: 301
+[    0.016494] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.016568] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.024876] VFS: Finished mounting rootfs on nullfs
+[    0.055263] riscv: ELF compat mode supported
+[    0.055531] ASID allocator using 16 bits (65536 entries)
+[    0.057003] rcu: Hierarchical SRCU implementation.
+[    0.057050] rcu: 	Max phase no-delay instances is 1000.
+[    0.060250] EFI services will not be available.
+[    0.060893] smp: Bringing up secondary CPUs ...
+[    0.061587] smp: Brought up 1 node, 1 CPU
+[    0.068678] Memory: 973492K/1048576K available (12541K kernel code, 5976K rwdata, 6144K rodata, 2470K init, 478K bss, 71696K reserved, 0K cma-reserved)
+[    0.076255] devtmpfs: initialized
+[    0.086588] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.087317] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.096365] DMI: not present or invalid.
+[    0.098405] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.101793] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.102091] audit: initializing netlink subsys (disabled)
+[    0.105821] thermal_sys: Registered thermal governor 'step_wise'
+[    0.106564] audit: type=2000 audit(0.096:1): state=initialized audit_enabled=0 res=1
+[    0.107116] cpuidle: using governor menu
+[    0.136273] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.136330] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.148854] ACPI: Interpreter disabled.
+[    0.149436] iommu: Default domain type: Translated
+[    0.149501] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.151889] SCSI subsystem initialized
+[    0.152419] libata version 3.00 loaded.
+[    0.153569] usbcore: registered new interface driver usbfs
+[    0.153812] usbcore: registered new interface driver hub
+[    0.153942] usbcore: registered new device driver usb
+[    0.164287] Advanced Linux Sound Architecture Driver Initialized.
+[    0.185792] vgaarb: loaded
+[    0.200130] clocksource: Switched to clocksource riscv_clocksource
+[    0.205677] pnp: PnP ACPI: disabled
+[    0.246353] NET: Registered PF_INET protocol family
+[    0.249124] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.261623] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    0.262642] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.262867] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    0.263260] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.264821] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+[    0.267752] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.273418] RPC: Registered named UNIX socket transport module.
+[    0.273474] RPC: Registered udp transport module.
+[    0.273492] RPC: Registered tcp transport module.
+[    0.274376] RPC: Registered tcp-with-tls transport module.
+[    0.274398] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.291407] cpu0: scalar unaligned word access speed is 5.52x byte access speed (fast)
+[    0.310792] PCI: CLS 0 bytes, default 64
+[    0.321049] Unpacking initramfs...
+[    0.323658] workingset: timestamp_bits=46 (anon: 41) max_order=18 bucket_order=0 (anon: 0)
+[    0.340598] NFS: Registering the id_resolver key type
+[    0.340950] Key type id_resolver registered
+[    0.340992] Key type id_legacy registered
+[    0.342918] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.343012] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.345518] 9p: Installing v9fs 9p2000 file system support
+[    0.351361] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    0.353597] io scheduler mq-deadline registered
+[    0.353683] io scheduler kyber registered
+[    0.353906] io scheduler bfq registered
+[    0.365507] riscv-plic: interrupt-controller@c000000: mapped 96 interrupts with 1 handlers for 2 contexts.
+[    0.381837] pci-host-generic 30000000.pci: host bridge /soc/pci@30000000 ranges:
+[    0.384326] pci-host-generic 30000000.pci:       IO 0x0003000000..0x000300ffff -> 0x0000000000
+[    0.386402] pci-host-generic 30000000.pci:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    0.386497] pci-host-generic 30000000.pci:      MEM 0x0400000000..0x07ffffffff -> 0x0400000000
+[    0.388638] pci-host-generic 30000000.pci: Memory resource size exceeds max for 32 bits
+[    0.389076] pci-host-generic 30000000.pci: ECAM at [mem 0x30000000-0x3fffffff] for [bus 00-ff]
+[    0.393836] pci-host-generic 30000000.pci: PCI host bridge to bus 0000:00
+[    0.395724] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.395815] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.395867] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    0.395886] pci_bus 0000:00: root bus resource [mem 0x400000000-0x7ffffffff]
+[    0.400884] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.419274] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.419345] pci_bus 0000:00: resource 5 [mem 0x40000000-0x7fffffff]
+[    0.419367] pci_bus 0000:00: resource 6 [mem 0x400000000-0x7ffffffff]
+[    0.743167] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.786984] printk: console [ttyS0] disabled
+[    0.797993] 10000000.serial: ttyS0 MMIO:0x0000000010000000 (irq = 12, base_baud = 230400) is a 16550A
+[    0.805406] printk: console [ttyS0] enabled
+[    0.808707] printk: legacy bootconsole [ns16550a0] disabled
+[    0.885152] loop: module loaded
+[    0.908387] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.908417] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.917525] usbcore: registered new interface driver uas
+[    0.917755] usbcore: registered new interface driver usb-storage
+[    0.920229] mousedev: PS/2 mouse device common for all mice
+[    0.930193] goldfish_rtc 101000.rtc: registered as rtc0
+[    0.932337] goldfish_rtc 101000.rtc: setting system clock to 2026-12-25T14:32:11 UTC (1798209131)
+[    0.950306] softdog: initialized. soft_noboot=0 soft_margin=60 sec soft_panic=0 (nowayout=0)
+[    0.950350] softdog:              soft_reboot_cmd=<not set> soft_active_on_boot=0
+[    0.958802] usbcore: registered new interface driver usbhid
+[    0.958835] usbhid: USB HID core driver
+[    0.963003] riscv-pmu-sbi: SBI PMU extension is available
+[    0.963503] riscv-pmu-sbi: 16 firmware and 18 hardware counters
+[    0.963546] riscv-pmu-sbi: Perf sampling/filtering is not supported as sscof extension is not available
+[    0.981054] NET: Registered PF_INET6 protocol family
+[    1.002717] Segment Routing with IPv6
+[    1.002883] In-situ OAM (IOAM) with IPv6
+[    1.005180] NET: Registered PF_PACKET protocol family
+[    1.007349] 9pnet: Installing 9P2000 support
+[    1.007767] Key type dns_resolver registered
+[    1.045120] Freeing initrd memory: 5036K
+[    1.112520] ### dt-test ### start of unittest - you will see error messages
+[    1.119052] ### dt-test ### EXPECT \ : Duplicate name in testcase-data, renamed to "duplicate-name#1"
+[    1.120041] Duplicate name in testcase-data, renamed to "duplicate-name#1"
+[    1.129548] ### dt-test ### EXPECT / : Duplicate name in testcase-data, renamed to "duplicate-name#1"
+[    1.129775] ### dt-test ### pass of_unittest_check_tree_linkage():281
+[    1.129799] ### dt-test ### pass of_unittest_check_tree_linkage():282
+[    1.129897] ### dt-test ### pass of_unittest_check_phandles():390
+[    1.129998] ### dt-test ### pass of_unittest_find_node_by_name():87
+[    1.130046] ### dt-test ### pass of_unittest_find_node_by_name():94
+[    1.130954] ### dt-test ### pass of_unittest_find_node_by_name():98
+[    1.131082] ### dt-test ### pass of_unittest_find_node_by_name():105
+[    1.131118] ### dt-test ### pass of_unittest_find_node_by_name():112
+[    1.131192] ### dt-test ### pass of_unittest_find_node_by_name():116
+[    1.131231] ### dt-test ### pass of_unittest_find_node_by_name():122
+[    1.131263] ### dt-test ### pass of_unittest_find_node_by_name():126
+[    1.131294] ### dt-test ### pass of_unittest_find_node_by_name():130
+[    1.131334] ### dt-test ### pass of_unittest_find_node_by_name():134
+[    1.131378] ### dt-test ### pass of_unittest_find_node_by_name():139
+[    1.131418] ### dt-test ### pass of_unittest_find_node_by_name():144
+[    1.131444] ### dt-test ### pass of_unittest_find_node_by_name():149
+[    1.131483] ### dt-test ### pass of_unittest_find_node_by_name():154
+[    1.131519] ### dt-test ### pass of_unittest_find_node_by_name():160
+[    1.131593] ### dt-test ### pass of_unittest_find_node_by_name():167
+[    1.132526] ### dt-test ### pass of_unittest_find_node_by_name():174
+[    1.132572] ### dt-test ### pass of_unittest_find_node_by_name():179
+[    1.132607] ### dt-test ### pass of_unittest_find_node_by_name():184
+[    1.132685] ### dt-test ### pass of_unittest_dynamic():210
+[    1.132714] ### dt-test ### pass of_unittest_dynamic():217
+[    1.132919] ### dt-test ### pass of_unittest_dynamic():223
+[    1.132979] ### dt-test ### pass of_unittest_dynamic():231
+[    1.133107] ### dt-test ### pass of_unittest_dynamic():235
+[    1.133176] ### dt-test ### pass of_unittest_dynamic():243
+[    1.133226] ### dt-test ### pass of_unittest_dynamic():245
+[    1.134158] ### dt-test ### pass of_unittest_parse_phandle_with_args():413
+[    1.134232] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134278] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134296] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134322] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134342] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134360] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134380] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134398] ### dt-test ### pass of_unittest_parse_phandle_with_args():467
+[    1.134433] ### dt-test ### pass of_unittest_parse_phandle_with_args():478
+[    1.134458] ### dt-test ### pass of_unittest_parse_phandle_with_args():481
+[    1.134474] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134504] OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134560] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134577] ### dt-test ### pass of_unittest_parse_phandle_with_args():495
+[    1.134590] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134603] OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134649] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: could not get #phandle-cells-missing for /testcase-data/phandle-tests/provider1
+[    1.134666] ### dt-test ### pass of_unittest_parse_phandle_with_args():506
+[    1.134682] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: could not find phandle
+[    1.134707] OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+[    1.134743] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: could not find phandle
+[    1.134759] ### dt-test ### pass of_unittest_parse_phandle_with_args():520
+[    1.135588] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: could not find phandle
+[    1.135612] OF: /testcase-data/phandle-tests/consumer-a: could not find phandle 12345678
+[    1.135643] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: could not find phandle
+[    1.135669] ### dt-test ### pass of_unittest_parse_phandle_with_args():531
+[    1.135689] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135717] OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135753] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135769] ### dt-test ### pass of_unittest_parse_phandle_with_args():545
+[    1.135782] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135799] OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135828] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-a: #phandle-cells = 3 found 1
+[    1.135845] ### dt-test ### pass of_unittest_parse_phandle_with_args():556
+[    1.140130] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():587
+[    1.141131] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141407] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141436] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141472] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141503] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141524] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141562] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141595] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141615] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():653
+[    1.141655] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():664
+[    1.141672] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+[    1.141692] OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+[    1.141738] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-b: could not get #phandle-missing-cells for /testcase-data/phandle-tests/provider1
+[    1.141755] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():677
+[    1.141770] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+[    1.141791] OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+[    1.141822] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-b: could not find phandle 12345678
+[    1.142695] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():690
+[    1.142717] ### dt-test ### EXPECT \ : OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+[    1.142738] OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+[    1.142771] ### dt-test ### EXPECT / : OF: /testcase-data/phandle-tests/consumer-b: #phandle-cells = 2 found 1
+[    1.142789] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():703
+[    1.142815] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.142832] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.142840] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.142847] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.142855] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.142862] ### dt-test ### pass of_unittest_parse_phandle_with_args_map():706
+[    1.143027] ### dt-test ### pass of_unittest_printf_one():305
+[    1.143082] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143111] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143168] ### dt-test ### pass of_unittest_printf_one():305
+[    1.143188] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143205] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143222] ### dt-test ### pass of_unittest_printf_one():305
+[    1.143230] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143239] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143254] ### dt-test ### pass of_unittest_printf_one():305
+[    1.143263] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143271] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143287] ### dt-test ### pass of_unittest_printf_one():305
+[    1.143296] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143305] ### dt-test ### pass of_unittest_printf_one():315
+[    1.143359] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145635] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145653] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145694] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145704] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145712] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145755] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145769] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145778] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145798] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145808] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145817] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145876] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145889] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145898] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145915] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145923] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145933] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145956] ### dt-test ### pass of_unittest_printf_one():305
+[    1.145966] ### dt-test ### pass of_unittest_printf_one():315
+[    1.145975] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146038] ### dt-test ### pass of_unittest_printf_one():305
+[    1.146048] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146057] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146074] ### dt-test ### pass of_unittest_printf_one():305
+[    1.146084] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146093] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146111] ### dt-test ### pass of_unittest_printf_one():305
+[    1.146122] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146133] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146160] ### dt-test ### pass of_unittest_printf_one():305
+[    1.146171] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146180] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146275] ### dt-test ### pass of_unittest_printf_one():305
+[    1.146288] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146299] ### dt-test ### pass of_unittest_printf_one():315
+[    1.146346] ### dt-test ### pass of_unittest_property_string():727
+[    1.147435] ### dt-test ### pass of_unittest_property_string():729
+[    1.147463] ### dt-test ### pass of_unittest_property_string():731
+[    1.147490] ### dt-test ### pass of_unittest_property_string():733
+[    1.147516] ### dt-test ### pass of_unittest_property_string():735
+[    1.147540] ### dt-test ### pass of_unittest_property_string():737
+[    1.147576] ### dt-test ### pass of_unittest_property_string():739
+[    1.147647] ### dt-test ### pass of_unittest_property_string():743
+[    1.147673] ### dt-test ### pass of_unittest_property_string():745
+[    1.147707] ### dt-test ### pass of_unittest_property_string():747
+[    1.147731] ### dt-test ### pass of_unittest_property_string():749
+[    1.147783] ### dt-test ### pass of_unittest_property_string():753
+[    1.147827] ### dt-test ### pass of_unittest_property_string():756
+[    1.147867] ### dt-test ### pass of_unittest_property_string():758
+[    1.148941] ### dt-test ### pass of_unittest_property_string():760
+[    1.148985] ### dt-test ### pass of_unittest_property_string():762
+[    1.149021] ### dt-test ### pass of_unittest_property_string():765
+[    1.149117] ### dt-test ### pass of_unittest_property_string():768
+[    1.149170] ### dt-test ### pass of_unittest_property_string():770
+[    1.149203] ### dt-test ### pass of_unittest_property_string():773
+[    1.149233] ### dt-test ### pass of_unittest_property_string():778
+[    1.149256] ### dt-test ### pass of_unittest_property_string():780
+[    1.149282] ### dt-test ### pass of_unittest_property_string():782
+[    1.149306] ### dt-test ### pass of_unittest_property_string():785
+[    1.149334] ### dt-test ### pass of_unittest_property_string():789
+[    1.149366] ### dt-test ### pass of_unittest_property_string():792
+[    1.149405] ### dt-test ### pass of_unittest_property_string():797
+[    1.149437] ### dt-test ### pass of_unittest_property_string():800
+[    1.149471] ### dt-test ### pass of_unittest_property_string():803
+[    1.149494] ### dt-test ### pass of_unittest_property_string():806
+[    1.149524] ### dt-test ### pass of_unittest_property_string():811
+[    1.149557] ### dt-test ### pass of_unittest_property_string():816
+[    1.149597] ### dt-test ### pass of_unittest_property_string():819
+[    1.149626] ### dt-test ### pass of_unittest_property_string():822
+[    1.149705] ### dt-test ### pass of_unittest_parse_interrupts():1558
+[    1.149733] ### dt-test ### pass of_unittest_parse_interrupts():1558
+[    1.149749] ### dt-test ### pass of_unittest_parse_interrupts():1558
+[    1.149763] ### dt-test ### pass of_unittest_parse_interrupts():1558
+[    1.150758] ### dt-test ### pass of_unittest_parse_interrupts():1604
+[    1.150822] ### dt-test ### pass of_unittest_parse_interrupts():1604
+[    1.150854] ### dt-test ### pass of_unittest_parse_interrupts():1604
+[    1.150885] ### dt-test ### pass of_unittest_parse_interrupts():1604
+[    1.150953] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151002] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151025] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151050] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151078] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151111] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151152] ### dt-test ### pass of_unittest_parse_interrupts_extended():1684
+[    1.151286] ### dt-test ### pass of_unittest_parse_interrupt_map():1744
+[    1.152106] ### dt-test ### pass of_unittest_parse_interrupt_map():1752
+[    1.152154] ### dt-test ### pass of_unittest_parse_interrupt_map():1760
+[    1.152176] ### dt-test ### pass of_unittest_parse_interrupt_map():1767
+[    1.152203] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152219] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152237] ### dt-test ### pass of_unittest_parse_interrupt_map():1778
+[    1.152256] ### dt-test ### pass of_unittest_parse_interrupt_map():1782
+[    1.152281] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152307] ### dt-test ### pass of_unittest_parse_interrupt_map():1752
+[    1.152323] ### dt-test ### pass of_unittest_parse_interrupt_map():1760
+[    1.152332] ### dt-test ### pass of_unittest_parse_interrupt_map():1767
+[    1.152339] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152346] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152352] ### dt-test ### pass of_unittest_parse_interrupt_map():1778
+[    1.152359] ### dt-test ### pass of_unittest_parse_interrupt_map():1782
+[    1.152366] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152374] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152382] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152391] ### dt-test ### pass of_unittest_parse_interrupt_map():1752
+[    1.152406] ### dt-test ### pass of_unittest_parse_interrupt_map():1760
+[    1.152414] ### dt-test ### pass of_unittest_parse_interrupt_map():1767
+[    1.152421] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152428] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152436] ### dt-test ### pass of_unittest_parse_interrupt_map():1778
+[    1.152443] ### dt-test ### pass of_unittest_parse_interrupt_map():1782
+[    1.152450] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152458] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152467] ### dt-test ### pass of_unittest_parse_interrupt_map():1752
+[    1.152481] ### dt-test ### pass of_unittest_parse_interrupt_map():1760
+[    1.152489] ### dt-test ### pass of_unittest_parse_interrupt_map():1767
+[    1.152496] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152503] ### dt-test ### pass of_unittest_parse_interrupt_map():1773
+[    1.152510] ### dt-test ### pass of_unittest_parse_interrupt_map():1778
+[    1.152518] ### dt-test ### pass of_unittest_parse_interrupt_map():1782
+[    1.152524] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152532] ### dt-test ### pass of_unittest_parse_interrupt_map():1788
+[    1.152557] ### dt-test ### pass of_unittest_parse_interrupt_map():1798
+[    1.154108] ### dt-test ### pass of_unittest_dma_get_max_cpu_address():1142
+[    1.154325] ### dt-test ### pass of_unittest_dma_ranges_one():1163
+[    1.154415] ### dt-test ### pass of_unittest_dma_ranges_one():1181
+[    1.154436] ### dt-test ### pass of_unittest_dma_ranges_one():1184
+[    1.155399] ### dt-test ### pass of_unittest_dma_ranges_one():1163
+[    1.155412] ### dt-test ### pass of_unittest_dma_ranges_one():1181
+[    1.155420] ### dt-test ### pass of_unittest_dma_ranges_one():1184
+[    1.155611] ### dt-test ### pass of_unittest_dma_ranges_one():1163
+[    1.155621] ### dt-test ### pass of_unittest_dma_ranges_one():1181
+[    1.155628] ### dt-test ### pass of_unittest_dma_ranges_one():1184
+[    1.155760] ### dt-test ### pass of_unittest_pci_dma_ranges():1232
+[    1.155783] ### dt-test ### pass of_unittest_pci_dma_ranges():1235
+[    1.155810] ### dt-test ### pass of_unittest_pci_dma_ranges():1238
+[    1.155863] ### dt-test ### pass of_unittest_pci_dma_ranges():1242
+[    1.155881] ### dt-test ### pass of_unittest_pci_dma_ranges():1245
+[    1.156913] ### dt-test ### pass of_unittest_pci_dma_ranges():1248
+[    1.157193] ### dt-test ### pass of_unittest_pci_empty_dma_ranges():1282
+[    1.157228] ### dt-test ### pass of_unittest_pci_empty_dma_ranges():1285
+[    1.157252] ### dt-test ### pass of_unittest_pci_empty_dma_ranges():1288
+[    1.157450] ### dt-test ### pass of_unittest_bus_ranges():1316
+[    1.157474] ### dt-test ### pass of_unittest_bus_ranges():1318
+[    1.157496] ### dt-test ### pass of_unittest_bus_ranges():1321
+[    1.157517] ### dt-test ### pass of_unittest_bus_ranges():1324
+[    1.157558] ### dt-test ### pass of_unittest_bus_ranges():1329
+[    1.157618] ### dt-test ### pass of_unittest_bus_ranges():1337
+[    1.157640] ### dt-test ### pass of_unittest_bus_ranges():1341
+[    1.157662] ### dt-test ### pass of_unittest_bus_ranges():1344
+[    1.157684] ### dt-test ### pass of_unittest_bus_ranges():1347
+[    1.157715] ### dt-test ### pass of_unittest_bus_ranges():1337
+[    1.158558] ### dt-test ### pass of_unittest_bus_ranges():1351
+[    1.158585] ### dt-test ### pass of_unittest_bus_ranges():1354
+[    1.158604] ### dt-test ### pass of_unittest_bus_ranges():1357
+[    1.158761] ### dt-test ### pass of_unittest_bus_3cell_ranges():1390
+[    1.158785] ### dt-test ### pass of_unittest_bus_3cell_ranges():1393
+[    1.158809] ### dt-test ### pass of_unittest_bus_3cell_ranges():1396
+[    1.158833] ### dt-test ### pass of_unittest_bus_3cell_ranges():1399
+[    1.158882] ### dt-test ### pass of_unittest_bus_3cell_ranges():1403
+[    1.158904] ### dt-test ### pass of_unittest_bus_3cell_ranges():1406
+[    1.158923] ### dt-test ### pass of_unittest_bus_3cell_ranges():1409
+[    1.158941] ### dt-test ### pass of_unittest_bus_3cell_ranges():1412
+[    1.159045] ### dt-test ### pass of_unittest_reg():1436
+[    1.159065] ### dt-test ### pass of_unittest_reg():1438
+[    1.159159] ### dt-test ### pass of_unittest_reg():1450
+[    1.160069] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160111] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160176] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160185] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160245] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160253] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160298] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160305] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160414] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160424] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160479] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160488] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160539] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160545] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160596] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160603] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.160654] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.160661] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.161729] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.161741] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.161799] ### dt-test ### pass of_unittest_check_addr():1485
+[    1.161805] ### dt-test ### pass of_unittest_check_addr():1487
+[    1.161905] ### dt-test ### pass of_unittest_match_node():1933
+[    1.161943] ### dt-test ### pass of_unittest_match_node():1933
+[    1.161964] ### dt-test ### pass of_unittest_match_node():1933
+[    1.161982] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162000] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162019] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162039] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162058] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162080] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162101] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162121] ### dt-test ### pass of_unittest_match_node():1933
+[    1.162150] ### dt-test ### pass of_unittest_match_node():1933
+[    1.165401] ### dt-test ### pass of_unittest_platform_populate():1957
+[    1.165577] ### dt-test ### pass of_unittest_platform_populate():1961
+[    1.166497] ### dt-test ### pass of_unittest_platform_populate():1967
+[    1.166512] ### dt-test ### EXPECT \ : platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+[    1.166597] platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+[    1.166713] ### dt-test ### EXPECT / : platform testcase-data:testcase-device2: error -ENXIO: IRQ index 0 not found
+[    1.166735] ### dt-test ### pass of_unittest_platform_populate():1977
+[    1.166795] ### dt-test ### pass of_unittest_platform_populate():1982
+[    1.167029] ### dt-test ### pass of_unittest_platform_populate():1988
+[    1.173735] ### dt-test ### pass of_unittest_platform_populate():2010
+[    1.173789] ### dt-test ### pass of_unittest_platform_populate():2010
+[    1.176606] ### dt-test ### pass of_unittest_platform_populate():2020
+[    1.176638] ### dt-test ### pass of_unittest_platform_populate():2020
+[    1.176671] ### dt-test ### pass of_unittest_platform_populate():2020
+[    1.176689] ### dt-test ### pass of_unittest_platform_populate():2020
+[    1.177907] ### dt-test ### FAIL of_unittest_lifecycle():3798 One or more lifecycle tests skipped
+[    1.177999] ### dt-test ### pass of_unittest_check_tree_linkage():281
+[    1.178007] ### dt-test ### pass of_unittest_check_tree_linkage():282
+[    1.178022] ### dt-test ### end of unittest - 295 passed, 1 failed
+[    2.020900] clk: Disabling unused clocks
+[    2.021376] PM: genpd: Disabling unused power domains
+[    2.021489] ALSA device list:
+[    2.021545]   No soundcards found.
+[    2.021757] KTAP version 1
+[    2.021820] 1..3
+[    2.022451]     KTAP version 1
+[    2.022480]     # Subtest: example_init
+[    2.022616]     # module: kunit_example_test
+[    2.022824]     # is_init: true
+[    2.022874]     1..1
+[    2.027640]     ok 1 example_init_test
+[    2.027819] ok 1 example_init
+[    2.029243] ok 2 example_skip_suite # SKIP Test suite expected to be skipped
+[    2.029300]     # example: initializing suite
+[    2.029327]     KTAP version 1
+[    2.029334]     # Subtest: example
+[    2.029342]     # module: kunit_example_test
+[    2.029356]     1..11
+[    2.029680]     # example_simple_test: initializing
+[    2.029966]     # example_simple_test: cleaning up
+[    2.030109]     ok 1 example_simple_test
+[    2.030308]     # example_skip_test: initializing
+[    2.030340]     # example_skip_test: You should not see a line below.
+[    2.030604]     # example_skip_test: cleaning up
+[    2.030754]     ok 2 example_skip_test # SKIP this test should be skipped
+[    2.030936]     # example_mark_skipped_test: initializing
+[    2.030974]     # example_mark_skipped_test: You should see a line below.
+[    2.031007]     # example_mark_skipped_test: You should see this line.
+[    2.031250]     # example_mark_skipped_test: cleaning up
+[    2.031363]     ok 3 example_mark_skipped_test # SKIP this test should be skipped
+[    2.031537]     # example_all_expect_macros_test: initializing
+[    2.031829]     # example_all_expect_macros_test: cleaning up
+[    2.032101]     ok 4 example_all_expect_macros_test
+[    2.032278]     # example_static_stub_test: initializing
+[    2.033051]     # example_static_stub_test: cleaning up
+[    2.033121]     ok 5 example_static_stub_test
+[    2.033346]     # example_static_stub_using_fn_ptr_test: initializing
+[    2.033631]     # example_static_stub_using_fn_ptr_test: cleaning up
+[    2.033738]     ok 6 example_static_stub_using_fn_ptr_test
+[    2.033948]     # example_priv_test: initializing
+[    2.034464]     # example_priv_test: cleaning up
+[    2.034647]     ok 7 example_priv_test
+[    2.034744]         KTAP version 1
+[    2.034816]         # Subtest: example_params_test
+[    2.035024]     # example_params_test: initializing
+[    2.035348]     # example_params_test: cleaning up
+[    2.035438]         ok 1 example value 3 # SKIP unsupported param value 3
+[    2.035658]     # example_params_test: initializing
+[    2.037314]     # example_params_test: cleaning up
+[    2.037387]         ok 2 example value 2
+[    2.037614]     # example_params_test: initializing
+[    2.037833]     # example_params_test: cleaning up
+[    2.037897]         ok 3 example value 1
+[    2.038111]     # example_params_test: initializing
+[    2.038335]     # example_params_test: cleaning up
+[    2.038397]         ok 4 example value 0 # SKIP unsupported param value 0
+[    2.038511]     # example_params_test: pass:2 fail:0 skip:2 total:4
+[    2.038540]     ok 8 example_params_test
+[    2.038689]         KTAP version 1
+[    2.038698]         # Subtest: example_params_test_with_init
+[    2.038712]         1..4
+[    2.038889]     # example_params_test_with_init: initializing
+[    2.039294]     # example_params_test_with_init: cleaning up
+[    2.039364]         ok 1 example check if 3 is less than or equal to 3
+[    2.039533]     # example_params_test_with_init: initializing
+[    2.039791]     # example_params_test_with_init: cleaning up
+[    2.039858]         ok 2 example check if 2 is less than or equal to 3
+[    2.040584]     # example_params_test_with_init: initializing
+[    2.040800]     # example_params_test_with_init: cleaning up
+[    2.040862]         ok 3 example check if 1 is less than or equal to 3
+[    2.041071]     # example_params_test_with_init: initializing
+[    2.041354]     # example_params_test_with_init: cleaning up
+[    2.041418]         ok 4 example check if 0 is less than or equal to 3
+[    2.041465]     # example_params_test_with_init: pass:4 fail:0 skip:0 total:4
+[    2.041483]     ok 9 example_params_test_with_init
+[    2.041509]     # example_params_test_with_init_dynamic_arr: initializing parameterized test
+[    2.041590]         KTAP version 1
+[    2.041600]         # Subtest: example_params_test_with_init_dynamic_arr
+[    2.041609]         1..6
+[    2.041823]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.042070]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.042135]         ok 1 fibonacci param: 0
+[    2.042366]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.042571]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.042634]         ok 2 fibonacci param: 1
+[    2.042849]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.043058]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.043120]         ok 3 fibonacci param: 1
+[    2.043374]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.043587]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.043650]         ok 4 fibonacci param: 2
+[    2.043849]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.044430]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.044499]         ok 5 fibonacci param: 3
+[    2.044711]     # example_params_test_with_init_dynamic_arr: initializing
+[    2.044919]     # example_params_test_with_init_dynamic_arr: cleaning up
+[    2.044981]         ok 6 fibonacci param: 5
+[    2.045024]     # example_params_test_with_init_dynamic_arr: exiting parameterized test
+[    2.045097]     # example_params_test_with_init_dynamic_arr: pass:6 fail:0 skip:0 total:6
+[    2.045115]     ok 10 example_params_test_with_init_dynamic_arr
+[    2.045310]     # example_slow_test: initializing
+[    2.045534]     # example_slow_test: cleaning up
+[    2.045674]     # example_slow_test.speed: slow
+[    2.045711]     ok 11 example_slow_test
+[    2.045745]     # example: exiting suite
+[    2.045784] # example: pass:9 fail:0 skip:2 total:11
+[    2.045825] # Totals: pass:18 fail:0 skip:4 total:22
+[    2.045861] ok 3 example
+[    2.099157] Freeing unused kernel image (initmem) memory: 2468K
+[    2.099658] Run /init as init process
+[    2.099684]   with arguments:
+[    2.099699]     /init
+[    2.099719]   with environment:
+[    2.099733]     HOME=/
+[    2.099746]     TERM=linux
+info: <<< dmesg <<<
+< TEST PASS: 001_print-dmesg
+> TEST RUN: 001_smoke
+ok: shell arithmetic
+ok: /dev/null writable
+ok: /proc/version contains Linux
+ok: /sys/kernel exists
+< TEST PASS: 001_smoke
+> TEST RUN: 010_check-proc
+ok: /proc/version
+ok: /proc/cpuinfo has processor entry
+ok: /proc/meminfo MemTotal=984384kB
+ok: /proc/uptime=2s
+ok: /proc/cmdline has console=
+ok: /proc/filesystems readable
+< TEST PASS: 010_check-proc
+> TEST RUN: 020_check-sysfs
+ok: /sys/kernel exists
+ok: /sys/class exists
+ok: /sys/bus exists
+ok: /sys/devices exists
+skip: /sys/kernel/osrelease not readable
+skip: /sys/kernel/hostname not readable
+ok: /sys/class/tty exists
+ok: /sys/power exists
+< TEST PASS: 020_check-sysfs
+> TEST RUN: 030_check-dmesg
+ok: no kernel BUG
+ok: no kernel Oops
+ok: no kernel WARNINGs
+ok: kernel version: 7.3.11-rc1-gf81e55b84457
+< TEST PASS: 030_check-dmesg
+> TEST RUN: 040_check-devnodes
+ok: /dev/null: write OK
+ok: /dev/null: read returns empty
+ok: /dev/zero: read 1 byte
+ok: /dev/console exists
+ok: /dev/urandom readable
+ok: /dev/kmsg exists
+< TEST PASS: 040_check-devnodes
+> TEST RUN: 050_check-kernel
+ok: osrelease=7.3.11-rc1-gf81e55b84457
+ok: ostype=Linux
+ok: pid_max=32768
+ok: panic_timeout=5
+ok: hostname=(none)
+info: entropy_avail=256 bits
+ok: arch=riscv64
+< TEST PASS: 050_check-kernel
+> TEST RUN: 060_check-tmpfs
+ok: tmpfs write/read
+< TEST PASS: 060_check-tmpfs
+> TEST RUN: 070_check-proc-interrupts
+ok: /proc/interrupts readable with interrupt entries
+< TEST PASS: 070_check-proc-interrupts
+> TEST RUN: 080_check-slabinfo
+ok: /proc/slabinfo has 149 entries
+< TEST PASS: 080_check-slabinfo
+> TEST RUN: 090_check-clocksource
+ok: clocksource active: riscv_clocksource
+< TEST PASS: 090_check-clocksource
+> TEST RUN: 100_network-loopback
+ok: loopback interface up
+ok: loopback has 127.0.0.1
+ok: ping 127.0.0.1
+< TEST PASS: 100_network-loopback
+> TEST RUN: 110_tmpfs-stress
+ok: tmpfs 1MiB write
+ok: tmpfs file size correct (1048576 bytes)
+ok: tmpfs 1MiB read
+ok: tmpfs 20 small file allocations
+< TEST PASS: 110_tmpfs-stress
+> TEST RUN: 120_rng
+ok: /dev/urandom read 512 bytes
+ok: /dev/urandom read 4096 bytes (one page)
+ok: /dev/random present
+< TEST PASS: 120_rng
+> TEST RUN: 130_fork-exec
+ok: fork/exec single subprocess
+ok: subprocess exit code propagated (42)
+ok: 20 sequential fork/exec cycles
+ok: subprocess stdout capture
+ok: background child exit status
+< TEST PASS: 130_fork-exec
+> TEST RUN: 140_sysctl
+ok: kernel.pid_max = 32768
+ok: kernel.hostname = (none)
+ok: kernel.hostname write/read/restore
+ok: kernel.panic = 5
+ok: vm.swappiness = 60
+< TEST PASS: 140_sysctl
+> TEST RUN: 150_mmap
+ok: VMA table has 9 entries
+ok: [stack] VMA present
+ok: anonymous VMAs present
+ok: parent VMA table stable after fork/exec (9 entries)
+ok: /proc/meminfo: MemTotal present
+ok: /proc/meminfo: AnonPages present
+ok: /proc/meminfo: PageTables present
+< TEST PASS: 150_mmap
+> TEST RUN: 160_signal
+ok: kill -0 self (process existence check)
+ok: SIGTERM terminates background process (status 143)
+ok: SIGKILL terminates background process (status 137)
+ok: SIGUSR1 terminates background process (status 138)
+ok: /proc/self/status: SigBlk present
+ok: /proc/self/status: SigIgn present
+ok: /proc/self/status: SigCgt present
+< TEST PASS: 160_signal
+> TEST RUN: 170_pipe
+ok: basic pipe data flow
+ok: multi-stage pipe (3 processes)
+ok: pipe exit code: match returns 0
+ok: pipe exit code: no-match returns non-zero
+ok: 1 MiB through pipe intact (1048576 bytes)
+ok: 10 sequential writes through pipe all received
+< TEST PASS: 170_pipe
+> TEST RUN: 180_timer
+ok: /proc/uptime readable: 7.12s
+ok: clock epoch sane: 1798209137 (2026-12-25T14:32:17Z)
+ok: /proc/uptime advances after 1 s sleep: 7s → 8s
+ok: sleep 0: zero-duration nanosleep exits successfully
+ok: /proc/timer_list: hrtimer infrastructure present
+< TEST PASS: 180_timer
+> TEST RUN: 190_scheduler
+ok: /proc/loadavg readable: 0.00 0.00 0.00 1/50 326
+ok: /proc/loadavg format valid (load1 load5 load15 running/total lastpid)
+ok: nice -n 10: below-default scheduling priority
+ok: nice -n -5: above-default scheduling priority (CAP_SYS_NICE)
+ok: /proc/self/status: voluntary_ctxt_switches = 0
+ok: /proc/self/status: nonvoluntary_ctxt_switches = 4
+skip: /proc/schedstat not available (CONFIG_SCHEDSTATS may be disabled)
+< TEST PASS: 190_scheduler
+> TEST RUN: 200_inotify
+ok: inotify/max_queued_events = 16384
+ok: inotify/max_user_instances = 128
+ok: inotify/max_user_watches = 8335
+< TEST PASS: 200_inotify
+> TEST RUN: 210_futex
+skip: futex_private_hash_size absent (kernel < 6.x or CONFIG_FUTEX may be off)
+ok: /proc/sys/kernel/sem present (SysV IPC + futex path active)
+< TEST PASS: 210_futex
+> TEST RUN: 220_proc-net
+ok: /proc/net/dev: readable with interface table header
+ok: /proc/net/sockstat: readable with socket counters
+ok: /proc/net/protocols: readable
+ok: /proc/net/if_inet6: present (IPv6 enabled)
+< TEST PASS: 220_proc-net
+> TEST RUN: 230_bind-mount
+ok: bind mount: file visible at alias path
+ok: bind mount: entry present in /proc/mounts
+< TEST PASS: 230_bind-mount
+> TEST RUN: 240_cgroups
+skip: cgroup v2 not active (cgroup.controllers absent; v1-only or not unified)
+< TEST PASS: 240_cgroups
+> TEST RUN: 250_debug-42
+skip: debug_42: /proc/debug_42 not available (CONFIG_DEBUG_42 or CONFIG_PROC_FS not built in — rebuild with CANARY=1)
+< TEST PASS: 250_debug-42
+> TEST RUN: 260_vfs-links
+ok: symlink created
+ok: readlink returns target path
+ok: dangling symlink: -e is false
+ok: hard link created
+ok: hard link: initial content readable
+ok: hard link: write to original visible through alias
+ok: FIFO: mkfifo created named pipe
+ok: FIFO: open and close succeeded
+< TEST PASS: 260_vfs-links
+> TEST RUN: 270_proc-sys-vm
+ok: overcommit_memory=0 (valid: 0/1/2)
+ok: swappiness=60 (valid: 0–200)
+ok: dirty_ratio=20 (valid: 1–100)
+ok: dirty_background_ratio=10 (valid: 1–100)
+ok: /proc/buddyinfo: Node line present
+ok: /proc/zoneinfo: Node 0 present
+< TEST PASS: 270_proc-sys-vm
+> TEST RUN: 280_proc-self-extended
+ok: /proc/self/fd/0 exists
+ok: /proc/self/fd/1 exists
+ok: /proc/self/fd/2 exists
+ok: /proc/self/fd: 4 descriptors open (>= 3)
+ok: /proc/self/fdinfo/1: pos field present
+ok: /proc/self/fdinfo/1: flags field present
+ok: /proc/self/limits: Max open files line present
+ok: /proc/self/limits: Max processes line present
+skip: /proc/self/io: absent (CONFIG_TASK_IO_ACCOUNTING disabled)
+< TEST PASS: 280_proc-self-extended
+> TEST RUN: 290_ns-uts-ipc
+ok: nsfs uts: uts:[4026531838]
+ok: nsfs ipc: ipc:[4026531839]
+ok: nsfs pid: pid:[4026531836]
+ok: nsfs mnt: mnt:[4026531832]
+ok: nsfs net: net:[4026531833]
+ok: nsfs user: present
+ok: nsfs cgroup: present
+ok: nsfs time: present
+ok: user/max_uts_namespaces: 3957
+ok: user/max_ipc_namespaces: 3957
+ok: user/max_pid_namespaces: 3957
+ok: user/max_net_namespaces: 3957
+ok: UTS: hostname isolated in unshare -u
+ok: UTS: host hostname unchanged after child
+ok: UTS: clone inode change + hostname via ns-uts
+ok: IPC: clone inode change via ns-ipc
+ok: IPC: semaphore isolated in new IPC ns
+< TEST PASS: 290_ns-uts-ipc
+> TEST RUN: 300_ns-pid
+ok: user/max_pid_namespaces: 3957
+ok: PID: inode changes in new pid ns (unshare -fp)
+ok: PID: clone PID=1 + NSpid entries verified via ns-pid
+ok: PID: init-death cascade SIGKILL verified
+< TEST PASS: 300_ns-pid
+> TEST RUN: 310_ns-mount
+ok: mount: nsfs /proc/self/ns/mnt: mnt:[4026531832]
+ok: mount: MS_MOVE works in new mount ns
+ok: mount: mknod allowed on user-ns-mounted tmpfs (SB_I_NODEV ok)
+ok: mount: shared->slave->private propagation tree ok (propagate_mnt no crash)
+ok: mount: pivot_root succeeds in new mount ns
+< TEST PASS: 310_ns-mount
+> TEST RUN: 320_ns-net
+ok: user/max_net_namespaces: 3957
+ok: net: inode changes in new net ns (unshare -n)
+ok: net: clone inode change via ns-net
+ok: net: /proc/net isolated in new net ns (no init_net leak)
+< TEST PASS: 320_ns-net
+> TEST RUN: 330_ns-user
+ok: user/max_user_namespaces: 3957
+ok: user: inode changes in new user ns (unshare -U)
+ok: user: appears as uid 0 inside user ns (unshare -U -r)
+ok: user: uid_map written and verified via ns-user
+ok: user: nested user ns 6-range uid_map accepted (CVE-2018-18955 ok)
+< TEST PASS: 330_ns-user
+> TEST RUN: 340_ns-cgroup
+ok: cgroup: nsfs /proc/self/ns/cgroup: cgroup:[4026531835]
+ok: cgroup: /sys/fs/cgroup present
+skip: cgroup: cgroup.controllers not readable (cgroup v1 or not mounted)
+ok: cgroup: ns inode + /sys/fs/cgroup accessible in new cgroup ns
+ok: cgroup: release-agent write denied from user ns (CVE-2022-0492 ok)
+< TEST PASS: 340_ns-cgroup
+> TEST RUN: 350_ns-time
+ok: nsfs time: time:[4026531834]
+ok: time: /proc/self/timens_offsets readable
+ok: time: CLOCK_MONOTONIC +100s offset applied correctly in new time ns
+ok: time: setns CLONE_NEWTIME correctly denied from multi-threaded process (CVE-2023-23586 ok)
+< TEST PASS: 350_ns-time
+> TEST RUN: 360_ns-setns
+ok: setns: self-setns on /proc/self/ns/uts succeeded
+ok: setns: entered foreign UTS namespace via ns-uts setns
+ok: setns: ns-net clone (net namespace setns path exercised)
+< TEST PASS: 360_ns-setns
+> TEST RUN: 370_riscv-isa
+ok: ISA string: rv64imafdch_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicsr_zifencei_zihintntl_zihintpause_zihpm_za64rs_zaamo_zalrsc_zawrs_zfa_zca_zcd_zba_zbb_zbc_zbs_sstc_svadu_svvptc
+ok: 64-bit ISA
+ok: extension i
+ok: extension m
+ok: extension a
+ok: extension f
+ok: extension d
+ok: extension c
+< TEST PASS: 370_riscv-isa
+> TEST RUN: 380_arm64-features
+skip: not arm64 (arch=riscv64)
+< TEST PASS: 380_arm64-features
+> TEST RUN: 390_watchdog
+skip: softlockup: /proc/sys/kernel/watchdog absent (CONFIG_SOFTLOCKUP_DETECTOR not set)
+ok: device: /dev/watchdog present
+ok: device: /dev/watchdog is a character device
+ok: sysfs: watchdog0 registered
+ok: sysfs: watchdog0 identity='Software Watchdog'
+ok: sysfs: watchdog0 timeout=60s
+ok: sysfs: watchdog0 state=inactive
+ok: sysfs: watchdog0 nowayout=0
+ok: sysfs: watchdog0 is target device for /dev/watchdog
+ok: sysfs: 1 watchdog device(s) enumerated
+ok: device: magic-close write succeeded (timer disarmed)
+ok: config: CONFIG_WATCHDOG=y in running kernel
+ok: config: CONFIG_SOFT_WATCHDOG=y in running kernel
+< TEST PASS: 390_watchdog
+> TEST RUN: 400_perf-events
+ok: perf_event_paranoid readable
+ok: CONFIG_PERF_EVENTS=y
+skip: starfive-starlink-pmu absent (QEMU or non-VF2 board)
+ok: perf_event_open: TASK_CLOCK count=1741000 ns
+< TEST PASS: 400_perf-events
+> TEST RUN: 410_arena-memory
+ok: alloc: distinct non-NULL pointers, correct block count
+ok: alloc: write-then-read-back verified
+ok: reset: arena_reset() correct (3 cycles, no block leaks)
+ok: align: all pointers aligned to 8 bytes
+ok: align: 64-bit pointer size
+ok: page: block overflow at page boundary (page_size=4096)
+ok: page: page_size=4096 is valid
+ok: stress: 32 MiB allocated and reset (512 blocks)
+ok: stress: every byte verified on read-back
+ok: mmap: MAP_ANONYMOUS write+read-back passed (8 pages)
+< TEST PASS: 410_arena-memory
+> TEST RUN: 420_32bit-boundary
+ok: lseek64: seeked to 5 GiB offset
+ok: write: byte written at 5 GiB offset
+ok: position: 5 GiB + 1 after write
+ok: mmap: 128 MiB anonymous write-read-back verified
+< TEST PASS: 420_32bit-boundary
+> TEST RUN: 430_seccomp
+ok: PR_SET_NO_NEW_PRIVS set
+ok: seccomp filter installed (blocks SYS_getpid)
+ok: seccomp: SYS_getpid blocked (ENOSYS)
+< TEST PASS: 430_seccomp
+> TEST RUN: 440_io-uring
+ok: io_uring_setup: sq_entries=8 cq_entries=16
+ok: io_uring rings mapped
+ok: io_uring_enter submitted 1
+ok: CQE: NOP completed res=0 user_data=0x42
+< TEST PASS: 440_io-uring
+> TEST RUN: 450_fd-ipc
+ok: timerfd: expired at least once
+ok: eventfd: write/read 7
+ok: signalfd: received SIGUSR1
+< TEST PASS: 450_fd-ipc
+> TEST RUN: 460_unix-socket
+ok: AF_UNIX socketpair created
+ok: AF_UNIX send/recv 'kernel-test'
+< TEST PASS: 460_unix-socket
+> TEST RUN: 470_landlock
+skip: landlock not available
+< TEST PASS: 470_landlock
+> TEST RUN: 480_snapshot
+ok: snapshot output file present
+ok: SNAPSHOT header present
+ok: HOSTNAME present
+ok: UNAME present
+ok: PAGESIZE present
+ok: USER present
+ok: DMESG present
+ok: ISSUES present
+ok: INIT present
+ok: UPTIME present
+ok: LOADAVG present
+ok: MEMORY present
+ok: KERNELMEM present
+ok: HUGEPAGES present
+ok: SWAP present
+ok: CPU present
+ok: FLAGS present
+ok: CLOCKSOURCE present
+ok: FS present
+skip: LSM: securityfs absent or CONFIG_SECURITYFS=n
+ok: ASLR present
+ok: DMESG_RESTRICT present
+ok: KPTR_RESTRICT present
+ok: ENTROPY present
+ok: TAINTED present
+ok: CMDLINE present
+
+** SNAPSHOT **
+       HOSTNAME: (none)
+          UNAME: Linux (none) 7.3.11-rc1-gf81e55b84457 #2 SMP PREEMPT 2026-12-25T14:22:17Z riscv64
+           INIT: init
+         UPTIME: 0h 0m 2s
+        LOADAVG: 0.00 0.00 0.00 1/49 99
+         MEMORY: total=984384 free=950728 avail=945272 kB
+      KERNELMEM: slab=8808 sunreclaim=7868 kstack=780 kB
+      HUGEPAGES: total=0 size=2048
+           SWAP: total=0 used=0 kB
+       PAGESIZE: 4096
+            CPU: unknown  cores=1
+          FLAGS: n/a
+    CLOCKSOURCE: riscv_clocksource
+             FS: count=27 cgroup2=1 btrfs=0 ext4=1
+           USER: root uid=0
+           ASLR: 1
+ DMESG_RESTRICT: 0
+  KPTR_RESTRICT: 0
+        ENTROPY: 256
+       #MODULES: 0
+        TAINTED: 262144 (TEST)
+          DMESG: oops=0 bugs=0 warns=0 panics=0 rcu_stall=0 hung_task=0 oom_kill=0 lockup=0 kunit_fail=0
+        CMDLINE: console=ttyS0 earlycon panic=5 quiet
+         ISSUES: 0
+ok: snapshot: no issues detected at boot (ISSUES: 0)
+< TEST PASS: 480_snapshot
+> TEST RUN: 490_bpf
+ok: bpf(BPF_PROG_LOAD, SOCKET_FILTER): verifier accepted, fd valid
+< TEST PASS: 490_bpf
+> TEST RUN: 500_sysvipc
+ok: shmget: shared memory segment created
+ok: shmat: segment attached
+ok: shm write/read: boundary bytes verified
+ok: shmdt: segment detached
+ok: shmctl IPC_RMID: segment removed
+ok: semget: semaphore set created
+ok: semop V: incremented to 1
+ok: semop P: decremented to 0
+ok: semctl IPC_RMID: semaphore removed
+ok: msgget: message queue created
+ok: msgsnd: message sent
+ok: msgrcv: message received and verified
+ok: msgctl IPC_RMID: queue removed
+< TEST PASS: 500_sysvipc
+kernel-test: 52/52 tests passed
+TEST_DONE
+[   15.898571] reboot: Restarting system
