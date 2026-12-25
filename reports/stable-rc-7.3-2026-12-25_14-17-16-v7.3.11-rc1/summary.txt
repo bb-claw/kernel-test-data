@@ -1,0 +1,44 @@
+Subject: [REPORT] Linux v7.3.11-rc1 boot test: FAIL on riscv
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.3.11-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-12-25T13:17:16Z
+Duration:   15m26s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+kunitnsconfig    riscv    PASS     FAIL         0/0            13:20:42  12m00s   Timeout — kernel did not reach init
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  kunitnsconfig    riscv    bf8208dceee41d76f5a22fe08fbca59372211cb6ae87b1e696f1aca5ccb7dac0 OK         kconfig-kunitnsconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/stable-rc-7.3-2026-12-25_14-17-16-v7.3.11-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 3m23s
+  Test  wall time : 12m00s
+  ccache hit rate : 9%  (194 hits / 1953 total)
+
+  Per-combo build times:
+    kunitnsconfig-riscv                  203s
+
+  Per-combo test times:
+    kunitnsconfig-riscv                  720s
