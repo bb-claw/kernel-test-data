@@ -1,0 +1,72 @@
+Subject: [REPORT] Linux v7.3.11-rc1 boot test: PASS on x86_64/i386/arm64/riscv
+build and booted: PASS
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.3.11-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-12-25T16:21:04Z
+Duration:   2m20s
+Result:     PASS
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinynsconfig     x86_64   PASS     PASS         52/52          16:22:15  10s      
+tinynsconfig     i386     PASS     PASS         52/52          16:22:15  10s      
+tinynsconfig     arm64    PASS     PASS         52/52          16:22:15  11s      
+tinynsconfig     riscv    PASS     PASS         52/52          16:22:15  11s      
+kunitnsconfig    x86_64   PASS     PASS         kunit:266/266 sh:52/52 16:22:25  14s      
+kunitnsconfig    i386     PASS     PASS         kunit:266/266 sh:52/52 16:22:25  13s      
+kunitnsconfig    arm64    PASS     PASS         kunit:265/265 sh:52/52 16:22:26  21s      
+kunitnsconfig    riscv    PASS     PASS         kunit:265/265 sh:52/52 16:22:26  58s      
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinynsconfig     x86_64   379d1761690c526a1ddb4e1fe3255acfdeb975f30bb67210f0c6b65900035f86 OK         kconfig-tinynsconfig-x86_64.config
+  tinynsconfig     i386     6dac813fae538de25290a063f6265ce333aa40b320966e196426362296025512 OK         kconfig-tinynsconfig-i386.config
+  tinynsconfig     arm64    4eb70adda4033a1d5eb691964bcd1185ae3c445de916450ea00351b822eb8ad7 OK         kconfig-tinynsconfig-arm64.config
+  tinynsconfig     riscv    0a793bde918ee3311c59520d822089866bd42bb6caf5d130d1d35198ef4c67c3 OK         kconfig-tinynsconfig-riscv.config
+  kunitnsconfig    x86_64   c41e3eade23b1a797e73fc69342117a094216666adcc515bc9ea8d93de5e3fe3 OK         kconfig-kunitnsconfig-x86_64.config
+  kunitnsconfig    i386     7479d18de6519ac6e2b88c565f8fb24e72d56b46673c730b057ba59d9cfb6aec OK         kconfig-kunitnsconfig-i386.config
+  kunitnsconfig    arm64    944bf4c08b0fd3c6eaf9a64c4e4d7d187cd8506fc059be613acb53284b9414e0 OK         kconfig-kunitnsconfig-arm64.config
+  kunitnsconfig    riscv    12da9512a1c8420990f21ce54dcce2df5634212e5d209c4d86d13db8c5204602 OK         kconfig-kunitnsconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/stable-rc-7.3-2026-12-25_17-21-04-v7.3.11-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 1m07s
+  Test  wall time : 1m09s
+  ccache hit rate : 97%  (1852 hits / 1892 total)
+
+  Per-combo build times:
+    kunitnsconfig-arm64                  37s
+    kunitnsconfig-i386                   45s
+    kunitnsconfig-riscv                  33s
+    kunitnsconfig-x86_64                 54s
+    tinynsconfig-arm64                   13s
+    tinynsconfig-i386                    20s
+    tinynsconfig-riscv                   18s
+    tinynsconfig-x86_64                  20s
+
+  Per-combo test times:
+    kunitnsconfig-arm64                  21s
+    kunitnsconfig-i386                   13s
+    kunitnsconfig-riscv                  58s
+    kunitnsconfig-x86_64                 14s
+    tinynsconfig-arm64                   11s
+    tinynsconfig-i386                    10s
+    tinynsconfig-riscv                   11s
+    tinynsconfig-x86_64                  10s
