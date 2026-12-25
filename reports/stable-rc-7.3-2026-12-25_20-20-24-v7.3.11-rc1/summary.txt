@@ -1,11 +1,11 @@
-Subject: [REPORT] Linux v7.3.11-rc1 boot test: PASS on x86_64
-build and booted: PASS
+Subject: [REPORT] Linux v7.3.11-rc1 boot test: FAIL on i386
+build and booted: FAIL
 Label:            stable-rc
 Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
 Commit:           f81e55b8445714bd428bcac6b65177639dbff4a0
 Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:           lld
-Tested ARCH:      x86_64
+Tested ARCH:      i386
 
 Tested-by: Benjamin Boortz <bennib@mailbox.org>
 
@@ -18,27 +18,29 @@ Commit:     f81e55b8445714bd428bcac6b65177639dbff4a0
 Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
 Linker:     lld
 Started:    2026-12-25T19:20:24Z
-Duration:   7m25s
-Result:     PASS
+Duration:   7m41s
+Result:     FAIL
 
 Config           Arch     Build    Boot         Tests          Started   Dur      Notes
 ------           ----     -----    ----         -----          -------   ---      -----
-localconfig      x86_64   PASS     PASS         52/52          19:27:36  13s      
+localconfig      i386     ?        ?            ?/?            ?         ?        
+tinyconfig       i386     PASS     PASS         52/52          19:27:55  10s      
 
 Config fingerprints (sha256):
   Config           Arch     SHA256                                                           Verified   File
   ------           ----     ------                                                           --------   ----
-  localconfig      x86_64   7114059a9793d9ccc0b6250f27a89523bc49a6bfc406389037234c61f0f8aef6 OK         kconfig-localconfig-x86_64.config
+  localconfig      i386     unknown                                                          ?          kconfig-localconfig-i386.config
+  tinyconfig       i386     3a9ea644f9e66f0a4623fb7e8f62d5d70a0187716d6ee6cbda9ba9b2a667d325 OK         kconfig-tinyconfig-i386.config
 
 Report dir: /home/benni/git/kernel-test-data/reports/stable-rc-7.3-2026-12-25_20-20-24-v7.3.11-rc1/
 
 ══ Build Performance ══════════════════════════════════════════════
-  Build wall time : 8m57s
-  Test  wall time : 0m13s
-  ccache hit rate : 0%  (1 hits / 169 total)
+  Build wall time : 0m18s
+  Test  wall time : 0m10s
+  ccache hit rate : 0%  (0 hits / 170 total)
 
   Per-combo build times:
-    localconfig-x86_64                   537s
+    tinyconfig-i386                      18s
 
   Per-combo test times:
-    localconfig-x86_64                   13s
+    tinyconfig-i386                      10s
