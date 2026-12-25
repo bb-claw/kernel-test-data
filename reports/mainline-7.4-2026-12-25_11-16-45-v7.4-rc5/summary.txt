@@ -1,0 +1,70 @@
+Subject: [REPORT] Linux v7.4-rc5 boot test: FAIL on x86_64/i386/arm64/riscv
+build and booted: FAIL
+Label:            mainline
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:           fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.4-rc5 boot test report
+Label:      mainline
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:     fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-12-25T10:16:45Z
+Duration:   38s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinynsconfig     x86_64   PASS     PASS         52/52          10:16:49  11s      
+tinynsconfig     i386     PASS     PASS         52/52          10:16:49  11s      
+tinynsconfig     arm64    PASS     PASS         52/52          10:16:49  12s      
+tinynsconfig     riscv    PASS     PASS         52/52          10:16:49  11s      
+kunitnsconfig    x86_64   PASS     PASS         kunit:260/260 sh:52/52 10:17:00  14s      
+kunitnsconfig    i386     PASS     PASS         kunit:260/260 sh:52/52 10:17:00  14s      
+kunitnsconfig    arm64    PASS     PASS         kunit:259/259 sh:52/52 10:17:00  22s      
+kunitnsconfig    riscv    FAIL     ?            ?/?            ?         ?        
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinynsconfig     x86_64   8c74e11a1c0f018d025bea96f966c1f54ba710c757530b171a8fe149d78734be OK         kconfig-tinynsconfig-x86_64.config
+  tinynsconfig     i386     c47bdeba65c3607777bf24c82288cf02c001e6822c838574f30097cc4f180571 OK         kconfig-tinynsconfig-i386.config
+  tinynsconfig     arm64    33aa799a398b741350ee50404127ad2c8b54b276e2bceac3b772bc8ee4574d8f OK         kconfig-tinynsconfig-arm64.config
+  tinynsconfig     riscv    eac03d8e49e85911a3741ecfc8500b91db5b90e1a298f6b496e1b6b5f2b315e3 OK         kconfig-tinynsconfig-riscv.config
+  kunitnsconfig    x86_64   5636213b79e40e190a283dafb7f7340a751c25523cdffc3bfadaf1825b28fae8 OK         kconfig-kunitnsconfig-x86_64.config
+  kunitnsconfig    i386     00d4e0e25e0f6f0b318c089e898559404494bacf34bc38e034156b7e48e8e8f1 OK         kconfig-kunitnsconfig-i386.config
+  kunitnsconfig    arm64    c28652ffb7a91415fed92f7b27770fe51306a5bb4157a73bcb1ca01853aec8ab OK         kconfig-kunitnsconfig-arm64.config
+  kunitnsconfig    riscv    2001a55522e34efb9e80a4e612c14360ac4c7f9f26d59f7643669b6183bd9920 OK         kconfig-kunitnsconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.4-2026-12-25_11-16-45-v7.4-rc5/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 33m15s
+  Test  wall time : 0m33s
+
+  Per-combo build times:
+    kunitnsconfig-arm64                  1522s
+    kunitnsconfig-i386                   1209s
+    kunitnsconfig-riscv                  400s
+    kunitnsconfig-x86_64                 1337s
+    tinynsconfig-arm64                   473s
+    tinynsconfig-i386                    286s
+    tinynsconfig-riscv                   479s
+    tinynsconfig-x86_64                  19s
+
+  Per-combo test times:
+    kunitnsconfig-arm64                  22s
+    kunitnsconfig-i386                   14s
+    kunitnsconfig-x86_64                 14s
+    tinynsconfig-arm64                   12s
+    tinynsconfig-i386                    11s
+    tinynsconfig-riscv                   11s
+    tinynsconfig-x86_64                  11s
