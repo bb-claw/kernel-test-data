@@ -1,0 +1,56 @@
+Subject: [REPORT] Linux v7.4-rc5 boot test: PASS on x86_64/i386/arm64/riscv
+build and booted: PASS
+Label:            mainline
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:           fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.4-rc5 boot test report
+Label:      mainline
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:     fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-12-26T18:26:03Z
+Duration:   41s
+Result:     PASS
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinyconfig       x86_64   PASS     PASS         52/52          18:26:33  9s       
+tinyconfig       i386     PASS     PASS         52/52          18:26:33  9s       
+tinyconfig       arm64    PASS     PASS         52/52          18:26:33  11s      
+tinyconfig       riscv    PASS     PASS         52/52          18:26:33  10s      
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinyconfig       x86_64   0290f83402be358e340eb2fef3da93512dcd415dfdaf92a4ae5ed9643e995261 OK         kconfig-tinyconfig-x86_64.config
+  tinyconfig       i386     c6db84e418ea22b77a8642ef90a3be566cd9e131f3bf03458748c5813b42ec8e OK         kconfig-tinyconfig-i386.config
+  tinyconfig       arm64    b885a233344bf0bee61b03be9309cc323b2312fd8014e12e525fef181013f0fe OK         kconfig-tinyconfig-arm64.config
+  tinyconfig       riscv    0282753b7b76bf060225d6823176227c65f90c4409b67384df3c8c8813e68f05 OK         kconfig-tinyconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.4-2026-12-26_19-26-03-v7.4-rc5/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 0m21s
+  Test  wall time : 0m11s
+  ccache hit rate : 97%  (509 hits / 521 total)
+
+  Per-combo build times:
+    tinyconfig-arm64                     16s
+    tinyconfig-i386                      16s
+    tinyconfig-riscv                     21s
+    tinyconfig-x86_64                    17s
+
+  Per-combo test times:
+    tinyconfig-arm64                     11s
+    tinyconfig-i386                      9s
+    tinyconfig-riscv                     10s
+    tinyconfig-x86_64                    9s
