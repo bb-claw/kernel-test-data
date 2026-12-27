@@ -1,0 +1,46 @@
+Subject: [REPORT] Linux v7.4-rc5 boot test: FAIL on riscv
+build and booted: FAIL
+Label:            mainline
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:           fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Hardware:         unknown board (no machine model in the boot log)
+Linker:           lld
+Tested ARCH:      riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.4-rc5 boot test report
+Label:      mainline
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:     fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Hardware:   unknown board (no machine model in the boot log)
+Linker:     lld
+Started:    2026-12-27T11:00:39Z
+Duration:   1m47s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+randdefconfig    riscv    PASS     FAIL         0/0            11:00:56  1m30s    Timeout — kernel did not reach init
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  randdefconfig    riscv    3d97e1a7b3b4ba52ea5651f29791fedc4637c2556396f50c1f172db15f6f2e08 OK         kconfig-randdefconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.4-2026-12-27_12-00-39-v7.4-rc5/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 0m17s
+  Test  wall time : 1m30s
+  ccache hit rate : 98%  (146 hits / 148 total)
+
+  Per-combo build times:
+    randdefconfig-riscv                  17s
+
+  Per-combo test times:
+    randdefconfig-riscv                  90s
