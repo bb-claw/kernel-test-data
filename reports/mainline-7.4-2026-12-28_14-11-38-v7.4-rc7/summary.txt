@@ -1,0 +1,72 @@
+Subject: [REPORT] Linux v7.4-rc7 boot test: PASS on x86_64/i386/arm64/riscv
+build and booted: PASS
+Label:            mainline
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:           0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:           lld
+Tested ARCH:      x86_64 i386 arm64 riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.4-rc7 boot test report
+Label:      mainline
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+Commit:     0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Linker:     lld
+Started:    2026-12-28T13:11:38Z
+Duration:   37m20s
+Result:     PASS
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+tinyconfig       x86_64   PASS     PASS         52/52          13:40:53  9s       
+tinyconfig       i386     PASS     PASS         52/52          13:40:53  9s       
+tinyconfig       arm64    PASS     PASS         52/52          13:40:53  9s       
+tinyconfig       riscv    PASS     PASS         52/52          13:40:53  9s       
+kunitconfig      x86_64   PASS     PASS         kunit:265/265 sh:52/52 13:41:02  13s      no KUnit: SIPHASH_KUNIT_TEST
+kunitconfig      i386     PASS     PASS         kunit:265/265 sh:52/52 13:41:02  14s      no KUnit: SIPHASH_KUNIT_TEST
+kunitconfig      arm64    PASS     PASS         kunit:264/264 sh:52/52 13:41:02  21s      no KUnit: SIPHASH_KUNIT_TEST
+kunitconfig      riscv    PASS     PASS         kunit:264/264 sh:52/52 13:41:02  7m56s    no KUnit: SIPHASH_KUNIT_TEST
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  tinyconfig       x86_64   882085547724ba29ba7bef2e2443b7bfa068ab6ca7c30cc08a0c6ffad4860a83 OK         kconfig-tinyconfig-x86_64.config
+  tinyconfig       i386     c21f998d6f13b78a2217951b3c750b35a6530b6b50e55e930322338878cacf18 OK         kconfig-tinyconfig-i386.config
+  tinyconfig       arm64    44c1601a4cba58dc7185f948e7f7c01da5f986c53adc3797e7cd2282b16e6e2e OK         kconfig-tinyconfig-arm64.config
+  tinyconfig       riscv    74b17340b72498b7ee9dc6c014d096d2c3218aa29615719d8562c0ed153aeb46 OK         kconfig-tinyconfig-riscv.config
+  kunitconfig      x86_64   b533df883d6711a3ae53960be94ad404182a73ae2f9b1a078e8d1bde6a677bcc OK         kconfig-kunitconfig-x86_64.config
+  kunitconfig      i386     8da940560538923fba38148be1c5046be79abd621c3986ab60f77cc8d1c5b798 OK         kconfig-kunitconfig-i386.config
+  kunitconfig      arm64    a70e4aa4ccf89e784ee3283668e54cda4b3288e1ab267d7a72dcf379ddd0dde5 OK         kconfig-kunitconfig-arm64.config
+  kunitconfig      riscv    e875b51655267512f083c68dd044c27b3e90e5c9be19aed7bc57aaee2286021f OK         kconfig-kunitconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/mainline-7.4-2026-12-28_14-11-38-v7.4-rc7/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 29m11s
+  Test  wall time : 8m05s
+  ccache hit rate : 12%  (2148 hits / 16984 total)
+
+  Per-combo build times:
+    kunitconfig-arm64                    1564s
+    kunitconfig-i386                     1172s
+    kunitconfig-riscv                    1076s
+    kunitconfig-x86_64                   1204s
+    tinyconfig-arm64                     177s
+    tinyconfig-i386                      149s
+    tinyconfig-riscv                     187s
+    tinyconfig-x86_64                    156s
+
+  Per-combo test times:
+    kunitconfig-arm64                    21s
+    kunitconfig-i386                     14s
+    kunitconfig-riscv                    476s
+    kunitconfig-x86_64                   13s
+    tinyconfig-arm64                     9s
+    tinyconfig-i386                      9s
+    tinyconfig-riscv                     9s
+    tinyconfig-x86_64                    9s
