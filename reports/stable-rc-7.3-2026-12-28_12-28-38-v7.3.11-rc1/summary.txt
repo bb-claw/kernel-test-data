@@ -1,0 +1,46 @@
+Subject: [REPORT] Linux v7.3.11-rc1 boot test: FAIL on riscv
+build and booted: FAIL
+Label:            stable-rc
+Repository:       https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:           f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:             x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Hardware:         unknown board (no machine model in the boot log)
+Linker:           lld
+Tested ARCH:      riscv
+
+Tested-by: Benjamin Boortz <bennib@mailbox.org>
+
+---
+
+Linux v7.3.11-rc1 boot test report
+Label:      stable-rc
+Repository: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+Commit:     f81e55b8445714bd428bcac6b65177639dbff4a0
+Host:       x86_64  |  AMD Ryzen 7 5800H with Radeon Graphics  |  31945 MiB
+Hardware:   unknown board (no machine model in the boot log)
+Linker:     lld
+Started:    2026-12-28T11:28:38Z
+Duration:   1m50s
+Result:     FAIL
+
+Config           Arch     Build    Boot         Tests          Started   Dur      Notes
+------           ----     -----    ----         -----          -------   ---      -----
+randdefconfig    riscv    PASS     FAIL         0/0            11:28:58  1m30s    Timeout — kernel did not reach init
+
+Config fingerprints (sha256):
+  Config           Arch     SHA256                                                           Verified   File
+  ------           ----     ------                                                           --------   ----
+  randdefconfig    riscv    0d33849ec63e9eb4c3f1f2c81716c95668487caad31728a411034ba235a41c64 OK         kconfig-randdefconfig-riscv.config
+
+Report dir: /home/benni/git/kernel-test-data/reports/stable-rc-7.3-2026-12-28_12-28-38-v7.3.11-rc1/
+
+══ Build Performance ══════════════════════════════════════════════
+  Build wall time : 0m18s
+  Test  wall time : 1m30s
+  ccache hit rate : 98%  (149 hits / 151 total)
+
+  Per-combo build times:
+    randdefconfig-riscv                  18s
+
+  Per-combo test times:
+    randdefconfig-riscv                  90s
