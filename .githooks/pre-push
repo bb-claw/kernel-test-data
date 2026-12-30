@@ -1,0 +1,26 @@
+#!/bin/bash
+# Pre-push hook: scan the pushed commits for secrets.
+# This repo is public and gets direct pushes without a PR, so nothing else checks them.
+# Therefore a missing gitleaks blocks the push instead of skipping the scan.
+# Activate once per clone: git config core.hooksPath .githooks
+# scripts/secret-scan.sh is an unchanged copy from bboortz/kernel-test (owner: bboortz/shepherd).
+set -euo pipefail
+
+ROOT=$(git rev-parse --show-toplevel)
+rc=0
+
+while read -r _ sha _; do
+    [[ $sha == *[!0]* ]] || continue    # a deleted branch has only zeros
+    if ! git rev-parse -q --verify 'origin/main^{commit}' >/dev/null; then
+        printf '[pre-push] FAIL: origin/main is missing  (fix: git fetch origin main:refs/remotes/origin/main)\n'
+        rc=1
+        break
+    fi
+    "$ROOT/scripts/secret-scan.sh" range origin/main "$sha" </dev/null || rc=1
+done
+
+if [[ $rc -ne 0 ]]; then
+    printf '[pre-push] push blocked: a secret was found or the scan did not work, see above\n'
+    printf '[pre-push] false alarm: push an exception in .gitleaks.toml first, on its own\n'
+fi
+exit $rc
