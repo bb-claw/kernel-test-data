@@ -1,0 +1,51 @@
+.config:12238:warning: override: reassigning to symbol WATCHDOG
+.config:12239:warning: override: reassigning to symbol SOFT_WATCHDOG
+.config:12240:warning: override: reassigning to symbol WATCHDOG_SYSFS
+.config:12245:warning: override: reassigning to symbol BPF_SYSCALL
+.config:12255:warning: override: reassigning to symbol NAMESPACES
+.config:12256:warning: override: reassigning to symbol UTS_NS
+.config:12257:warning: override: reassigning to symbol IPC_NS
+.config:12258:warning: override: reassigning to symbol PID_NS
+.config:12259:warning: override: reassigning to symbol NET_NS
+.config:12260:warning: override: reassigning to symbol USER_NS
+.config:12261:warning: override: reassigning to symbol TIME_NS
+.config:12264:warning: override: reassigning to symbol CGROUPS
+.config:12268:warning: override: reassigning to symbol PROC_FS
+.config:12269:warning: override: reassigning to symbol NET
+.config:12270:warning: override: reassigning to symbol INET
+.config:12271:warning: override: reassigning to symbol TMPFS
+.config:12272:warning: override: reassigning to symbol SYSVIPC
+.config:12273:warning: override: reassigning to symbol FUTEX
+#
+# configuration written to .config
+#
+  SYNC    include/config/auto.conf.cmd
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  UPD     init/utsversion-tmp.h
+  CC      init/version.o
+  AR      usr/built-in.a
+  AR      init/built-in.a
+  AR      built-in.a
+  AR      built-in-fixup.a
+  COPY    vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  SYSMAP  System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
